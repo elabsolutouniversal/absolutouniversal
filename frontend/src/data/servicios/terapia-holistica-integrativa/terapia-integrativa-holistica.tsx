@@ -235,6 +235,7 @@ export const sesiones5Pasos = [
     color: "from-teal-400 to-cyan-500",
     badge: "GRATUITA",
     puntos: [
+      "Sesión que da inicio al tratamiento personal",
       "Sesión personalizada basada en tus necesidades específicas",
       "Consolidación de todos los avances logrados",
       "Herramientas para mantener tu equilibrio energético",
