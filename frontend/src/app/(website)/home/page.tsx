@@ -6,6 +6,14 @@ import ProfileSection from "@/components/home/sathya/ProfileSection";
 import { SocialSection, TestimonialsSection } from "@/components/sathya";
 import ClosingBand from "@/components/home/sathya/ClosingBand";
 import { testimonios } from "@/data/testimonios/testimonios";
+import type { Metadata } from "next";
+
+// Meta descripción del home (el título y Open Graph vienen de los layouts superiores)
+export const metadata: Metadata = {
+  description:
+    "Método SATHYA: sanación transpersonal, holística y Akasha con tarot terapéutico, registros akáshicos y péndulo hebreo. Atención online e internacional.",
+  alternates: { canonical: "/home" },
+};
 
 // src/app/(website)/home/page.tsx — diseño SATHYA
 export default function HomePage() {
