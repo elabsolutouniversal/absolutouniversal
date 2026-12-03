@@ -5,18 +5,20 @@ import type { Metadata } from 'next';
 import './globals.css'
 import { SITE_LOGO_ALT, SITE_OG_IMAGE_URL } from '@/constants/siteLogo';
 
-// Fuentes del sistema de diseño SATHYA: títulos (Cinzel), subtítulos itálicos (Cormorant) y texto (EB Garamond)
+// Fuentes del sistema de diseño SATHYA: títulos (Cinzel), subtítulos itálicos (Cormorant) y texto (EB Garamond).
+// Solo los pesos y estilos que se usan: las tres son fuentes variables, así que cada estilo es un archivo;
+// quitar estilos sin uso ahorra descargas, quitar pesos no.
 const cinzel = Cinzel({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-cinzel',
   display: 'swap',
 })
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500'],
+  style: ['italic'],
   variable: '--font-cormorant',
   display: 'swap',
 })
@@ -24,7 +26,7 @@ const cormorant = Cormorant_Garamond({
 const ebGaramond = EB_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
   variable: '--font-eb-garamond',
   display: 'swap',
 })

@@ -5,9 +5,12 @@ No hay cursiva global: el texto es recto y la cursiva se aplica solo donde se in
 
 | Uso | Fuente | Clase de Tailwind | Variable CSS |
 | --- | --- | --- | --- |
-| Títulos (mayúsculas clásicas) | Cinzel 400–700 | `font-display` | `--font-cinzel` |
-| Subtítulos, citas y frases destacadas (en cursiva) | Cormorant Garamond 400–600, normal e itálica | `font-accent italic` | `--font-cormorant` |
-| Texto corrido, botones y formularios | EB Garamond 400–600, normal e itálica | `font-body` (es la fuente por defecto) | `--font-eb-garamond` |
+| Títulos (mayúsculas clásicas) | Cinzel 400, 500 y 600 | `font-display` | `--font-cinzel` |
+| Subtítulos, citas y frases destacadas (en cursiva) | Cormorant Garamond 400 y 500, solo itálica | `font-accent italic` | `--font-cormorant` |
+| Texto corrido, botones y formularios | EB Garamond 400, 500 y 600, sin cursiva | `font-body` (es la fuente por defecto) | `--font-eb-garamond` |
+
+Se cargan solo los pesos y estilos que se usan. Las tres son fuentes variables: cada estilo es un
+archivo, así que agregar un estilo nuevo (p. ej. EB Garamond en cursiva) añade una descarga; agregar un peso, no.
 
 Los tokens están en el bloque `@theme` de `src/app/globals.css` y la base del sitio
 (EB Garamond, color tinta `#2A1240`, fondo marfil `#FCF9F4`) en su `@layer base`.
