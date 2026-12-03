@@ -2,8 +2,10 @@
 
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
-import { ChevronLeft, ChevronRight, MapPin, Quote, Star } from 'lucide-react';
-import { Button, Lotus, SectionTitle } from '@/components/sathya';
+import { ChevronLeft, ChevronRight, MapPin, MessageSquare, Quote, Star } from 'lucide-react';
+import { Button } from '../Button';
+import { Lotus } from '../ornaments';
+import { SectionTitle } from '../SectionTitle';
 import { usePagination } from '@/hooks/usePagination';
 import { ITestimonio } from '@/types/testimonios/testimonio';
 
@@ -76,15 +78,24 @@ function TestimonialCard({ testimonio }: { testimonio: ITestimonio }) {
   );
 }
 
-type HomeTestimonialsProps = {
+type TestimonialsSectionProps = {
   testimonios: ITestimonio[];
   itemsPerPage?: number;
-  title: string;
-  subtitle: string;
+  title?: string;
+  subtitle?: string;
+  /** Muestra el botón "Ver todos los testimonios" (→ /testimonios) */
+  showAllLink?: boolean;
 };
 
-// Testimonios del home (antes TestimoniosSection), mismos datos con el estilo SATHYA
-export default function HomeTestimonials({ testimonios, itemsPerPage = 6, title, subtitle }: HomeTestimonialsProps) {
+// Testimonios con paginación (antes TestimoniosSection), mismos datos con el estilo SATHYA.
+// Se usa en home, sobre-mi y testimonios.
+export default function TestimonialsSection({
+  testimonios,
+  itemsPerPage = 6,
+  title = 'Testimonios de nuestros clientes',
+  subtitle = 'Experiencias reales de personas que han encontrado claridad y transformación',
+  showAllLink = false,
+}: TestimonialsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { currentItems, currentPage, totalPages, goToPage } = usePagination({ items: testimonios, itemsPerPage });
 
@@ -98,6 +109,16 @@ export default function HomeTestimonials({ testimonios, itemsPerPage = 6, title,
 
   const pageButton =
     'inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-[0.95rem] transition-colors disabled:cursor-not-allowed disabled:opacity-40';
+
+  if (testimonios.length === 0) {
+    return (
+      <section className="bg-cream-paper py-16 text-center">
+        <MessageSquare className="mx-auto mb-4 h-14 w-14 text-lavender" aria-hidden="true" />
+        <h2 className="font-display text-2xl text-ink">No hay testimonios disponibles</h2>
+        <p className="mt-2 text-ink-soft">Sé el primero en compartir tu experiencia con nosotros.</p>
+      </section>
+    );
+  }
 
   return (
     <section ref={sectionRef} className="bg-cream-paper relative scroll-mt-20 overflow-hidden py-16 sm:py-24" id="testimonios">
@@ -170,11 +191,13 @@ export default function HomeTestimonials({ testimonios, itemsPerPage = 6, title,
           {testimonios.length} testimonios
         </p>
 
-        <div className="mt-8 text-center">
-          <Button href="/testimonios" arrow>
-            Ver todos los testimonios
-          </Button>
-        </div>
+        {showAllLink && (
+          <div className="mt-8 text-center">
+            <Button href="/testimonios" arrow>
+              Ver todos los testimonios
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

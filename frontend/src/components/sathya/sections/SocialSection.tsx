@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
-import { GoldParticles, IconBadge, Reveal, SectionTitle } from '@/components/sathya';
+import { GoldParticles } from '../ornaments';
+import { IconBadge } from '../IconBadge';
+import { Reveal } from '../Reveal';
+import { SectionTitle } from '../SectionTitle';
 import { SITE_LOGO_ALT, SITE_LOGO_URL } from '@/constants/siteLogo';
 import { socialMediaData } from '@/data/RedesSocialesData';
 
-// Redes sociales (antes SocialMediaSimple), mismos datos con el estilo SATHYA
+// Redes sociales (antes SocialMediaSimple). Se usa en home y sobre-mi, mismos datos con el estilo SATHYA
 export default function SocialSection() {
   return (
     <section className="bg-cosmic relative overflow-hidden py-16 sm:py-20">

@@ -3,8 +3,7 @@ import ServicesSection from "@/components/home/sathya/ServicesSection";
 import ExperienceSection from "@/components/home/sathya/ExperienceSection";
 import TrustBar from "@/components/home/sathya/TrustBar";
 import ProfileSection from "@/components/home/sathya/ProfileSection";
-import SocialSection from "@/components/home/sathya/SocialSection";
-import HomeTestimonials from "@/components/home/sathya/HomeTestimonials";
+import { SocialSection, TestimonialsSection } from "@/components/sathya";
 import ClosingBand from "@/components/home/sathya/ClosingBand";
 import { testimonios } from "@/data/testimonios/testimonios";
 
@@ -18,9 +17,10 @@ export default function HomePage() {
       <TrustBar />
       <ProfileSection />
       <SocialSection />
-      <HomeTestimonials
+      <TestimonialsSection
         testimonios={testimonios}
         itemsPerPage={6}
+        showAllLink
         title="Experiencias que transforman vidas"
         subtitle="Testimonios reales de personas que han encontrado claridad, sanación y transformación a través de nuestros servicios especializados"
       />
