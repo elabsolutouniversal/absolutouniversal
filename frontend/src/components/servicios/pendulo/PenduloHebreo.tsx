@@ -6,7 +6,7 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
 import { penduloData, galleryData } from '@/data/servicios/pendulo';
 import SimpleGallery from './SimpleGalery';
-import { Divider, GoldParticles, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
+import { GoldParticles, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
 
 const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
 
@@ -15,12 +15,8 @@ const BenefitIcon = ({ index }: { index: number }) => {
   return <Icon className="h-5 w-5 text-amethyst" aria-hidden="true" />;
 };
 
-interface PenduloHebreoProps {
-  /** true en /servicios/pendulo-hebreo: el título va en un hero con <h1>. Dentro de otra página va como <h2>. */
-  standalone?: boolean;
-}
-
-export default function PenduloHebreo({ standalone = false }: PenduloHebreoProps) {
+/** Página /servicios/pendulo-hebreo (en el Método SATHYA se muestra solo PenduloResumen) */
+export default function PenduloHebreo() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [benefitsOpen, setBenefitsOpen] = useState(false);
 
@@ -30,25 +26,10 @@ export default function PenduloHebreo({ standalone = false }: PenduloHebreoProps
 
   return (
     <>
-      {standalone && <PageHero eyebrow="Terapia Energética" title={penduloData.title} subtitle={penduloData.description} />}
+      <PageHero eyebrow="Terapia Energética" title={penduloData.title} subtitle={penduloData.description} />
 
       <Section tone="ivory" width="lg">
         <div className="space-y-14">
-          {/* Encabezado (cuando va dentro de otra página) */}
-          {!standalone && (
-            <Reveal className="text-center">
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-cream px-5 py-1.5 text-sm font-semibold text-amethyst">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                Terapia Energética
-              </span>
-              <h2 className="font-display text-3xl text-ink sm:text-4xl md:text-5xl">{penduloData.title}</h2>
-              <Divider tone="light" className="mt-4" />
-              <p className="mx-auto mt-5 max-w-2xl font-accent text-xl italic leading-relaxed text-ink-soft sm:text-2xl">
-                {penduloData.description}
-              </p>
-            </Reveal>
-          )}
-
           {/* Galería */}
           <SimpleGallery data={galleryData} />
 
@@ -127,7 +108,3 @@ export default function PenduloHebreo({ standalone = false }: PenduloHebreoProps
   );
 }
 
-/** Página /servicios/pendulo-hebreo */
-export function PenduloHebreoPage() {
-  return <PenduloHebreo standalone />;
-}

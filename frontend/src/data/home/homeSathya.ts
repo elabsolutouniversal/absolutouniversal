@@ -32,7 +32,7 @@ export const homeServices: { icon: HomeServiceIcon; title: string; description: 
     title: 'Péndulo Hebreo',
     description:
       'Equilibra la energía, libera bloqueos y restablece tu armonía en los niveles físico, emocional, mental y espiritual.',
-    href: '/servicios/sanacion-integrativa-holistica',
+    href: '/servicios/pendulo-hebreo',
   },
 ];
 

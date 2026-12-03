@@ -17,7 +17,7 @@ import {
 } from '@/data/servicios/terapia-holistica-integrativa/terapia-integrativa-holistica';
 import SanacionEnergetica from './5PasosSanacionEnergetica/PasosSanacionEnergetica';
 import TherapyPricing from '@/components/therapy/TherapyPricing';
-import PenduloHebreo from '@/components/servicios/pendulo/PenduloHebreo';
+import PenduloResumen from '@/components/servicios/pendulo/PenduloResumen';
 
 const sathyaWord = <span className="text-gold-deep font-display">SATHYA</span>;
 
@@ -87,7 +87,8 @@ export default function TerapiaIntegrativaHolistica() {
       {/* FAQ */}
       <FAQSection faqs={faqs} />
 
-      <PenduloHebreo />
+      {/* Resumen: el contenido completo está en /servicios/pendulo-hebreo */}
+      <PenduloResumen />
 
       {/* Lightbox */}
       <AnimatePresence>
