@@ -24,7 +24,7 @@ const TarotGallery: React.FC<TarotGalleryProps> = ({ images, onImageClick }) => 
               <button
                 type="button"
                 onClick={() => onImageClick(image)}
-                aria-label={`Ampliar imagen: ${image.title}`}
+                aria-label={`Ampliar imagen: ${image.title || image.alt}`}
                 className={clsx(
                   'frame-gold group relative block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold',
                   image.objectFit === 'contain' ? 'h-96 !bg-ivory' : 'h-80'
