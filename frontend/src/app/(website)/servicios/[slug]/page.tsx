@@ -1,6 +1,6 @@
 // app/(website)/servicios/[slug]/page.tsx
 import { notFound } from 'next/navigation';
-import PenduloHebreo from '@/components/servicios/pendulo/PenduloHebreo';
+import { PenduloHebreoPage } from '@/components/servicios/pendulo/PenduloHebreo';
 import PsicoEducacion from '@/components/servicios/psicoEducacion/PsicoEducacion';
 import TarotPredictivo from '@/components/servicios/tarotPredictivo/TarotPredictivo';
 import TerapiaIntegrativaHolistica from '@/components/servicios/terapia-integrativa-holistica/TerapiaIntegrativa-Holistica';
@@ -13,7 +13,7 @@ const componentBySlug: Record<string, React.ComponentType> = {
   'tarot-predictivo': TarotPredictivo,
   'psicoeducacion-consciente': PsicoEducacion,
   'metodoSathya': MetodoSathya,
-  'pendulo-hebreo': PenduloHebreo,
+  'pendulo-hebreo': PenduloHebreoPage,
   'tarot-akashico': TarotAkashico,
   // 'lectura-registros-akashicos': LecturaRegistrosAkashicos,
 };
@@ -26,6 +26,8 @@ export function generateStaticParams() {
 // Opcional: evita params dinámicos fuera de la lista
 export const dynamicParams = false; // o true si quieres permitir otros slugs
 
+const SATHYA_SLUGS = new Set(['sanacion-integrativa-holistica', 'pendulo-hebreo']);
+
 type Params = { slug: string };
 
 export default async function ServicioIndividualPage({
@@ -37,6 +39,15 @@ export default async function ServicioIndividualPage({
   const Componente = componentBySlug[slug];
 
   if (!Componente) notFound();
+
+  // Páginas ya rediseñadas con el sistema SATHYA: ocupan todo el ancho con sus propias secciones
+  if (SATHYA_SLUGS.has(slug)) {
+    return (
+      <div className="sathya">
+        <Componente />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-gradient-to-b from-stone-50 via-amber-50/40 to-orange-50/20 min-h-screen py-12 px-6">

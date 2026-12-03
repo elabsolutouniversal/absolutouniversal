@@ -1,38 +1,23 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import React from 'react';
+import { Divider, Reveal, Section } from '@/components/sathya';
 
 interface Props {
   id?: string;
   titulo: React.ReactNode;
   texto: React.ReactNode;
-  bg?: string;
-  border?: string;
 }
 
-export default function BloqueTexto({
-  id,
-  titulo,
-  texto,
-  bg = 'bg-white',
-  border = '',
-}: Props) {
+/** Bloque de texto destacado: tarjeta con borde dorado sobre fondo crema. */
+export default function BloqueTexto({ id, titulo, texto }: Props) {
   return (
-    <motion.section
-      id={id}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-    >
-      <div className={`${bg} ${border} rounded-3xl shadow-xl p-8 md:p-12 backdrop-blur-sm`}>
-        <h2 className="mb-6 text-2xl sm:text-3xl md:text-4xl font-bold text-brand-dark text-center">
-          {titulo}
-        </h2>
-        <div className="text-base sm:text-lg text-brand-medium leading-relaxed text-center max-w-4xl mx-auto">
-          {texto}
+    <Section id={id} tone="cream" width="lg" className="scroll-mt-20">
+      <Reveal>
+        <div className="card-gold p-8 md:p-12">
+          <h2 className="text-center font-display text-2xl leading-snug text-ink sm:text-3xl md:text-4xl">{titulo}</h2>
+          <Divider tone="light" className="my-6" />
+          <div className="mx-auto max-w-4xl text-center text-lg leading-relaxed text-ink-soft sm:text-xl">{texto}</div>
         </div>
-      </div>
-    </motion.section>
+      </Reveal>
+    </Section>
   );
 }

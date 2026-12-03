@@ -6,133 +6,128 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
 import { penduloData, galleryData } from '@/data/servicios/pendulo';
 import SimpleGallery from './SimpleGalery';
-import { FLORAL_BACKGROUND_URL } from '@/constants/floralBackground';
-// import TherapyPricing from '@/components/therapy/TherapyPricing';
+import { Divider, GoldParticles, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
+
+const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
 
 const BenefitIcon = ({ index }: { index: number }) => {
-  const icons = [
-    <Sparkles key="sparkles" className="text-brand-medium" />,
-    <RefreshCw key="refresh" className="text-brand-light" />,
-    <Shield key="shield" className="text-red-500" />,
-    <Zap key="zap" className="text-yellow-500" />,
-    <HeartPulse key="heart" className="text-green-500" />,
-    <Cross key="cross" className="text-blue-500" />,
-    <Sun key="sun" className="text-orange-500" />,
-    <Brain key="brain" className="text-brand-light" />,
-    <EyeOff key="eye" className="text-rose-500" />,
-    <Moon key="moon" className="text-violet-500" />,
-    <HeartPulse key="heart2" className="text-brand-light" />
-  ];
-  
-  return icons[index % icons.length];
+  const Icon = BENEFIT_ICONS[index % BENEFIT_ICONS.length];
+  return <Icon className="h-5 w-5 text-amethyst" aria-hidden="true" />;
 };
 
-export default function PenduloHebreo() {
+interface PenduloHebreoProps {
+  /** true en /servicios/pendulo-hebreo: el título va en un hero con <h1>. Dentro de otra página va como <h2>. */
+  standalone?: boolean;
+}
+
+export default function PenduloHebreo({ standalone = false }: PenduloHebreoProps) {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [benefitsOpen, setBenefitsOpen] = useState(false);
 
   const toggleSection = (id: string) => {
-    setActiveSection(curr => (curr === id ? null : id));
+    setActiveSection((curr) => (curr === id ? null : id));
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-12">
-      {/* Header */}
-      <div className="text-center space-y-4">
-        <div className="inline-flex items-center justify-center bg-gradient-to-r from-yellow-100/70 to-amber-100/50 rounded-full px-6 py-2 mb-3">
-          <Sparkles className="w-5 h-5 text-brand-medium mr-2" />
-          <span className="text-sm font-medium text-brand-medium">Terapia Energética</span>
-        </div>
-        
-        <h1 className="text-4xl md:text-5xl font-extrabold text-brand-dark">
-          {penduloData.title}
-        </h1>
-        
-        <p className="text-brand-medium text-lg mx-auto max-w-2xl leading-relaxed">
-          {penduloData.description}
-        </p>
-      </div>
+    <>
+      {standalone && <PageHero eyebrow="Terapia Energética" title={penduloData.title} subtitle={penduloData.description} />}
 
-      {/* Gallery */}
-      <SimpleGallery data={galleryData} />
+      <Section tone="ivory" width="lg">
+        <div className="space-y-14">
+          {/* Encabezado (cuando va dentro de otra página) */}
+          {!standalone && (
+            <Reveal className="text-center">
+              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-cream px-5 py-1.5 text-sm font-semibold text-amethyst">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                Terapia Energética
+              </span>
+              <h2 className="font-display text-3xl text-ink sm:text-4xl md:text-5xl">{penduloData.title}</h2>
+              <Divider tone="light" className="mt-4" />
+              <p className="mx-auto mt-5 max-w-2xl font-accent text-xl italic leading-relaxed text-ink-soft sm:text-2xl">
+                {penduloData.description}
+              </p>
+            </Reveal>
+          )}
 
-      {/* Benefits Section */}
-      <div className="bg-gradient-to-br from-amber-50/40 to-orange-50/20 rounded-2xl p-6 shadow-sm">
-        <div 
-          className="cursor-pointer"
-          onClick={() => setBenefitsOpen(!benefitsOpen)}
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-3 bg-white rounded-xl shadow-sm">
-                <HeartPulse className="w-6 h-6 text-brand-medium" />
-              </div>
-              <h2 className="text-2xl font-bold text-brand-dark">
-                {penduloData.benefitsSection.title}
-              </h2>
+          {/* Galería */}
+          <SimpleGallery data={galleryData} />
+
+          {/* Beneficios */}
+          <div className="card-gold overflow-hidden">
+            <button
+              type="button"
+              aria-expanded={benefitsOpen}
+              aria-controls="pendulo-beneficios"
+              onClick={() => setBenefitsOpen(!benefitsOpen)}
+              className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-gold/5 sm:p-6"
+            >
+              <span className="flex items-center gap-4">
+                <IconBadge size="sm">
+                  <HeartPulse />
+                </IconBadge>
+                <span className="font-display text-xl text-ink sm:text-2xl">{penduloData.benefitsSection.title}</span>
+              </span>
+              <ChevronDown
+                className={`h-6 w-6 shrink-0 text-gold-deep transition-transform ${benefitsOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div id="pendulo-beneficios" hidden={!benefitsOpen} className="border-t border-gold/30 p-5 sm:p-6">
+              <ul className="grid gap-3 md:grid-cols-2">
+                {penduloData.benefitsSection.benefits.map((benefit, index) => (
+                  <li key={index} className="flex items-start gap-3 rounded-xl border border-gold/25 bg-ivory p-3">
+                    <span className="mt-0.5">
+                      <BenefitIcon index={index} />
+                    </span>
+                    <p className="text-ink-soft">{benefit.text}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ChevronDown 
-              className={`w-6 h-6 text-brand-medium transition-transform ${benefitsOpen ? 'rotate-180' : ''}`}
-            />
           </div>
-        </div>
-        
-        {benefitsOpen && (
-          <div className="mt-6 grid md:grid-cols-2 gap-4">
-            {penduloData.benefitsSection.benefits.map((benefit, index) => (
-              <div key={index} className="flex items-start gap-3 p-3 bg-white/80 rounded-lg">
-                <div className="mt-1">
-                  <BenefitIcon index={index} />
-                </div>
-                <p className="text-brand-medium">{benefit.text}</p>
-              </div>
+
+          {/* Acordeón */}
+          <div className="space-y-3">
+            {penduloData.accordionSections.map((sec) => (
+              <AccordionItem
+                key={sec.id}
+                id={sec.id}
+                title={sec.title}
+                content={<div className="max-w-none text-ink-soft">{sec.content}</div>}
+                iconType={sec.iconType}
+                isOpen={activeSection === sec.id}
+                onClick={() => toggleSection(sec.id)}
+              />
             ))}
           </div>
-        )}
-      </div>
 
-      {/* Accordion Sections */}
-      <div className="space-y-4">
-        {penduloData.accordionSections.map((sec) => (
-          <AccordionItem
-            key={sec.id}
-            id={sec.id}
-            title={sec.title}
-            content={
-              <div className="prose prose-stone max-w-none text-brand-medium">
-                {sec.content}
+          {/* CTA */}
+          <Reveal>
+            <div className="card-gold-dark relative mx-auto max-w-2xl overflow-hidden px-6 py-10 text-center sm:px-10">
+              <GoldParticles />
+              <div className="relative">
+                <p className="mb-6 font-accent text-xl italic leading-relaxed text-cream sm:text-2xl">
+                  Agenda una sesión y comienza tu camino hacia el equilibrio y sanación integral.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => window.open(penduloData.ctaButton.link, '_blank', 'noopener,noreferrer')}
+                  className="btn-sathya btn-sathya-lg"
+                >
+                  <WhatsAppIcon className="h-5 w-5" />
+                  {penduloData.ctaButton.text}
+                </button>
               </div>
-            }
-            iconType={sec.iconType}
-            isOpen={activeSection === sec.id}
-            onClick={() => toggleSection(sec.id)}
-          />
-        ))}
-      </div>
-
-      {/* CTA Section */}
-      <div className="text-center py-8">
-        <div className="relative overflow-hidden rounded-2xl p-8 shadow-xl max-w-2xl mx-auto">
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: `url('${FLORAL_BACKGROUND_URL}')`,
-            }}
-          />
-          <div className="relative z-10">
-            <p className="mb-6 text-brand-dark font-lora-medium text-lg">
-              Agenda una sesión y comienza tu camino hacia el equilibrio y sanación integral.
-            </p>
-            <button
-              onClick={() => window.open(penduloData.ctaButton.link, '_blank', 'noopener,noreferrer')}
-              className="btn-gold inline-flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3"
-            >
-              <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5" />
-              {penduloData.ctaButton.text}
-            </button>
-          </div>
+            </div>
+          </Reveal>
         </div>
-      </div>
-    </div>
+      </Section>
+    </>
   );
+}
+
+/** Página /servicios/pendulo-hebreo */
+export function PenduloHebreoPage() {
+  return <PenduloHebreo standalone />;
 }
