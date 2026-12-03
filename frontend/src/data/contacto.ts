@@ -7,6 +7,11 @@ export const contactoHero = {
     'Cada proceso de sanación empieza con una conversación. Cuéntame qué estás viviendo y encontraremos el acompañamiento que tu alma necesita.',
 };
 
+/** Correo de contacto y enlace mailto: con el asunto prellenado */
+export const correoContacto = 'elabsolutouniversal@gmail.com';
+export const asuntoCorreo = 'Consulta desde la web - Absoluto Universal';
+export const mailtoContacto = `mailto:${correoContacto}?subject=${encodeURIComponent(asuntoCorreo)}`;
+
 /** Servicios reales del sitio, para el selector del formulario */
 export const serviciosContacto = [
   'Método SATHYA (Sanación Transpersonal, Holística y Akasha)',
@@ -46,9 +51,8 @@ export const datosAtencion: DatoAtencion[] = [
   {
     icon: 'correo',
     titulo: 'Correo electrónico',
-    // TODO: reemplazar por el correo real de contacto (y el href mailto:)
-    detalle: 'correo@absolutouniversal.com',
-    href: 'mailto:correo@absolutouniversal.com',
+    detalle: correoContacto,
+    href: mailtoContacto,
   },
   {
     icon: 'pago',

@@ -6,7 +6,7 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { Button, IconBadge, PageHero, Reveal, Section, SocialSection } from '@/components/sathya';
 import { WHATSAPP_BOOKING_URL, WHATSAPP_DISPLAY } from '@/constants/booking';
 import { SITE_LOGO_ALT, SITE_OG_IMAGE_URL } from '@/constants/siteLogo';
-import { contactoHero, datosAtencion, faqsContacto, type DatoAtencion } from '@/data/contacto';
+import { contactoHero, correoContacto, datosAtencion, faqsContacto, mailtoContacto, type DatoAtencion } from '@/data/contacto';
 
 const DESCRIPTION =
   'Escríbeme por WhatsApp o desde el formulario para reservar tu sesión de Método SATHYA, Tarot terapéutico, Registros Akáshicos o Péndulo Hebreo. Atención online e internacional.';
@@ -62,6 +62,18 @@ export default function ContactoPage() {
               <h2 className="font-display text-2xl text-ink sm:text-3xl">Envíame tu mensaje</h2>
               <div className="mb-6 mt-3 h-px w-24 bg-gradient-to-r from-gold to-transparent" aria-hidden="true" />
               <ContactForm />
+
+              {/* Opción secundaria: correo */}
+              <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-gold/30 pt-6">
+                <Mail className="h-5 w-5 shrink-0 text-amethyst" aria-hidden="true" />
+                <p className="text-ink-soft">¿Prefieres escribir por correo?</p>
+                <a
+                  href={mailtoContacto}
+                  className="font-semibold text-amethyst underline decoration-gold/60 underline-offset-4 transition-colors hover:text-ink"
+                >
+                  {correoContacto}
+                </a>
+              </div>
             </div>
           </Reveal>
 

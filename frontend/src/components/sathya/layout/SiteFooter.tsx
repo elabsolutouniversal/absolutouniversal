@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { SITE_LOGO_MARK_URL } from '@/constants/siteLogo';
 import { WHATSAPP_BOOKING_URL, WHATSAPP_DISPLAY } from '@/constants/booking';
 import { socialMediaData } from '@/data/RedesSocialesData';
+import { correoContacto, mailtoContacto } from '@/data/contacto';
 import { BookingButton } from '../Button';
 import { Divider } from '../Divider';
 import { GoldParticles } from '../ornaments';
@@ -92,6 +93,10 @@ export default function SiteFooter() {
           >
             <MessageCircle className="h-5 w-5 text-gold-light" aria-hidden="true" />
             WhatsApp {WHATSAPP_DISPLAY}
+          </a>
+          <a href={mailtoContacto} className={`mt-3 flex items-center gap-2 break-all ${linkClass}`}>
+            <Mail className="h-5 w-5 shrink-0 text-gold-light" aria-hidden="true" />
+            {correoContacto}
           </a>
           <div className="mt-5">
             <BookingButton size="sm" />
