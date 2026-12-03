@@ -1,94 +1,53 @@
-# 🎨 Guía de Fuentes - Lora
+# Guía de tipografía — Sistema SATHYA
 
-## Configuración Global
+El sitio usa tres fuentes de Google cargadas con `next/font` en `src/app/layout.tsx`.
+No hay cursiva global: el texto es recto y la cursiva se aplica solo donde se indica.
 
-El proyecto ahora usa **Lora** como fuente principal, con **cursiva por defecto** para crear un aspecto más elegante y distintivo. Lora es una fuente serif elegante diseñada específicamente para excelente legibilidad en pantallas.
+| Uso | Fuente | Clase de Tailwind | Variable CSS |
+| --- | --- | --- | --- |
+| Títulos (mayúsculas clásicas) | Cinzel 400–700 | `font-display` | `--font-cinzel` |
+| Subtítulos, citas y frases destacadas (en cursiva) | Cormorant Garamond 400–600, normal e itálica | `font-accent italic` | `--font-cormorant` |
+| Texto corrido, botones y formularios | EB Garamond 400–600, normal e itálica | `font-body` (es la fuente por defecto) | `--font-eb-garamond` |
 
-## Clases de Fuente Disponibles
+Los tokens están en el bloque `@theme` de `src/app/globals.css` y la base del sitio
+(EB Garamond, color tinta `#2A1240`, fondo marfil `#FCF9F4`) en su `@layer base`.
 
-### Clases Principales (Cursiva por defecto)
-- `.font-lora` - Fuente normal en cursiva
-- `.font-lora-bold` - Fuente negrita en cursiva
-- `.font-lora-medium` - Fuente media en cursiva
-- `.font-lora-semibold` - Fuente semi-negrita en cursiva
+## Cuándo usar cada una
 
-### Clases con Estilo Normal (Para elementos que necesiten legibilidad)
-- `.font-lora-normal` - Fuente normal sin cursiva
-- `.font-lora-bold-normal` - Fuente negrita sin cursiva
+- **Cinzel (`font-display`)**: `h1`–`h3`, nombres de servicios, etiquetas como «ETAPA 1»,
+  antetítulos en mayúsculas espaciadas (`text-xs tracking-[0.35em] uppercase`).
+  Sobre fondo oscuro, combínala con `.text-gold-gradient`; sobre crema, con `text-ink`.
+- **Cormorant Garamond (`font-accent italic`)**: subtítulos de sección, frases inspiradoras,
+  citas y testimonios destacados. No la uses para párrafos largos.
+- **EB Garamond (por defecto)**: todo lo demás. No hace falta clase.
 
-### Clases de Utilidad
-- `.font-normal-style` - Aplica estilo normal a cualquier elemento
-- `.font-italic-style` - Aplica estilo cursiva a cualquier elemento
+## Ejemplos
 
-## Cuándo Usar Cada Estilo
+```tsx
+// Título de sección con subtítulo: usa el componente, ya aplica las fuentes
+<SectionTitle eyebrow="Testimonios" title="Experiencias que transforman vidas" subtitle="…" />
 
-### ✅ Usar Cursiva (Por defecto)
-- Títulos principales
-- Subtítulos
-- Párrafos de texto
-- Descripciones
-- Contenido narrativo
+// Título dorado sobre fondo oscuro
+<h2 className="font-display text-gold-gradient text-4xl">MÉTODO SATHYA</h2>
 
-### ✅ Usar Estilo Normal
-- Logos y marcas
-- Botones y elementos interactivos
-- Formularios (inputs, labels)
-- Código y elementos técnicos
-- Números y datos importantes
+// Subtítulo en cursiva elegante
+<p className="font-accent italic text-2xl text-lavender-soft">Sanación Transpersonal Holística y Akasha</p>
 
-## Ejemplos de Uso
-
-```jsx
-// Título elegante en cursiva
-<h1 className="font-lora-bold text-3xl">
-  Mi Título Elegante
-</h1>
-
-// Párrafo en cursiva
-<p className="font-lora">
-  Este texto aparecerá en cursiva elegante
-</p>
-
-// Botón con texto normal para mejor legibilidad
-<button className="font-normal-style">
-  Hacer clic aquí
-</button>
-
-// Logo con estilo normal
-<span className="font-lora-bold-normal">
-  EL ABSOLUTO UNIVERSAL
-</span>
+// Texto corrido (sin clase de fuente)
+<p className="text-ink-soft leading-relaxed">…</p>
 ```
 
-## Características de Lora
+## Componentes que ya resuelven la tipografía
 
-- **Elegante y suave** - Perfecta para proyectos de bienestar
-- **Excelente legibilidad** - Diseñada específicamente para pantallas
-- **Cursiva excepcional** - Trazos fluidos y naturales
-- **Múltiples pesos** - Del 400 (normal) al 700 (bold)
-- **Optimizada para web** - Carga rápida y rendimiento
-- **Compatibilidad universal** - Funciona en todos los navegadores
+En `src/components/sathya` (`import { … } from '@/components/sathya'`):
+`PageHero`, `SectionTitle`, `Section`, `Button` / `BookingButton`, `ServiceCard`, `StageCard`,
+`Ribbon`, `TrustItem`, `CheckList`, `Disclosure`, `Divider`. Úsalos antes de escribir estilos a mano.
 
-## Beneficios del Diseño en Cursiva con Lora
+## Notas
 
-1. **Aspecto más elegante** - Transmite sofisticación y profesionalismo
-2. **Mejor legibilidad** - Lora está optimizada para pantallas
-3. **Distintivo** - Hace que tu sitio se destaque de la competencia
-4. **Cohesión visual** - Crea una identidad visual consistente
-5. **Perfecta para bienestar** - La cursiva suave transmite calidez y elegancia
-
-## Ventajas de Lora sobre otras fuentes
-
-- **Más suave** que Playfair Display
-- **Mejor legibilidad** en dispositivos móviles
-- **Cursiva más natural** y fluida
-- **Optimizada para contenido extenso**
-- **Ideal para temáticas espirituales** y de bienestar
-
-## Notas Importantes
-
-- Los elementos interactivos (botones, enlaces) mantienen estilo normal para mejor usabilidad
-- El código y elementos técnicos siempre usan estilo normal
-- La fuente se carga automáticamente desde Google Fonts
-- Todas las clases son responsivas y funcionan en todos los dispositivos
-- Lora es especialmente buena para contenido de bienestar y desarrollo personal 
+- Las clases de utilidad del sistema (`.btn-sathya`, `.card-gold`, `.card-gold-dark`,
+  `.bg-cosmic`, `.bg-cream-paper`, `.text-gold-gradient`, `.input-sathya`, `.frame-gold`)
+  están en `src/styles/sathya.css`.
+- En CSS propio no uses `var(--font-body)` ni `var(--font-display)`: Tailwind no las publica
+  (`@theme inline`). Usa las variables de `next/font` (`var(--font-eb-garamond)`, etc.).
+- Las animaciones respetan `prefers-reduced-motion`.
