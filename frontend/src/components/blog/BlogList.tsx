@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { BlogPost, BlogSearchFilters } from '@/types/blog';
 import BlogSearch from './BlogSearch';
 import BlogCard from './BlogCard';
@@ -63,16 +63,12 @@ const BlogList: React.FC<BlogListProps> = ({
   const endIndex = startIndex + postsPerPage;
   const currentPosts = filteredPosts.slice(startIndex, endIndex);
 
-  // Manejar cambios en los filtros
-  useEffect(() => {
-    // Reset página cuando cambien los filtros
-    setCurrentPage(1);
-  }, [searchFilters]);
-
   // Handlers - Memoizados para evitar re-renders
   const handleSearch = useCallback((filters: BlogSearchFilters) => {
     setIsLoading(true);
     setSearchFilters(filters);
+    // Reset página cuando cambien los filtros
+    setCurrentPage(1);
     
     // Simular loading corto para UX
     setTimeout(() => {
@@ -106,6 +102,7 @@ const BlogList: React.FC<BlogListProps> = ({
 
   const resetSearch = useCallback(() => {
     setSearchFilters({ query: '', categoria: '', tag: '' });
+    setCurrentPage(1);
   }, []);
 
   return (

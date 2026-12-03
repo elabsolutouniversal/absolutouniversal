@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence } from 'framer-motion';
 
@@ -15,15 +15,23 @@ interface Props {
 export default function SimpleGallery({ data = galleryData }: Props) {
   const [currentImageIndex, setCurrentImageIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(0);
+  const isLightboxOpen = currentImageIndex !== null;
+
+  // Bloquea el scroll de la página mientras el visor está abierto
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [isLightboxOpen]);
 
   const openLightbox = (index: number) => {
     setCurrentImageIndex(index);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeLightbox = () => {
     setCurrentImageIndex(null);
-    document.body.style.overflow = 'auto';
   };
 
   const goToPrev = () => {

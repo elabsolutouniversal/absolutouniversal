@@ -30,13 +30,19 @@ function isActive(pathname: string, href: string) {
 
 export default function SiteHeader() {
   const pathname = usePathname() ?? '';
-  const [open, setOpen] = useState(false);
+  // Ruta en la que se abrió el menú móvil: al cambiar de página deja de coincidir y el menú se cierra solo
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (value: boolean | ((prev: boolean) => boolean)) =>
+    setOpenOn((prevPath) => {
+      const next = typeof value === 'function' ? value(prevPath === pathname) : value;
+      return next ? pathname : null;
+    });
 
-  // Cierra el menú móvil al cambiar de página o con Escape
-  useEffect(() => setOpen(false), [pathname]);
+  // Cierra el menú móvil con Escape
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenOn(null);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);

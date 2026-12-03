@@ -28,8 +28,10 @@ export default function Lightbox({
   onPrev,
   direction
 }: LightboxProps) {
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [imageError, setImageError] = useState(false);
+  const [loadedIndex, setLoadedIndex] = useState<number | null>(null);
+  const [errorIndex, setErrorIndex] = useState<number | null>(null);
+  const imageLoaded = loadedIndex === currentIndex;
+  const imageError = errorIndex === currentIndex;
 
   // Navegación con teclado
   useEffect(() => {
@@ -51,12 +53,6 @@ export default function Lightbox({
     preventScrollOnSwipe: true,
     delta: 50
   });
-
-  // Resetear estado de imagen al cambiar
-  useEffect(() => {
-    setImageLoaded(false);
-    setImageError(false);
-  }, [currentIndex]);
 
   return (
     <motion.div
@@ -140,8 +136,8 @@ export default function Lightbox({
                 }`}
                 sizes="(max-width: 768px) 90vw, (max-width: 1200px) 80vw, 1200px"
                 priority
-                onLoad={() => setImageLoaded(true)}
-                onError={() => setImageError(true)}
+                onLoad={() => setLoadedIndex(currentIndex)}
+                onError={() => setErrorIndex(currentIndex)}
               />
             )}
           </motion.div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Search, Filter, ShoppingBag } from 'lucide-react';
 import { productos, categorias, Producto } from '@/data/tienda/productos';
 import ProductoCard from './ProductoCard';
@@ -12,7 +12,6 @@ import MiniCarrito from './MiniCarrito';
 import { useCarrito } from '@/contexts/CarritoContext';
 
 export default function TiendaPrincipal() {
-  const [productosFiltrados, setProductosFiltrados] = useState<Producto[]>(productos);
   const [categoriaActiva, setCategoriaActiva] = useState<string>('todas');
   const [busqueda, setBusqueda] = useState('');
   const [ordenarPor, setOrdenarPor] = useState<'nombre' | 'precio' | 'destacado'>('destacado');
@@ -25,9 +24,9 @@ export default function TiendaPrincipal() {
   } | null>(null);
   const { state } = useCarrito();
 
-  // Filtrar productos
-  useEffect(() => {
-    let filtrados = productos;
+  // Filtrar y ordenar productos (copia del array para no reordenar los datos originales)
+  const productosFiltrados = useMemo(() => {
+    let filtrados = [...productos];
 
     // Filtrar por categoría
     if (categoriaActiva !== 'todas') {
@@ -57,19 +56,18 @@ export default function TiendaPrincipal() {
       }
     });
 
-    setProductosFiltrados(filtrados);
+    return filtrados;
   }, [categoriaActiva, busqueda, ordenarPor]);
 
   const totalItems = state.items.reduce((total, item) => total + item.cantidad, 0);
 
 
 
-  // Mostrar mini carrito solo cuando el usuario lo quiera ver
-  useEffect(() => {
-    if (isCarritoAbierto) {
-      setIsMiniCarritoVisible(false);
-    }
-  }, [isCarritoAbierto]);
+  // Al abrir el carrito completo se oculta el mini carrito
+  const abrirCarrito = () => {
+    setIsCarritoAbierto(true);
+    setIsMiniCarritoVisible(false);
+  };
 
 
 
@@ -110,7 +108,7 @@ export default function TiendaPrincipal() {
               
               <button
                 type="button"
-                onClick={() => setIsCarritoAbierto(true)}
+                onClick={abrirCarrito}
                 aria-label={`Abrir carrito (${totalItems} productos)`}
                 className="relative rounded-full border border-gold-light bg-[radial-gradient(circle_at_35%_28%,#7A3FB0_0%,#3D1A5C_55%,#2A1240_100%)] p-3 text-gold-light shadow-[0_0_0_3px_rgba(201,150,63,0.22)] transition-transform duration-300 hover:scale-105"
               >
@@ -252,10 +250,7 @@ export default function TiendaPrincipal() {
       <MiniCarrito 
         isVisible={isMiniCarritoVisible}
         onToggle={() => setIsMiniCarritoVisible(!isMiniCarritoVisible)}
-        onOpenCarritoCompleto={() => {
-          setIsCarritoAbierto(true);
-          setIsMiniCarritoVisible(false);
-        }}
+        onOpenCarritoCompleto={abrirCarrito}
       />
 
       {/* Notificación de producto agregado */}

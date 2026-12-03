@@ -15,13 +15,15 @@ interface NotificacionProductoProps {
 }
 
 export default function NotificacionProducto({ producto, onClose, onVerCarrito }: NotificacionProductoProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  // Producto para el que ya se ocultó la notificación (cada producto agregado es un objeto nuevo)
+  const [hiddenFor, setHiddenFor] = useState<NotificacionProductoProps['producto']>(null);
+  const isVisible = producto !== null && hiddenFor !== producto;
+  const setIsVisible = (visible: boolean) => setHiddenFor(visible ? null : producto);
 
   useEffect(() => {
     if (producto) {
-      setIsVisible(true);
       const timer = setTimeout(() => {
-        setIsVisible(false);
+        setHiddenFor(producto);
         setTimeout(onClose, 300); // Esperar animación de salida
       }, 3000);
 
