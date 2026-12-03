@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BookingButton, Divider, FlowerOfLife, GoldParticles, Lotus, Reveal } from '@/components/sathya';
+import { BookingButton, Divider, FlowerOfLife, GoldParticles, Lotus } from '@/components/sathya';
 import { heroContent } from '@/data/home/homeSathya';
 
 export default function SathyaHero() {
@@ -11,8 +11,8 @@ export default function SathyaHero() {
       <div className="pointer-events-none absolute -right-32 -top-24 h-[26rem] w-[26rem] rounded-full bg-[#7A3FB0]/25 blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:pt-4">
-        {/* Texto */}
-        <Reveal className="relative z-10 text-center lg:pb-10" y={16}>
+        {/* Texto, sin animación de entrada: se pinta desde el primer render */}
+        <div className="relative z-10 text-center lg:pb-10">
           <h1 id="hero-titulo" className="font-display leading-[0.95] drop-shadow-[0_0_22px_rgba(243,214,138,0.3)]">
             <span className="text-gold-gradient block text-[2.9rem] sm:text-6xl lg:text-[4.4rem]">{heroContent.titleTop}</span>
             <span className="text-gold-gradient block text-[4.1rem] font-medium sm:text-[5.5rem] lg:text-[7rem]">
@@ -28,7 +28,7 @@ export default function SathyaHero() {
           <Divider className="mt-4" />
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-cream/85 sm:text-xl">{heroContent.description}</p>
           <BookingButton size="lg" className="mt-8" />
-        </Reveal>
+        </div>
 
         {/* Retrato con flor de la vida, halo y loto */}
         <div className="relative mx-auto aspect-square w-full max-w-[24rem] sm:max-w-[30rem] lg:max-w-[36rem]">
@@ -48,8 +48,10 @@ export default function SathyaHero() {
               src={heroContent.image}
               alt={heroContent.imageAlt}
               fill
-              priority
-              sizes="(min-width: 1024px) 400px, (min-width: 640px) 340px, 280px"
+              preload
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 404px, (min-width: 640px) 336px, 72vw"
               className="object-cover object-[50%_45%]"
             />
             {/* Velo ciruela para integrar la foto con el fondo */}
