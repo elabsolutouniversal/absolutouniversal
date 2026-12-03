@@ -1,0 +1,125 @@
+'use client';
+
+import { useId } from 'react';
+import clsx from 'clsx';
+
+type SvgProps = { className?: string };
+
+/** Estrella de 4 puntas (separadores y destellos). */
+export function Star4({ className }: SvgProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z" />
+    </svg>
+  );
+}
+
+// Flor de la vida: 19 círculos en red hexagonal dentro de un doble círculo exterior
+const R = 20;
+const FLOWER_POINTS: [number, number][] = [[0, 0]];
+for (let k = 0; k < 6; k++) {
+  const a = (k * Math.PI) / 3;
+  const b = a + Math.PI / 6;
+  FLOWER_POINTS.push([R * Math.cos(a), R * Math.sin(a)]);
+  FLOWER_POINTS.push([2 * R * Math.cos(a), 2 * R * Math.sin(a)]);
+  FLOWER_POINTS.push([Math.sqrt(3) * R * Math.cos(b), Math.sqrt(3) * R * Math.sin(b)]);
+}
+
+/** Flor de la vida dorada en trazo fino. */
+export function FlowerOfLife({ className }: SvgProps) {
+  const id = useId();
+  return (
+    <svg viewBox="-66 -66 132 132" className={className} fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-g`} x1="0" y1="-60" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FCEBB8" />
+          <stop offset="0.5" stopColor="#F3D68A" />
+          <stop offset="1" stopColor="#C9963F" />
+        </linearGradient>
+      </defs>
+      <g stroke={`url(#${id}-g)`} strokeWidth="0.45">
+        {FLOWER_POINTS.map(([x, y], i) => (
+          <circle key={i} cx={x.toFixed(3)} cy={y.toFixed(3)} r={R} />
+        ))}
+        <circle r={3 * R} strokeWidth="0.7" />
+        <circle r={3 * R + 3} strokeWidth="0.35" />
+      </g>
+    </svg>
+  );
+}
+
+// Pétalo con la base en (100, 105)
+const petal = (h: number, w: number) =>
+  `M100 105C${100 - w} ${105 - h * 0.45} ${100 - w * 0.6} ${105 - h * 0.85} 100 ${105 - h}` +
+  `C${100 + w * 0.6} ${105 - h * 0.85} ${100 + w} ${105 - h * 0.45} 100 105Z`;
+
+const LOTUS_PETALS: { angle: number; h: number; w: number; layer: number }[] = [
+  { angle: -82, h: 58, w: 16, layer: 0 },
+  { angle: 82, h: 58, w: 16, layer: 0 },
+  { angle: -54, h: 72, w: 20, layer: 1 },
+  { angle: 54, h: 72, w: 20, layer: 1 },
+  { angle: -27, h: 86, w: 22, layer: 2 },
+  { angle: 27, h: 86, w: 22, layer: 2 },
+  { angle: 0, h: 96, w: 24, layer: 3 },
+];
+
+/**
+ * Flor de loto.
+ * - `filled`: pétalos lavanda con degradado y filo dorado (hero, banda de cierre).
+ * - `line`: solo contorno, para esquinas de tarjetas y fondos crema (usa currentColor).
+ */
+export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 'filled' | 'line' }) {
+  const id = useId();
+  if (variant === 'line') {
+    return (
+      <svg viewBox="0 0 200 112" className={className} fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+        {LOTUS_PETALS.map((p, i) => (
+          <path key={i} d={petal(p.h, p.w)} transform={`rotate(${p.angle} 100 105)`} />
+        ))}
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 200 112" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-front`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FBF6FF" />
+          <stop offset="0.45" stopColor="#D9C6F0" />
+          <stop offset="1" stopColor="#8E63C2" />
+        </linearGradient>
+        <linearGradient id={`${id}-back`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#E9DDF7" />
+          <stop offset="1" stopColor="#6E3FA3" />
+        </linearGradient>
+      </defs>
+      {LOTUS_PETALS.map((p, i) => (
+        <path
+          key={i}
+          d={petal(p.h, p.w)}
+          transform={`rotate(${p.angle} 100 105)`}
+          fill={`url(#${id}-${p.layer < 2 ? 'back' : 'front'})`}
+          stroke="#F3D68A"
+          strokeOpacity={0.55}
+          strokeWidth="0.8"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Voluta dorada para los extremos de la cinta. Apunta hacia la izquierda; usar `-scale-x-100` para el lado derecho. */
+export function Flourish({ className }: SvgProps) {
+  return (
+    <svg viewBox="0 0 64 40" className={className} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M62 20C48 20 40 8 26 9 14 10 10 22 18 26c6 3 11-3 7-7-3-2-6 0-5 2" />
+      <path d="M62 20C50 24 42 34 30 33" />
+      <path d="M40 15c-3-6-9-8-14-6 4 1 8 4 14 6Z" fill="currentColor" fillOpacity="0.35" />
+      <path d="M44 27c-2 6-8 9-13 8 4-2 8-5 13-8Z" fill="currentColor" fillOpacity="0.35" />
+    </svg>
+  );
+}
+
+/** Capa de partículas doradas (CSS puro, ver .gold-particles). */
+export function GoldParticles({ className }: SvgProps) {
+  return <div className={clsx('gold-particles', className)} aria-hidden="true" />;
+}
