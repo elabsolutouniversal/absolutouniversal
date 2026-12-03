@@ -1,17 +1,13 @@
 // app/(website)/servicios/[slug]/page.tsx
 import { notFound } from 'next/navigation';
 import { PenduloHebreoPage } from '@/components/servicios/pendulo/PenduloHebreo';
-import PsicoEducacion from '@/components/servicios/psicoEducacion/PsicoEducacion';
 import TarotPredictivo from '@/components/servicios/tarotPredictivo/TarotPredictivo';
 import TerapiaIntegrativaHolistica from '@/components/servicios/terapia-integrativa-holistica/TerapiaIntegrativa-Holistica';
 import TarotAkashico from '@/components/servicios/tarotAkashico/TarotAkashico';
-import MetodoSathya from '@/components/servicios/metodoSathya/MetodoSathya';
 
 const componentBySlug: Record<string, React.ComponentType> = {
   'sanacion-integrativa-holistica': TerapiaIntegrativaHolistica,
   'tarot-predictivo': TarotPredictivo,
-  'psicoeducacion-consciente': PsicoEducacion,
-  'metodoSathya': MetodoSathya,
   'pendulo-hebreo': PenduloHebreoPage,
   'tarot-akashico': TarotAkashico,
 };
