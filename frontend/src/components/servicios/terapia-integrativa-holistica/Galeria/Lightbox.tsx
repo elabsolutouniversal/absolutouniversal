@@ -19,7 +19,7 @@ export default function Lightbox({
 
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-plum-950/95 p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -35,7 +35,7 @@ export default function Lightbox({
         onClick={(e: React.MouseEvent) => e.stopPropagation()}
       >
         <button
-          className="absolute top-4 right-4 md:-right-16 md:top-0 text-white hover:text-brand-light transition-colors bg-black/50 hover:bg-black/70 rounded-full p-3 backdrop-blur-sm z-10"
+          className="absolute top-4 right-4 md:-right-16 md:top-0 text-gold-light hover:text-white transition-colors border border-gold/50 bg-plum-900/70 hover:bg-plum-800 rounded-full p-3 backdrop-blur-sm z-10"
           onClick={onClose}
           aria-label="Cerrar imagen"
         >
@@ -45,7 +45,7 @@ export default function Lightbox({
         <div className="relative w-full h-[80vh] md:h-[85vh] flex items-center justify-center">
           {!imageLoaded && !imageError && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-12 h-12 border-4 border-brand-medium border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-12 h-12 border-4 border-gold border-t-transparent rounded-full animate-spin"></div>
             </div>
           )}
 
@@ -79,7 +79,7 @@ export default function Lightbox({
             transition={{ delay: 0.3 }}
             className="absolute bottom-4 left-1/2 transform -translate-x-1/2"
           >
-            <p className="text-white text-center text-lg font-medium bg-black/60 backdrop-blur-sm rounded-full px-6 py-2 whitespace-nowrap">
+            <p className="text-gold-light text-center text-lg font-medium bg-plum-900/80 border border-gold/40 backdrop-blur-sm rounded-full px-6 py-2 whitespace-nowrap">
               {titulo}
             </p>
           </motion.div>
