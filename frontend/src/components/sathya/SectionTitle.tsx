@@ -32,7 +32,7 @@ export function SectionTitle({
       {eyebrow && (
         <p
           className={clsx(
-            'mb-3 flex items-center justify-center gap-4 font-display text-xs tracking-[0.35em] uppercase sm:text-sm',
+            'mb-3 flex items-center justify-center gap-4 font-display text-xs font-semibold tracking-[0.35em] uppercase sm:text-sm',
             dark ? 'text-gold-light' : 'text-gold-deep'
           )}
         >
