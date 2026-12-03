@@ -1,6 +1,7 @@
 import { courses } from '@/data/servicios/cursos';
 import { notFound } from 'next/navigation';
-import { Calendar, Clock, Users, Award, CheckCircle, BookOpen } from 'lucide-react';
+import { Calendar, Clock, Users, Award, BookOpen } from 'lucide-react';
+import { Button, CheckList, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
 import Image from 'next/image';
 
 
@@ -21,128 +22,101 @@ export default async function CourseDetailPage({
   const course = await fetchCourse(slug);
 
   if (!course) return notFound();
-    return (
-        <main className="min-h-screen bg-gradient-to-b from-stone-50 via-amber-50/40 to-orange-50/20 py-12">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header del curso */}
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-brand-light/20">
-                    <div className="md:flex">
-                        {/* Imagen principal */}
-                        <div className="md:w-1/2 relative">
-                            <Image
-                                src={course.image}
-                                alt={course.title}
-                                  width={400}         // ancho en px
-                             height={240}    
-                                className="w-full h-full object-cover"
-                            />
-                            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-dark/80 to-transparent p-6">
-                                <h1 className="text-3xl font-lora-bold text-white">
-                                    {course.title}
-                                </h1>
-                            </div>
-                        </div>
 
-                        {/* Información básica */}
-                        <div className="md:w-1/2 p-6 space-y-4">
-                            <div className="flex flex-wrap items-center gap-4">
-                                <div className="flex items-center text-brand-dark">
-                                    <Calendar className="w-5 h-5 mr-2" />
-                                    <span className="font-lora-semibold">
-                                        Inicia: {course.fechaInicio}
-                                    </span>
-                                </div>
-                                <div className="flex items-center text-brand-dark">
-                                    <Clock className="w-5 h-5 mr-2" />
-                                    <span className="font-lora-semibold">
-                                        Duración: {course.duracion}
-                                    </span>
-                                </div>
-                            </div>
+  return (
+    <div className="sathya min-h-screen">
+      {/* Cabecera del curso */}
+      <PageHero
+        eyebrow="Curso"
+        title={course.title}
+        aside={
+          <div className="frame-gold relative mx-auto aspect-[5/3] w-full max-w-xl">
+            <Image src={course.image} alt={course.title} width={400} height={240} className="h-full w-full object-cover" priority />
+          </div>
+        }
+      >
+        <div className="space-y-5 text-left">
+          <ul className="flex flex-wrap justify-center gap-3 lg:justify-start">
+            <li className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-white/5 px-4 py-1.5 text-cream">
+              <Calendar className="h-5 w-5 text-gold-light" aria-hidden="true" />
+              <span className="font-semibold">Inicia: {course.fechaInicio}</span>
+            </li>
+            <li className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-white/5 px-4 py-1.5 text-cream">
+              <Clock className="h-5 w-5 text-gold-light" aria-hidden="true" />
+              <span className="font-semibold">Duración: {course.duracion}</span>
+            </li>
+          </ul>
 
-                            <div className="pt-4">
-                                {course.precioOriginal && (
-                                    <span className="text-brand-light line-through mr-2">
-                                        {course.precioOriginal}
-                                    </span>
-                                )}
-                                <span className="text-3xl font-lora-bold text-brand-dark">
-                                    {course.price}
-                                </span>
-                            </div>
+          <p className="text-center lg:text-left">
+            {course.precioOriginal && <span className="mr-2 text-lg text-cream/60 line-through">{course.precioOriginal}</span>}
+            <span className="text-gold-gradient font-display text-4xl">{course.price}</span>
+          </p>
 
-                            <p className="text-brand-medium font-lora">{course.resumen}</p>
+          <p className="text-center text-lg leading-relaxed text-cream/90 lg:text-left">{course.resumen}</p>
 
-                            <a
-                                href="https://wa.me/51962305362?text=Hola%20deseo%20inscribirme%20en%20el%20curso"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn-gold inline-flex w-full md:w-auto items-center justify-center px-6 py-3 text-center"
-                            >
-                                Inscribirse ahora
-                            </a>
-                        </div>
-                    </div>
-                </div>
+          <div className="text-center lg:text-left">
+            <Button
+              href="https://wa.me/51962305362?text=Hola%20deseo%20inscribirme%20en%20el%20curso"
+              external
+              calendar
+              arrow
+              size="lg"
+              className="w-full sm:w-auto"
+              aria-label="Inscribirse ahora por WhatsApp (se abre en una pestaña nueva)"
+            >
+              Inscribirse ahora
+            </Button>
+          </div>
+        </div>
+      </PageHero>
 
-                {/* Contenido detallado */}
-                <div className="mt-8 grid md:grid-cols-3 gap-8">
-                    {/* Contenido del curso */}
-                    <div className="md:col-span-2 bg-white rounded-xl shadow-lg p-6 border border-brand-light/20">
-                        <h2 className="text-2xl font-lora-bold text-brand-dark mb-4 flex items-center">
-                            <BookOpen className="w-6 h-6 mr-2 text-brand-medium" />
-                            Contenido del Curso
-                        </h2>
-                        <ul className="space-y-3">
-                            {course.contenido.map((item, index) => (
-                                <li key={index} className="flex items-start">
-                                    <CheckCircle className="w-5 h-5 text-brand-medium mt-0.5 mr-2 flex-shrink-0" />
-                                    <span className="text-brand-medium font-lora">{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Lo que incluye */}
-                    <div className="bg-white rounded-xl shadow-lg p-6 border border-brand-light/20">
-                        <h2 className="text-2xl font-lora-bold text-brand-dark mb-4 flex items-center">
-                            <Award className="w-6 h-6 mr-2 text-brand-medium" />
-                            ¿Qué incluye?
-                        </h2>
-                        <ul className="space-y-3">
-                            {course.incluye?.map((item, index) => (
-                                <li key={index} className="flex items-start">
-                                    <div className="bg-amber-100 text-brand-dark rounded-full p-1 mr-2">
-                                        <Users className="w-4 h-4" />
-                                    </div>
-                                    <span className="text-brand-medium font-lora">{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-
-                        {/* Beneficios adicionales */}
-                        <div className="mt-6 p-4 bg-amber-50/80 rounded-lg border border-brand-light/20">
-                            <h3 className="font-lora-semibold text-brand-dark mb-2">
-                                Beneficios adicionales:
-                            </h3>
-                            <ul className="space-y-2 text-sm">
-                                <li className="flex items-center text-brand-medium font-lora">
-                                    <CheckCircle className="w-4 h-4 text-brand-medium mr-2" />
-                                    Soporte durante el curso
-                                </li>
-                                <li className="flex items-center text-brand-medium font-lora">
-                                    <CheckCircle className="w-4 h-4 text-brand-medium mr-2" />
-                                    Acceso a la Comunidad de Estudiantes para asesorías
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
+      {/* Contenido detallado */}
+      <Section tone="cream" width="lg">
+        <div className="grid gap-8 md:grid-cols-3">
+          {/* Contenido del curso */}
+          <Reveal className="md:col-span-2">
+            <div className="card-gold h-full p-6 sm:p-8">
+              <h2 className="mb-5 flex items-center gap-3 font-display text-2xl text-ink">
+                <IconBadge size="sm">
+                  <BookOpen />
+                </IconBadge>
+                Contenido del Curso
+              </h2>
+              <CheckList items={course.contenido} />
             </div>
-        </main>
-    );
+          </Reveal>
+
+          {/* Lo que incluye */}
+          <Reveal delay={0.1}>
+            <div className="card-gold-dark h-full p-6 sm:p-8">
+              <h2 className="mb-5 flex items-center gap-3 font-display text-2xl text-gold-light">
+                <IconBadge size="sm">
+                  <Award />
+                </IconBadge>
+                ¿Qué incluye?
+              </h2>
+              <ul className="space-y-3">
+                {course.incluye?.map((item, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="mt-0.5 rounded-full border border-gold-light/70 p-1 text-gold-light">
+                      <Users className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-cream/90">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Beneficios adicionales */}
+              <div className="mt-6 rounded-xl border border-gold/40 bg-white/5 p-4">
+                <h3 className="mb-3 font-semibold text-gold-light">Beneficios adicionales:</h3>
+                <CheckList tone="dark" items={['Soporte durante el curso', 'Acceso a la Comunidad de Estudiantes para asesorías']} />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+    </div>
+  );
 }
 
 // Generación de rutas estáticas
