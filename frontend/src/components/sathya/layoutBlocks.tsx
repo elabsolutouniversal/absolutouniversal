@@ -117,7 +117,7 @@ export function CheckList({
           >
             <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
           </span>
-          <span className={clsx('leading-relaxed', tone === 'dark' ? 'text-cream/90' : 'text-ink-soft')}>{item}</span>
+          <span className={clsx('text-[1.05rem] leading-relaxed', tone === 'dark' ? 'text-cream/90' : 'text-ink-soft')}>{item}</span>
         </li>
       ))}
     </ul>

@@ -1,6 +1,7 @@
 // components/about/AboutGallery.tsx
 import React from 'react';
 import Image from 'next/image';
+import { Reveal, Section, SectionTitle } from '@/components/sathya';
 
 interface AboutGalleryProps {
   workspace2?: string;
@@ -8,44 +9,35 @@ interface AboutGalleryProps {
 
 const AboutGallery: React.FC<AboutGalleryProps> = ({ workspace2 }) => {
   if (!workspace2) return null;
-  
+
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-stone-50 via-amber-50/40 to-orange-50/20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="mb-4 text-3xl font-bold text-brand-dark md:text-4xl">
-            Un Espacio Sagrado para Tu Transformación
-          </h2>
-          <p className="text-xl font-semibold text-brand-medium max-w-3xl mx-auto">
-            Cada sesión es un viaje único donde la ciencia y la espiritualidad se encuentran para guiarte hacia tu sanación integral
-          </p>
-        </div>
-        
-        <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gray-900">
-          <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-            <Image
-              src={workspace2}
-              alt="Espacio de consulta terapéutica"
-              fill
-              className="object-cover object-center"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
-              quality={95}
-            />
-            {/* Overlay más suave para mejor contraste del texto */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-            
-            {/* Contenedor de texto con mejor legibilidad */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-              <div className="max-w-4xl">
-                <p className="text-white text-base md:text-lg font-medium leading-relaxed drop-shadow-lg">
-                  Un ambiente cálido y acogedor donde cada elemento ha sido cuidadosamente seleccionado para facilitar tu proceso de sanación y crecimiento personal.
-                </p>
-              </div>
-            </div>
+    <Section tone="cosmic">
+      <SectionTitle
+        tone="dark"
+        title="Un Espacio Sagrado para Tu Transformación"
+        subtitle="Cada sesión es un viaje único donde la ciencia y la espiritualidad se encuentran para guiarte hacia tu sanación integral"
+        className="mb-12"
+      />
+
+      <Reveal>
+        <div className="frame-gold relative aspect-[16/9] w-full">
+          <Image
+            src={workspace2}
+            alt="Espacio de consulta terapéutica"
+            fill
+            className="object-cover object-center"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
+            quality={95}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-plum-950/85 via-plum-950/20 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+            <p className="max-w-4xl font-accent text-lg italic leading-relaxed text-cream drop-shadow-lg md:text-2xl">
+              Un ambiente cálido y acogedor donde cada elemento ha sido cuidadosamente seleccionado para facilitar tu proceso de sanación y crecimiento personal.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
 };
 
