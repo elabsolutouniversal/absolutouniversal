@@ -13,7 +13,7 @@
   }
 
   .sathya {
-    font-family: var(--font-body);
+    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -58,7 +58,7 @@
 
   /* ---------- Fondos ---------- */
   .bg-cosmic {
-    background-color: var(--color-plum-900);
+    background-color: #1A0B2E;
     background-image:
       radial-gradient(ellipse 55% 45% at 12% 18%, rgba(91, 42, 134, 0.5), transparent 70%),
       radial-gradient(ellipse 45% 55% at 88% 28%, rgba(122, 60, 168, 0.38), transparent 70%),
@@ -67,7 +67,7 @@
   }
 
   .bg-cream-paper {
-    background-color: var(--color-cream);
+    background-color: #F7F1EA;
     background-image:
       radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
       radial-gradient(ellipse 35% 45% at 0% 100%, rgba(201, 179, 230, 0.2), transparent 70%),
@@ -138,7 +138,7 @@
   .frame-gold {
     overflow: hidden;
     border-radius: 1.25rem;
-    background-color: var(--color-plum-800);
+    background-color: #2A1240;
     box-shadow:
       0 0 0 1px #C9963F,
       0 0 0 5px rgba(201, 150, 63, 0.15),
@@ -152,8 +152,8 @@
     border-radius: 0.875rem;
     background-color: #FFFDF9;
     padding: 0.75rem 1rem;
-    color: var(--color-ink);
-    font-family: var(--font-body);
+    color: #2A1240;
+    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
     font-size: 1.0625rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
@@ -164,7 +164,7 @@
 
   .input-sathya:focus {
     outline: none;
-    border-color: var(--color-gold);
+    border-color: #C9963F;
     box-shadow: 0 0 0 3px rgba(243, 214, 138, 0.45);
   }
 
@@ -182,8 +182,8 @@
     border-radius: 9999px;
     /* el tramo más oscuro (#C9963F) mantiene contraste 6.3:1 con el texto #2A1240 */
     background: linear-gradient(180deg, #FAE8B0 0%, #EBC97E 45%, #C9963F 100%);
-    color: var(--color-ink);
-    font-family: var(--font-body);
+    color: #2A1240;
+    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
     font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.2;
@@ -250,8 +250,8 @@
     padding: 0.7rem 1.5rem;
     border: 1px solid rgba(243, 214, 138, 0.7);
     border-radius: 9999px;
-    color: var(--color-gold-light);
-    font-family: var(--font-body);
+    color: #F3D68A;
+    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
     font-size: 1rem;
     font-weight: 500;
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
