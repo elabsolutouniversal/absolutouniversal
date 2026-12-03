@@ -85,6 +85,8 @@ type TestimonialsSectionProps = {
   subtitle?: string;
   /** Muestra el botón "Ver todos los testimonios" (→ /testimonios) */
   showAllLink?: boolean;
+  /** false cuando la página ya muestra el título en su hero */
+  showHeader?: boolean;
 };
 
 // Testimonios con paginación (antes TestimoniosSection), mismos datos con el estilo SATHYA.
@@ -95,6 +97,7 @@ export default function TestimonialsSection({
   title = 'Testimonios de nuestros clientes',
   subtitle = 'Experiencias reales de personas que han encontrado claridad y transformación',
   showAllLink = false,
+  showHeader = true,
 }: TestimonialsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { currentItems, currentPage, totalPages, goToPage } = usePagination({ items: testimonios, itemsPerPage });
@@ -126,9 +129,9 @@ export default function TestimonialsSection({
       <Lotus variant="line" className="pointer-events-none absolute -right-12 top-6 hidden w-60 rotate-12 text-lavender/60 sm:block" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTitle eyebrow="Testimonios" title={title} subtitle={subtitle} />
+        {showHeader && <SectionTitle eyebrow="Testimonios" title={title} subtitle={subtitle} />}
 
-        <div className="mt-10 flex items-center justify-center gap-8 sm:gap-12">
+        <div className={clsx(showHeader && 'mt-10', 'flex items-center justify-center gap-8 sm:gap-12')}>
           <div className="text-center">
             <p className="font-display text-4xl text-ink">{testimonios.length}+</p>
             <p className="mt-1 text-ink-soft">Testimonios</p>
