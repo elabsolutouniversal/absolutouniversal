@@ -17,6 +17,7 @@ const FOOTER_COLUMNS = [
       { href: '/psicoeducacion', label: 'Psicoeducación' },
       { href: '/testimonios', label: 'Testimonios' },
       { href: '/tienda', label: 'Tienda' },
+      { href: '/contacto', label: 'Contacto' },
     ],
   },
   {
@@ -78,7 +79,7 @@ export default function SiteFooter() {
           </nav>
         ))}
 
-        {/* Contacto (destino del enlace "Contacto" del menú) */}
+        {/* Datos de contacto (la página completa está en /contacto) */}
         <section id="contacto" className="scroll-mt-28" aria-labelledby="contacto-titulo">
           <h2 id="contacto-titulo" className={headingClass}>
             Contacto
