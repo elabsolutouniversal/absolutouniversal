@@ -87,6 +87,8 @@ type TestimonialsSectionProps = {
   showAllLink?: boolean;
   /** false cuando la página ya muestra el título en su hero */
   showHeader?: boolean;
+  /** false: muestra solo los primeros `itemsPerPage`, sin paginación (p. ej. en el home) */
+  paginate?: boolean;
 };
 
 // Testimonios con paginación (antes TestimoniosSection), mismos datos con el estilo SATHYA.
@@ -98,6 +100,7 @@ export default function TestimonialsSection({
   subtitle = 'Experiencias reales de personas que han encontrado claridad y transformación',
   showAllLink = false,
   showHeader = true,
+  paginate = true,
 }: TestimonialsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { currentItems, currentPage, totalPages, goToPage } = usePagination({ items: testimonios, itemsPerPage });
@@ -149,7 +152,7 @@ export default function TestimonialsSection({
           ))}
         </div>
 
-        {totalPages > 1 && (
+        {paginate && totalPages > 1 && (
           <nav aria-label="Páginas de testimonios" className="mt-12 flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
@@ -189,10 +192,12 @@ export default function TestimonialsSection({
           </nav>
         )}
 
-        <p className="mt-4 text-center text-sm text-ink-soft">
-          Mostrando {(currentPage - 1) * itemsPerPage + 1} - {Math.min(currentPage * itemsPerPage, testimonios.length)} de{' '}
-          {testimonios.length} testimonios
-        </p>
+        {paginate && (
+          <p className="mt-4 text-center text-sm text-ink-soft">
+            Mostrando {(currentPage - 1) * itemsPerPage + 1} - {Math.min(currentPage * itemsPerPage, testimonios.length)} de{' '}
+            {testimonios.length} testimonios
+          </p>
+        )}
 
         {showAllLink && (
           <div className="mt-8 text-center">
