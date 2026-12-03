@@ -6,20 +6,18 @@ interface AudienceItemProps {
   index: number;
 }
 
-const AudienceItemComponent: React.FC<AudienceItemProps> = ({ item, index }) => {
- return (
-    <div
-      className="flex items-start space-x-3 sm:space-x-4 p-4 sm:p-6 rounded-xl sm:rounded-2xl hover:bg-white/60 transition-all duration-300 group"
-      style={{ animationDelay: `${index * 0.05}s` }}
-    >
-      <div className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-lg sm:rounded-xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+const AudienceItemComponent: React.FC<AudienceItemProps> = ({ item }) => {
+  return (
+    <div className="group flex h-full items-start gap-4 rounded-2xl border border-gold/25 bg-ivory p-4 transition-colors duration-300 hover:border-gold/60 sm:p-5">
+      <span
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-light/80 bg-[radial-gradient(circle_at_35%_28%,#7A3FB0,#2A1240)] text-gold-light transition-transform duration-300 group-hover:scale-110 [&_svg]:h-5 [&_svg]:w-5 [&_svg]:text-gold-light"
+        aria-hidden="true"
+      >
         {item.icon}
-      </div>
-      <p className="text-brand-medium leading-relaxed font-medium text-sm sm:text-base">
-        {item.texto}
-      </p>
+      </span>
+      <p className="font-medium leading-relaxed text-ink-soft">{item.texto}</p>
     </div>
- )
+  )
 }
 
 export default AudienceItemComponent

@@ -26,7 +26,7 @@ export function generateStaticParams() {
 // Opcional: evita params dinámicos fuera de la lista
 export const dynamicParams = false; // o true si quieres permitir otros slugs
 
-const SATHYA_SLUGS = new Set(['sanacion-integrativa-holistica', 'pendulo-hebreo']);
+const SATHYA_SLUGS = new Set(['sanacion-integrativa-holistica', 'pendulo-hebreo', 'tarot-predictivo']);
 
 type Params = { slug: string };
 

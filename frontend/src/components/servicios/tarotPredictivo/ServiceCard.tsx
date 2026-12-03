@@ -6,24 +6,18 @@ interface ServiceCardProps {
   index: number;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ servicio, index }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ servicio }) => {
   return (
-    <div
-      className="group bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-brand-light/20 hover:scale-105 hover:-translate-y-2"
-      style={{ animationDelay: `${index * 0.1}s` }}
-    >
-      <div className="flex flex-col items-center text-center">
-        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-2xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform duration-300">
-          {servicio.icon}
-        </div>
-        <h3 className="text-xl font-bold text-brand-dark mb-4">
-          {servicio.titulo}
-        </h3>
-        <p className="text-brand-medium leading-relaxed">
-          {servicio.descripcion}
-        </p>
+    <article className="card-gold group h-full p-7 text-center transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+      <div
+        className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-gold-light/80 bg-[radial-gradient(circle_at_35%_28%,#7A3FB0_0%,#3D1A5C_55%,#2A1240_100%)] text-gold-light shadow-[0_0_0_3px_rgba(201,150,63,0.22)] transition-transform duration-300 group-hover:scale-110 [&_svg]:h-7 [&_svg]:w-7 [&_svg]:text-gold-light"
+        aria-hidden="true"
+      >
+        {servicio.icon}
       </div>
-    </div>
+      <h3 className="mb-4 font-display text-xl text-ink">{servicio.titulo}</h3>
+      <p className="leading-relaxed text-ink-soft">{servicio.descripcion}</p>
+    </article>
   )
 }
 

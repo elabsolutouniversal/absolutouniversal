@@ -1,5 +1,6 @@
 import React from 'react'
 import { Servicio } from '@/types/servicios/tarot-terapeutico'
+import { Reveal, Section, SectionTitle } from '@/components/sathya'
 import ServiceCard from './ServiceCard'
 
 interface ServicesSectionProps {
@@ -14,26 +15,16 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
   subtitle = 'Cada consulta combina técnicas de tarot con enfoque terapéutico',
 }) => {
   return (
-    <div className="mb-32">
-      <div className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-bold text-brand-dark mb-4">
-          {title}
-        </h2>
-        <p className="text-xl text-brand-medium max-w-2xl mx-auto">
-          {subtitle}
-        </p>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <Section tone="ivory">
+      <SectionTitle title={title} subtitle={subtitle} className="mb-12" />
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
         {servicios.map((servicio, index) => (
-          <ServiceCard 
-            key={servicio.id} 
-            servicio={servicio} 
-            index={index}
-          />
+          <Reveal key={servicio.id} delay={index * 0.08} className="h-full">
+            <ServiceCard servicio={servicio} index={index} />
+          </Reveal>
         ))}
       </div>
-    </div>
+    </Section>
   )
 }
 
