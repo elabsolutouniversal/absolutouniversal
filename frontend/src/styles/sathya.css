@@ -262,6 +262,20 @@
     box-shadow: 0 0 20px -4px rgba(243, 214, 138, 0.45);
   }
 
+  /* ---------- Entrada al hacer scroll (componente Reveal) ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 24px));
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
   /* ---------- Animaciones decorativas ---------- */
   .animate-sathya-glow {
     animation: sathya-glow 6s ease-in-out infinite;
@@ -301,5 +315,10 @@
   .sathya *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Reveal: sin desplazamiento, solo aparece */
+  .reveal {
+    transform: none !important;
   }
 }

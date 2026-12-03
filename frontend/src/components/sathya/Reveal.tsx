@@ -1,9 +1,11 @@
 'use client';
 
-import { MotionConfig, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import clsx from 'clsx';
 
 type RevealProps = {
   children: React.ReactNode;
+  /** Retraso de la animación, en segundos */
   delay?: number;
   /** Desplazamiento vertical inicial en px */
   y?: number;
@@ -11,22 +13,41 @@ type RevealProps = {
 };
 
 /**
- * Animación suave de entrada al hacer scroll.
- * Con `prefers-reduced-motion` (reducedMotion="user") se omite el desplazamiento
- * y queda solo un fundido.
+ * Animación suave de entrada al hacer scroll, con CSS + IntersectionObserver (ver .reveal en sathya.css).
+ * Con `prefers-reduced-motion` no hay desplazamiento: solo un fundido.
  */
 export function Reveal({ children, delay = 0, y = 24, className }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    // Navegadores sin IntersectionObserver: se muestra directamente
+    if (typeof IntersectionObserver === 'undefined') {
+      const id = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -60px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        className={className}
-        initial={{ opacity: 0, y }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {children}
-      </motion.div>
-    </MotionConfig>
+    <div
+      ref={ref}
+      className={clsx('reveal', visible && 'is-visible', className)}
+      style={{ '--reveal-delay': `${delay}s`, '--reveal-y': `${y}px` } as React.CSSProperties}
+    >
+      {children}
+    </div>
   );
 }

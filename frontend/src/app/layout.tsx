@@ -56,6 +56,8 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className={`${cinzel.variable} ${cormorant.variable} ${ebGaramond.variable}`}>
+        {/* Sin JavaScript, los bloques con animación de entrada (Reveal) se muestran directamente */}
+        <noscript dangerouslySetInnerHTML={{ __html: '<style>.reveal{opacity:1!important;transform:none!important}</style>' }} />
         {children}
       </body>
     </html>
