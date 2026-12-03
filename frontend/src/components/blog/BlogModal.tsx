@@ -45,22 +45,6 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
     return Math.ceil(wordCount / wordsPerMinute);
   };
 
-  const getCategoryColor = (categoria: string) => {
-    const colors: Record<string, string> = {
-      'Terapia Holística': 'bg-yellow-100/60 text-brand-dark border-brand-light/20',
-      'Péndulo': 'bg-blue-100 text-blue-800 border-blue-200',
-      'Energía': 'bg-green-100 text-green-800 border-green-200',
-      'Meditación': 'bg-indigo-100 text-indigo-800 border-indigo-200',
-      'Rituales': 'bg-orange-100 text-orange-800 border-orange-200',
-      'Astrología': 'bg-violet-100 text-violet-800 border-violet-200',
-      'Homeopatía': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-      'Tarot': 'bg-yellow-100/70 text-brand-dark border-yellow-300/60',
-      'Musicoterapia': 'bg-cyan-100 text-cyan-800 border-cyan-200',
-      'Pranayama': 'bg-amber-100 text-amber-800 border-amber-200'
-    };
-    return colors[categoria] || 'bg-gray-100 text-gray-800 border-brand-light/20';
-  };
-
   const handleShare = async () => {
     try {
       if (navigator.share) {
@@ -79,37 +63,39 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
+    <div className="sathya fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="blog-modal-titulo">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-plum-950/70 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
       
       {/* Modal */}
       <div className="flex items-start justify-center min-h-screen p-0 sm:p-4">
-        <div className="relative bg-white w-full h-screen sm:h-auto sm:max-h-[90vh] sm:max-w-4xl sm:rounded-xl shadow-xl overflow-hidden flex flex-col">
+        <div className="relative flex h-screen w-full flex-col overflow-hidden bg-ivory shadow-xl sm:h-auto sm:max-h-[90vh] sm:max-w-4xl sm:rounded-[1.25rem] sm:shadow-[0_0_0_1px_#C9963F,0_30px_60px_-20px_rgba(18,7,31,0.8)]">
           {/* Header móvil */}
-          <div className="sm:hidden sticky top-0 z-10 bg-white border-b border-brand-light/20 p-3">
+          <div className="sticky top-0 z-10 border-b border-gold/30 bg-ivory p-3 sm:hidden">
             <button
+              type="button"
               onClick={onClose}
-              className="p-1 text-brand-medium rounded-full"
+              aria-label="Volver"
+              className="rounded-full p-1 text-amethyst"
             >
               <ArrowLeft className="w-6 h-6" />
             </button>
           </div>
 
           {/* Header desktop */}
-          <div className="hidden sm:flex sticky top-0 z-10 bg-white border-b border-brand-light/20 px-6 py-4 justify-between items-center">
+          <div className="sticky top-0 z-10 hidden items-center justify-between border-b border-gold/30 bg-ivory px-6 py-4 sm:flex">
             <div className="flex items-center space-x-4">
-              <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border ${getCategoryColor(post.categoria)}`}>
+              <span className="inline-flex items-center rounded-full border border-gold/60 bg-ivory px-3 py-1 text-xs font-semibold text-amethyst">
                 {post.categoria}
               </span>
-              <div className="flex items-center text-brand-light text-sm">
+              <div className="flex items-center text-sm text-ink-soft">
                 <Calendar className="w-4 h-4 mr-1" />
                 <time dateTime={post.fecha}>{formatDate(post.fecha)}</time>
               </div>
-              <div className="flex items-center text-brand-light text-sm">
+              <div className="flex items-center text-sm text-ink-soft">
                 <Clock className="w-4 h-4 mr-1" />
                 <span>{getReadingTime(post.contenido)} min de lectura</span>
               </div>
@@ -117,16 +103,20 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
             
             <div className="flex items-center space-x-2">
               <button
+                type="button"
                 onClick={handleShare}
-                className="p-2 text-brand-light hover:text-brand-medium hover:bg-amber-50/40 rounded-lg transition-colors"
+                className="rounded-full p-2 text-amethyst transition-colors hover:bg-gold/15"
                 title="Compartir"
+                aria-label="Compartir"
               >
                 <Share2 className="w-5 h-5" />
               </button>
               <button
+                type="button"
                 onClick={onClose}
-                className="p-2 text-brand-light hover:text-brand-medium hover:bg-gray-100 rounded-lg transition-colors"
+                className="rounded-full p-2 text-amethyst transition-colors hover:bg-gold/15"
                 title="Cerrar"
+                aria-label="Cerrar"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -137,7 +127,7 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
           <div className="overflow-y-auto flex-1">
             {/* Imagen */}
             {post.imagen && (
-              <div className="w-full aspect-video sm:aspect-[21/9] relative bg-gradient-to-br from-amber-100/80 via-stone-200/60 to-orange-100/80">
+              <div className="w-full aspect-video sm:aspect-[21/9] relative bg-cosmic">
                 <Image
                   src={post.imagen}
                   alt={post.titulo}
@@ -152,19 +142,19 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
             {/* Contenido principal */}
             <div className="p-4 sm:p-6">
               {/* Título */}
-              <h1 className="text-2xl sm:text-3xl font-bold text-brand-dark mb-4 sm:mb-6">
+              <h2 id="blog-modal-titulo" className="mb-5 font-display text-2xl leading-snug text-ink sm:mb-6 sm:text-3xl">
                 {post.titulo}
-              </h1>
+              </h2>
 
               {/* Resumen */}
-              <div className="bg-amber-50/40 border-l-4 border-brand-light/40 p-4 sm:p-5 mb-5 sm:mb-6 rounded-r-lg">
-                <p className="text-brand-dark text-sm sm:text-base">
+              <div className="mb-6 rounded-r-xl border-l-4 border-gold bg-cream p-4 sm:p-5">
+                <p className="font-accent text-lg italic text-ink sm:text-xl">
                   {post.resumen}
                 </p>
               </div>
 
               {/* Contenido */}
-              <div className="prose prose-sm sm:prose max-w-none text-brand-medium">
+              <div className="max-w-none text-[1.08rem] leading-relaxed text-ink-soft">
                 {post.contenido.split('\n').map((paragraph, index) => (
                   <p key={index} className="mb-4">
                     {paragraph}
@@ -174,13 +164,13 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
 
               {/* Tags */}
               {post.tags?.length > 0 && (
-                <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-brand-light/20">
-                  <h3 className="text-sm font-semibold text-brand-medium mb-3">Etiquetas:</h3>
+                <div className="mt-6 border-t border-gold/30 pt-5 sm:mt-8 sm:pt-6">
+                  <h3 className="mb-3 text-sm font-semibold text-ink">Etiquetas:</h3>
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map((tag, index) => (
                       <span
                         key={index}
-                        className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-brand-medium"
+                        className="inline-flex items-center rounded-full bg-lavender-soft/60 px-2.5 py-1 text-xs text-ink"
                       >
                         <Tag className="w-3 h-3 mr-1.5" />
                         {tag}
@@ -193,15 +183,16 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
           </div>
 
           {/* Footer móvil */}
-          <div className="sm:hidden sticky bottom-0 bg-white border-t border-brand-light/20 p-3 flex justify-between items-center">
+          <div className="sticky bottom-0 flex items-center justify-between border-t border-gold/30 bg-ivory p-3 sm:hidden">
             <button
+              type="button"
               onClick={handleShare}
-              className="flex items-center text-brand-medium text-sm font-medium"
+              className="flex items-center text-sm font-semibold text-amethyst"
             >
               <Share2 className="w-4 h-4 mr-1.5" />
               Compartir
             </button>
-            <div className="flex items-center text-brand-light text-xs">
+            <div className="flex items-center text-xs text-ink-soft">
               <Clock className="w-3 h-3 mr-1" />
               <span>{getReadingTime(post.contenido)} min</span>
             </div>

@@ -11,11 +11,14 @@ import { categorias } from '@/data/servicios/blog';
 interface BlogListProps {
   posts: BlogPost[];
   postsPerPage?: number;
+  /** Muestra el encabezado "Blog de Psico-Educación" (la página lo lleva en su hero) */
+  showHeader?: boolean;
 }
 
 const BlogList: React.FC<BlogListProps> = ({
   posts,
-  postsPerPage = 4
+  postsPerPage = 4,
+  showHeader = true
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchFilters, setSearchFilters] = useState<BlogSearchFilters>({
@@ -108,20 +111,17 @@ const BlogList: React.FC<BlogListProps> = ({
   return (
     <>
       {/* Header */}
-      <div className="text-center mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-dark mb-2 sm:mb-3">
-          Blog de{' '}
-          <span className="text-brand-dark">
-            Psico-Educación
-          </span>
-        </h1>
-        <p className="text-sm sm:text-base text-brand-medium max-w-3xl mx-auto">
-          Descubre artículos sobre terapias holísticas y bienestar mental
-        </p>
-      </div>
+      {showHeader && (
+        <div className="mb-8 text-center">
+          <h1 className="mb-3 font-display text-3xl text-ink sm:text-4xl">Blog de Psico-Educación</h1>
+          <p className="mx-auto max-w-3xl font-accent text-xl italic text-ink-soft">
+            Descubre artículos sobre terapias holísticas y bienestar mental
+          </p>
+        </div>
+      )}
 
       {/* Search */}
-      <div className="sticky top-0 z-10 bg-stone-50/80 py-3 sm:py-4">
+      <div className="sticky top-[4.4rem] z-10 -mx-2 rounded-b-2xl bg-ivory/90 px-2 pb-1 pt-2 backdrop-blur-sm sm:top-20">
         <BlogSearch
           onSearch={handleSearch}
           categorias={categorias}
@@ -135,32 +135,33 @@ const BlogList: React.FC<BlogListProps> = ({
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="bg-white rounded-lg shadow-sm overflow-hidden animate-pulse">
-                <div className="aspect-video bg-gray-200" />
+              <div key={i} className="card-gold overflow-hidden animate-pulse">
+                <div className="aspect-video bg-lavender-soft/60" />
                 <div className="p-3 space-y-2">
-                  <div className="h-4 bg-gray-200 w-3/4 rounded" />
-                  <div className="h-3 bg-gray-200 w-1/2 rounded" />
-                  <div className="h-3 bg-gray-200 w-full rounded" />
-                  <div className="h-3 bg-gray-200 w-2/3 rounded" />
-                  <div className="h-6 bg-gray-200 w-1/2 rounded mt-2" />
+                  <div className="h-4 bg-lavender-soft/60 w-3/4 rounded" />
+                  <div className="h-3 bg-lavender-soft/60 w-1/2 rounded" />
+                  <div className="h-3 bg-lavender-soft/60 w-full rounded" />
+                  <div className="h-3 bg-lavender-soft/60 w-2/3 rounded" />
+                  <div className="h-6 bg-lavender-soft/60 w-1/2 rounded mt-2" />
                 </div>
               </div>
             ))}
           </div>
         ) : filteredPosts.length === 0 ? (
           <div className="text-center py-8 sm:py-12">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-              <svg className="w-8 h-8 text-brand-light/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full border border-gold/60 bg-ivory flex items-center justify-center">
+              <svg className="w-8 h-8 text-amethyst" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-brand-dark mb-2">No se encontraron artículos</h3>
-            <p className="text-brand-medium mb-4 max-w-md mx-auto">
+            <h3 className="font-display text-xl text-ink mb-2">No se encontraron artículos</h3>
+            <p className="text-ink-soft mb-5 max-w-md mx-auto">
               Prueba con otros términos de búsqueda o elimina los filtros
             </p>
             <button
               onClick={resetSearch}
-              className="btn-gold inline-flex items-center px-4 py-2"
+              type="button"
+              className="btn-sathya btn-sathya-sm"
             >
               Mostrar todos
             </button>

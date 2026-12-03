@@ -21,89 +21,68 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
     return Math.ceil(wordCount / wordsPerMinute);
   };
 
-  const getCategoryColor = (categoria: string) => {
-    const colors: Record<string, string> = {
-      'Terapia Holística': 'bg-yellow-100/60 text-brand-dark border-brand-light/20',
-      'Péndulo': 'bg-blue-100 text-blue-800 border-blue-200',
-      'Energía': 'bg-green-100 text-green-800 border-green-200',
-      'Meditación': 'bg-indigo-100 text-indigo-800 border-indigo-200',
-      'Rituales': 'bg-orange-100 text-orange-800 border-orange-200',
-      'Astrología': 'bg-violet-100 text-violet-800 border-violet-200',
-      'Homeopatía': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-      'Tarot': 'bg-yellow-100/70 text-brand-dark border-yellow-300/60',
-      'Musicoterapia': 'bg-cyan-100 text-cyan-800 border-cyan-200',
-      'Pranayama': 'bg-amber-100 text-amber-800 border-amber-200',
-    };
-    return colors[categoria] || 'bg-gray-100 text-gray-800 border-brand-light/20';
-  };
-
   return (
-    <article className="group bg-white rounded-xl shadow-md border border-brand-light/20 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-      <div className="relative aspect-video bg-gradient-to-br from-amber-100/80 via-stone-200/60 to-orange-100/80 overflow-hidden">
+    <article className="card-gold group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+      <div className="relative aspect-video overflow-hidden rounded-t-[1.2rem] bg-cosmic">
         {post.imagen ? (
           <Image
             src={post.imagen}
             alt={post.titulo}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="text-white text-center p-4">
-              <div className="w-12 h-12 mx-auto mb-2 bg-white/20 rounded-full flex items-center justify-center">
-                <Tag className="w-5 h-5" />
+          <div className="flex h-full w-full items-center justify-center">
+            <div className="p-4 text-center text-gold-light">
+              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-gold-light/70">
+                <Tag className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="text-xs font-medium opacity-90">{post.categoria}</p>
+              <p className="text-xs font-medium">{post.categoria}</p>
             </div>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-plum-950/40 to-transparent" />
       </div>
 
-      <div className="p-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-medium border ${getCategoryColor(post.categoria)}`}>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-full border border-gold/60 bg-ivory px-2.5 py-0.5 text-xs font-semibold text-amethyst">
             {post.categoria}
           </span>
-          <div className="flex items-center text-brand-light text-xs">
-            <Calendar className="w-3 h-3 mr-1" />
+          <span className="flex items-center text-sm text-ink-soft">
+            <Calendar className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
             <time dateTime={post.fecha}>{formatDate(post.fecha)}</time>
-          </div>
+          </span>
         </div>
 
-        <h3 className="text-base sm:text-lg font-bold text-brand-dark mb-2 line-clamp-2 group-hover:text-brand-medium transition-colors">
-          {post.titulo}
-        </h3>
+        <h3 className="mb-2 line-clamp-2 font-display text-lg leading-snug text-ink">{post.titulo}</h3>
 
-        <p className="text-sm text-brand-medium mb-3 line-clamp-2 sm:line-clamp-3 leading-snug">
-          {post.resumen}
-        </p>
+        <p className="mb-3 line-clamp-3 leading-snug text-ink-soft">{post.resumen}</p>
 
         {post.tags?.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mb-3">
+          <div className="mb-4 flex flex-wrap gap-1.5">
             {post.tags.slice(0, 2).map((tag, idx) => (
-              <span key={idx} className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-brand-medium">#{tag}</span>
+              <span key={idx} className="rounded bg-lavender-soft/60 px-2 py-0.5 text-xs text-ink">
+                #{tag}
+              </span>
             ))}
             {post.tags.length > 2 && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-brand-light">+{post.tags.length - 2}</span>
+              <span className="rounded bg-lavender-soft/60 px-2 py-0.5 text-xs text-ink-soft">+{post.tags.length - 2}</span>
             )}
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-3 border-t border-brand-light/20">
-          <div className="flex items-center text-brand-light text-xs">
-            <Clock className="w-3 h-3 mr-1" />
-            <span>{getReadingTime(post.contenido)} min</span>
-          </div>
+        <div className="mt-auto flex items-center justify-between border-t border-gold/25 pt-4">
+          <span className="flex items-center text-sm text-ink-soft">
+            <Clock className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+            {getReadingTime(post.contenido)} min
+          </span>
 
-          <button
-            onClick={() => onReadMore(post.id)}
-            className="btn-gold inline-flex items-center px-3 py-1.5"
-          >
+          <button type="button" onClick={() => onReadMore(post.id)} className="btn-sathya btn-sathya-sm">
             Leer
-            <ArrowRight className="w-3 h-3 ml-1 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
