@@ -22,7 +22,8 @@ export default function IntranetLogin() {
 
         {/* Login Form */}
         <div className="card-gold p-7 sm:p-8">
-          <form className="space-y-6">
+          {/* POST para que usuario y contraseña no queden en la URL */}
+          <form method="post" className="space-y-6">
             {/* Username Field */}
             <div className="space-y-2">
               <label htmlFor="username" className={labelClass}>
