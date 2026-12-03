@@ -26,8 +26,6 @@ export function generateStaticParams() {
 // Opcional: evita params dinámicos fuera de la lista
 export const dynamicParams = false; // o true si quieres permitir otros slugs
 
-const SATHYA_SLUGS = new Set(['sanacion-integrativa-holistica', 'pendulo-hebreo', 'tarot-predictivo', 'tarot-akashico']);
-
 type Params = { slug: string };
 
 export default async function ServicioIndividualPage({
@@ -40,20 +38,10 @@ export default async function ServicioIndividualPage({
 
   if (!Componente) notFound();
 
-  // Páginas ya rediseñadas con el sistema SATHYA: ocupan todo el ancho con sus propias secciones
-  if (SATHYA_SLUGS.has(slug)) {
-    return (
-      <div className="sathya">
-        <Componente />
-      </div>
-    );
-  }
-
+  // Cada subpágina ocupa todo el ancho con sus propias secciones del sistema SATHYA
   return (
-    <div className="bg-gradient-to-b from-stone-50 via-amber-50/40 to-orange-50/20 min-h-screen py-12 px-6">
-      <div className="max-w-6xl mx-auto">
-        <Componente />
-      </div>
+    <div className="sathya">
+      <Componente />
     </div>
   );
 }

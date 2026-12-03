@@ -19,7 +19,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course }) => (
         height={240}
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-plum-950/85 via-plum-950/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-plum-950/95 via-plum-950/55 to-transparent" />
       {course.icon === 'BookOpen' && (
         <span className="absolute left-3 top-3 rounded-full border border-gold-light bg-plum-900/80 p-1.5 text-gold-light shadow-sm">
           <BookOpen className="h-5 w-5" aria-hidden="true" />
