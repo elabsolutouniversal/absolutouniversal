@@ -1,0 +1,271 @@
+/* ===========================================================
+   SISTEMA DE DISEÑO SATHYA
+   Tokens de color y fuentes: ver @theme en app/globals.css
+   (plum-*, amethyst, lavender, cream, ivory, gold*, ink*,
+   font-display / font-accent / font-body).
+   Todo bloque del nuevo diseño va dentro de un contenedor `.sathya`,
+   que anula la cursiva global heredada del diseño anterior.
+   =========================================================== */
+@layer base {
+  .sathya,
+  .sathya * {
+    font-style: normal;
+  }
+
+  .sathya {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .sathya :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Texto dorado en degradado (títulos grandes) ---------- */
+  .text-gold-gradient {
+    background-image: linear-gradient(180deg, #FCEBB8 0%, #F3D68A 32%, #DDB466 62%, #C9963F 82%, #E9C878 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    /* espacio para tildes y descendentes, que el recorte del fondo cortaría */
+    padding-block: 0.08em;
+  }
+
+  /* Variante para fondos claros (más profunda, contraste AA sobre crema) */
+  .text-gold-deep {
+    background-image: linear-gradient(180deg, #A87A2E 0%, #7A5418 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------- Fondos ---------- */
+  .bg-cosmic {
+    background-color: var(--color-plum-900);
+    background-image:
+      radial-gradient(ellipse 55% 45% at 12% 18%, rgba(91, 42, 134, 0.5), transparent 70%),
+      radial-gradient(ellipse 45% 55% at 88% 28%, rgba(122, 60, 168, 0.38), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 105%, rgba(201, 150, 63, 0.14), transparent 70%),
+      linear-gradient(180deg, #160925 0%, #2A1240 55%, #1A0B2E 100%);
+  }
+
+  .bg-cream-paper {
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+      radial-gradient(ellipse 35% 45% at 0% 100%, rgba(201, 179, 230, 0.2), transparent 70%),
+      radial-gradient(ellipse 35% 45% at 100% 100%, rgba(201, 179, 230, 0.2), transparent 70%);
+  }
+
+  /* Partículas doradas (solo CSS, sin imágenes) */
+  .gold-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .gold-particles::before,
+  .gold-particles::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+  }
+
+  .gold-particles::before {
+    background-image:
+      radial-gradient(1.5px 1.5px at 24px 36px, rgba(243, 214, 138, 0.9), transparent),
+      radial-gradient(1px 1px at 132px 84px, rgba(243, 214, 138, 0.7), transparent),
+      radial-gradient(2px 2px at 210px 160px, rgba(252, 235, 184, 0.85), transparent),
+      radial-gradient(1px 1px at 76px 190px, rgba(201, 179, 230, 0.8), transparent),
+      radial-gradient(1.5px 1.5px at 180px 20px, rgba(243, 214, 138, 0.6), transparent);
+    background-size: 260px 220px;
+    animation: sathya-twinkle 5s ease-in-out infinite alternate;
+  }
+
+  .gold-particles::after {
+    background-image:
+      radial-gradient(1px 1px at 60px 60px, rgba(252, 235, 184, 0.8), transparent),
+      radial-gradient(2px 2px at 300px 140px, rgba(243, 214, 138, 0.7), transparent),
+      radial-gradient(1px 1px at 170px 250px, rgba(243, 214, 138, 0.9), transparent),
+      radial-gradient(1.5px 1.5px at 350px 40px, rgba(201, 179, 230, 0.7), transparent);
+    background-size: 380px 300px;
+    animation: sathya-twinkle 7s ease-in-out 1.5s infinite alternate;
+  }
+
+  /* ---------- Tarjetas con borde dorado fino ---------- */
+  .card-gold {
+    border: 1px solid transparent;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(180deg, #FFFDF9 0%, #F9F2E9 100%) padding-box,
+      linear-gradient(140deg, #F3D68A 0%, #C9963F 45%, #F3D68A 100%) border-box;
+    box-shadow:
+      0 14px 34px -18px rgba(42, 18, 64, 0.35),
+      0 2px 6px -2px rgba(42, 18, 64, 0.08);
+  }
+
+  .card-gold-dark {
+    border: 1px solid transparent;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(160deg, rgba(64, 28, 96, 0.92) 0%, rgba(30, 12, 52, 0.95) 100%) padding-box,
+      linear-gradient(140deg, #F3D68A 0%, #C9963F 45%, #F3D68A 100%) border-box;
+    box-shadow:
+      0 0 24px -6px rgba(243, 214, 138, 0.25),
+      0 24px 40px -24px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ---------- Botón "pill" dorado ---------- */
+  .btn-sathya {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid #F3D68A;
+    border-radius: 9999px;
+    /* el tramo más oscuro (#C9963F) mantiene contraste 6.3:1 con el texto #2A1240 */
+    background: linear-gradient(180deg, #FAE8B0 0%, #EBC97E 45%, #C9963F 100%);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.35),
+      0 6px 18px -6px rgba(201, 150, 63, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Brillo que recorre el botón al pasar el cursor */
+  .btn-sathya::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+  }
+
+  .btn-sathya:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.3),
+      0 10px 28px -6px rgba(243, 214, 138, 0.75);
+  }
+
+  .btn-sathya:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-sathya:focus-visible,
+  .btn-sathya-outline:focus-visible {
+    outline: 2px solid #F3D68A;
+    outline-offset: 3px;
+  }
+
+  .btn-sathya svg {
+    flex-shrink: 0;
+  }
+
+  .btn-sathya-sm {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.95rem;
+  }
+
+  .btn-sathya-lg {
+    padding: 0.95rem 2rem;
+    font-size: 1.15rem;
+  }
+
+  /* Secundario: contorno dorado sobre fondos oscuros */
+  .btn-sathya-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid rgba(243, 214, 138, 0.7);
+    border-radius: 9999px;
+    color: var(--color-gold-light);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .btn-sathya-outline:hover {
+    background-color: rgba(243, 214, 138, 0.12);
+    box-shadow: 0 0 20px -4px rgba(243, 214, 138, 0.45);
+  }
+
+  /* ---------- Animaciones decorativas ---------- */
+  .animate-sathya-glow {
+    animation: sathya-glow 6s ease-in-out infinite;
+  }
+
+  .animate-sathya-spin {
+    animation: sathya-spin 160s linear infinite;
+  }
+
+  .animate-sathya-float {
+    animation: sathya-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes sathya-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes sathya-glow {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes sathya-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sathya-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sathya *,
+  .sathya *::before,
+  .sathya *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

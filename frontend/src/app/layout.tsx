@@ -1,6 +1,6 @@
 
 // app/layout.tsx (RAÍZ)
-import { Lora } from 'next/font/google'
+import { Lora, Cinzel, Cormorant_Garamond, EB_Garamond } from 'next/font/google'
 import type { Metadata } from 'next';
 import './globals.css'
 import { SITE_LOGO_ALT, SITE_OG_IMAGE_URL } from '@/constants/siteLogo';
@@ -10,6 +10,30 @@ const lora = Lora({
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-lora',
+  display: 'swap',
+})
+
+// Sistema de diseño SATHYA: títulos (Cinzel), subtítulos itálicos (Cormorant) y texto (EB Garamond)
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-cinzel',
+  display: 'swap',
+})
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
+const ebGaramond = EB_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-eb-garamond',
   display: 'swap',
 })
 
@@ -39,7 +63,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className={`${lora.variable} font-lora`}>
+      <body className={`${lora.variable} ${cinzel.variable} ${cormorant.variable} ${ebGaramond.variable} font-lora`}>
         {children}
       </body>
     </html>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/sathya.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -14,6 +15,31 @@
   
   /* Configuración de fuentes personalizadas */
   --font-family-lora: var(--font-lora), Georgia, serif;
+
+  /* ===== Sistema de diseño SATHYA ===== */
+  /* Fondos oscuros (ciruela) */
+  --color-plum-950: #12071F;
+  --color-plum-900: #1A0B2E;
+  --color-plum-800: #2A1240;
+  --color-plum-700: #3D1A5C;
+  /* Morado medio y lavanda para íconos y detalles */
+  --color-amethyst: #5B2A86;
+  --color-lavender: #C9B3E6;
+  --color-lavender-soft: #E6DAF4;
+  /* Fondos claros */
+  --color-cream: #F7F1EA;
+  --color-ivory: #FCF9F4;
+  /* Dorado (degradado #C9963F → #F3D68A) */
+  --color-gold: #C9963F;
+  --color-gold-light: #F3D68A;
+  --color-gold-deep: #8A6420;
+  /* Texto */
+  --color-ink: #2A1240;
+  --color-ink-soft: #4E3F5E;
+
+  --font-display: var(--font-cinzel), 'Cinzel', Georgia, serif;
+  --font-accent: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-body: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
 }
 
 /* Configuración global de fuentes */
@@ -82,15 +108,16 @@ body {
   font-style: italic;
 }
 
-/* Mejoras tipográficas globales - Todo en cursiva por defecto */
-h1, h2, h3, h4, h5, h6 {
+/* Mejoras tipográficas globales - Todo en cursiva por defecto.
+   `:not(.sathya *)` deja fuera los bloques del nuevo diseño, que usan sus propias fuentes. */
+:is(h1, h2, h3, h4, h5, h6):not(.sathya *) {
   font-family: var(--font-lora), Georgia, serif;
   font-weight: 600;
   font-style: italic;
   line-height: 1.2;
 }
 
-p {
+p:not(.sathya *) {
   font-family: var(--font-lora), Georgia, serif;
   font-weight: 400;
   font-style: italic;
