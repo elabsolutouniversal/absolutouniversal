@@ -10,11 +10,14 @@ import { SITE_LOGO_MARK_URL } from '@/constants/siteLogo';
 import { BookingButton } from '../Button';
 import { Star4 } from '../ornaments';
 
-// /servicios no va en el menú: se llega desde el home, las tarjetas y el footer
+// Menú principal (sin desplegable). /servicios no va aquí: se llega desde el home, las tarjetas y el footer.
 const NAV_LINKS = [
   { href: '/home', label: 'Inicio' },
   { href: '/servicios/sanacion-integrativa-holistica', label: 'Método SATHYA' },
   { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/servicios/tarot-predictivo', label: 'Tarot Arquetipal' },
+  { href: '/servicios/tarot-akashico', label: 'Registros Akáshicos' },
+  { href: '/servicios/pendulo-hebreo', label: 'Péndulo Hebreo' },
   { href: '/fotos', label: 'Fotos' },
   { href: '/testimonios', label: 'Testimonios' },
   { href: '/contacto', label: 'Contacto' },
@@ -64,9 +67,9 @@ export default function SiteHeader() {
           : 'border-transparent bg-transparent'
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         {/* Logo */}
-        <Link href="/home" className="flex min-w-0 items-center gap-3">
+        <Link href="/home" className="flex min-w-0 items-center gap-3 min-[1400px]:shrink-0">
           <Image
             src={SITE_LOGO_MARK_URL}
             alt="Logo de Absoluto Universal"
@@ -87,9 +90,11 @@ export default function SiteHeader() {
         </Link>
 
         {/* Navegación de escritorio */}
-        <nav aria-label="Principal" className="hidden lg:flex lg:items-center lg:gap-6">
+        {/* Con 9 ítems, logo, menú y botón necesitan ≈1385 px sin achicar la letra: el menú completo se muestra
+            desde 1400 px (12 px entre ítems; 20 px desde 1536 px) y por debajo pasa a hamburguesa */}
+        <nav aria-label="Principal" className="hidden min-[1400px]:flex min-[1400px]:items-center min-[1400px]:gap-4">
           <span className="h-9 w-px bg-gradient-to-b from-transparent via-gold/60 to-transparent" aria-hidden="true" />
-          <ul className="flex items-center gap-5 xl:gap-7">
+          <ul className="flex items-center gap-3 2xl:gap-5">
             {NAV_LINKS.map((link) => {
               const active = isActive(pathname, link.href);
               return (
@@ -113,12 +118,12 @@ export default function SiteHeader() {
           </ul>
         </nav>
 
-        <BookingButton size="sm" className="hidden xl:inline-flex" />
+        <BookingButton size="sm" className="hidden shrink-0 whitespace-nowrap min-[1400px]:inline-flex" />
 
-        {/* Hamburguesa (móvil y tablet) */}
+        {/* Hamburguesa (móvil, tablet y escritorios angostos) */}
         <button
           type="button"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold-light transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-gold-light lg:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold-light transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-gold-light min-[1400px]:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
@@ -133,7 +138,7 @@ export default function SiteHeader() {
         id="menu-movil"
         aria-label="Principal (móvil)"
         hidden={!open}
-        className="border-t border-gold/20 bg-black/90 px-4 pb-6 pt-2 sm:px-6 lg:hidden"
+        className="border-t border-gold/20 bg-black/90 px-4 pb-6 pt-2 sm:px-6 min-[1400px]:hidden"
       >
         <ul className="mx-auto max-w-md">
           {NAV_LINKS.map((link) => {
