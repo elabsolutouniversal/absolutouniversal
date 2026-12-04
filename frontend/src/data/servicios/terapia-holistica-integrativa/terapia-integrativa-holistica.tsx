@@ -184,7 +184,8 @@ export const sesiones5Pasos = [
     color: "from-amber-400 to-orange-500",
     puntos: [
       "Entrevista profunda para conocer tu historia y necesidades específicas",
-      "Identificación de patrones repetitivos , y bloqueos energéticos y emocionales",
+      "Lectura de Tarot Terapéutico",
+      "Identificación de patrones repetitivos, y bloqueos energéticos y emocionales",
       "Diseño de tu plan de tratamiento personalizado"
     ]
   },
