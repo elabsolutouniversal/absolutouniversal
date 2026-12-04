@@ -144,3 +144,69 @@ export function GoldHebrewPendulumIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+// Pétalo con base en (32, 46): alto h, ancho w (mismo trazo que el loto del sistema, a escala de ícono)
+const iconPetal = (h: number, w: number) =>
+  `M32 46C${32 - w} ${46 - h * 0.45} ${32 - w * 0.6} ${46 - h * 0.85} 32 ${46 - h}` +
+  `C${32 + w * 0.6} ${46 - h * 0.85} ${32 + w} ${46 - h * 0.45} 32 46Z`;
+
+const ICON_PETALS: [number, number, number][] = [
+  [-80, 18, 5.5],
+  [80, 18, 5.5],
+  [-50, 23, 6.5],
+  [50, 23, 6.5],
+  [-24, 28, 7],
+  [24, 28, 7],
+  [0, 31, 7.5],
+];
+
+/** Loto lila luminoso con luz dorada en el centro (ETAPA 2 – Preparar). */
+export function GoldLotusIcon({ className }: IconProps) {
+  const id = 'au-oro-loto';
+  return (
+    <svg viewBox="10 10 44 42" className={className} style={{ filter: GLOW }} aria-hidden="true">
+      <GoldDefs id={id} />
+      <defs>
+        <linearGradient id={`${id}-lila`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#F0DCF6" />
+          <stop offset="0.5" stopColor="#C99BE0" />
+          <stop offset="1" stopColor="#8A5AAE" />
+        </linearGradient>
+        <radialGradient id={`${id}-luz`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.35" stopColor="#FCEBB8" />
+          <stop offset="1" stopColor="#F3D68A" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {/* Luz dorada que sale del centro */}
+      <circle cx="32" cy="30" r="17" fill={`url(#${id}-luz)`} />
+      {ICON_PETALS.map(([a, h, w]) => (
+        <path
+          key={a}
+          d={iconPetal(h, w)}
+          transform={`rotate(${a} 32 46)`}
+          fill={`url(#${id}-lila)`}
+          stroke={`url(#${id}-oro)`}
+          strokeWidth="0.8"
+        />
+      ))}
+      {/* Destello central y base dorada */}
+      <path d="M32 18C32.6 23 33.6 24 38 24.6C33.6 25.2 32.6 26.2 32 31C31.4 26.2 30.4 25.2 26 24.6C30.4 24 31.4 23 32 18Z" fill="#FFF6D8" />
+      <path d="M17 47.5C22 45.5 27 45 32 46.5C37 45 42 45.5 47 47.5C42 50 37 50.4 32 49.2C27 50.4 22 50 17 47.5Z" fill={`url(#${id}-oro)`} />
+    </svg>
+  );
+}
+
+/** Loto dorado con brillo, para adornar los extremos de la cinta del obsequio. */
+export function GoldLotusOrnament({ className }: IconProps) {
+  const id = 'au-oro-loto-adorno';
+  return (
+    <svg viewBox="0 8 64 46" className={className} style={{ filter: GLOW }} aria-hidden="true">
+      <GoldDefs id={id} />
+      {ICON_PETALS.map(([a, h, w]) => (
+        <path key={a} d={iconPetal(h, w)} transform={`rotate(${a} 32 46)`} fill={`url(#${id}-oro)`} stroke="#FFF3CF" strokeWidth="0.6" />
+      ))}
+      <path d="M14 47.5C21 45 27 45 32 46.6C37 45 43 45 50 47.5" fill="none" stroke={`url(#${id}-oro-lado)`} strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}

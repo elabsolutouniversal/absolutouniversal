@@ -2,8 +2,8 @@ import Link from 'next/link';
 import clsx from 'clsx';
 import { ArrowRight } from 'lucide-react';
 import { Divider } from './Divider';
-import { IconBadge } from './IconBadge';
-import { Flourish, Lotus } from './ornaments';
+import { GoldLotusOrnament } from './goldIcons';
+import { Lotus } from './ornaments';
 
 /* ---------------------------------------------------------------
    ServiceCard: tarjeta clara con ícono en círculo y lotos en las esquinas
@@ -189,23 +189,22 @@ export function StageCard({ stage, title, description, icon, href, className }: 
   const card = (
     <article
       className={clsx(
-        'card-gold-dark relative h-full px-5 pt-10 sm:px-6',
+        'card-stage relative h-full px-5 pt-11 sm:px-6',
         href ? 'pb-12' : 'pb-7',
         href &&
           'transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_0_1px_#F3D68A,0_0_28px_-4px_rgba(243,214,138,0.65),0_18px_36px_-18px_rgba(0,0,0,0.7)] group-focus-visible:-translate-y-1',
         className
       )}
     >
-      <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-gold-light bg-gradient-to-b from-[#FAE8B0] to-gold px-5 py-0.5 font-display text-sm font-semibold tracking-[0.18em] text-ink shadow-[0_4px_12px_-4px_rgba(0,0,0,0.6)]">
+      <span className="pill-gold absolute -top-[1.15rem] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap px-7 py-1 text-base sm:text-lg">
         ETAPA {stage}
       </span>
       <div className="flex items-center gap-4 sm:gap-5">
-        <div className="h-16 w-16 shrink-0 text-gold-light drop-shadow-[0_0_10px_rgba(243,214,138,0.55)] sm:h-20 sm:w-20 [&>svg]:h-full [&>svg]:w-full">
-          {icon}
-        </div>
+        {/* Ícono dorado relleno, grande (≈ 72–80 px) */}
+        <div className="h-[72px] w-[72px] shrink-0 sm:h-20 sm:w-20 [&>svg]:h-full [&>svg]:w-full">{icon}</div>
         <div>
-          <h3 className="font-accent text-3xl font-medium italic text-gold-light sm:text-[2.1rem]">{title}</h3>
-          <p className="mt-1 text-[1.05rem] leading-snug text-cream/90">{description}</p>
+          <h3 className="font-accent text-[2.1rem] font-medium italic leading-tight text-[#F4EAF7] sm:text-[2.35rem]">{title}</h3>
+          <p className="mt-1 text-[1.1rem] leading-snug text-[#E9DDF0] sm:text-lg">{description}</p>
         </div>
       </div>
       {href && (
@@ -228,15 +227,18 @@ export function StageCard({ stage, title, description, icon, href, className }: 
 }
 
 /* ---------------------------------------------------------------
-   Ribbon: cinta morada con doble borde dorado y volutas en los extremos
+   Ribbon: cinta morada con marco dorado doble, glow y lotos dorados en los extremos
 --------------------------------------------------------------- */
 export function Ribbon({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={clsx('relative mx-auto max-w-5xl sm:px-14', className)}>
-      <Flourish className="absolute left-0 top-1/2 hidden w-16 -translate-y-1/2 text-gold-light sm:block" />
-      <Flourish className="absolute right-0 top-1/2 hidden w-16 -translate-y-1/2 -scale-x-100 text-gold-light sm:block" />
-      <div className="rounded-2xl border border-gold-light/90 bg-gradient-to-r from-plum-700 via-amethyst to-plum-700 px-5 py-3 text-center outline outline-1 outline-offset-[3px] outline-gold/45 shadow-[0_0_28px_-6px_rgba(243,214,138,0.45)] sm:rounded-full sm:px-10">
-        <p className="font-accent text-lg italic leading-snug text-cream sm:text-2xl">{children}</p>
+    <div className={clsx('relative mx-auto max-w-6xl sm:px-16', className)}>
+      <GoldLotusOrnament className="absolute left-0 top-1/2 hidden w-14 -translate-y-1/2 sm:block lg:-left-2 lg:w-20" />
+      <GoldLotusOrnament className="absolute right-0 top-1/2 hidden w-14 -translate-y-1/2 sm:block lg:-right-2 lg:w-20" />
+      <div className="rounded-2xl border-2 border-gold-light/90 bg-gradient-to-r from-plum-800 via-amethyst to-plum-800 px-5 py-3 text-center lg:py-4 outline outline-1 outline-offset-[4px] outline-gold/60 shadow-[0_0_30px_-4px_rgba(243,214,138,0.5)] sm:rounded-full sm:px-8">
+        {/* En escritorio cabe en una sola línea; en móvil puede ir en 2–3 */}
+        <p className="font-accent text-lg italic leading-snug text-[#F4EAF7] sm:text-xl lg:whitespace-nowrap lg:text-[1.32rem] xl:text-[1.42rem]">
+          {children}
+        </p>
       </div>
     </div>
   );
@@ -257,11 +259,17 @@ export function TrustItem({
   className?: string;
 }) {
   return (
-    <div className={clsx('flex items-center gap-4', className)}>
-      <IconBadge size="md">{icon}</IconBadge>
+    <div className={clsx('flex flex-col items-center gap-3 text-center lg:flex-row lg:gap-4 lg:text-left', className)}>
+      {/* Círculo morado con aro dorado y glow; ícono lila/dorado */}
+      <span
+        className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-[radial-gradient(circle_at_40%_35%,#5A2A6E_0%,#3A1748_100%)] text-[#F3D68A] shadow-[0_0_0_1px_rgba(243,214,138,0.6),0_0_16px_-2px_rgba(243,214,138,0.55)] lg:h-[72px] lg:w-[72px] [&>svg]:h-8 [&>svg]:w-8 lg:[&>svg]:h-9 lg:[&>svg]:w-9"
+        aria-hidden="true"
+      >
+        {icon}
+      </span>
       <div className="leading-tight">
-        <p className="text-lg font-semibold text-ink">{title}</p>
-        {detail && <p className="mt-0.5 text-[0.95rem] text-ink-soft">{detail}</p>}
+        <p className="text-[1.05rem] font-semibold text-[#3A1640] sm:text-lg lg:text-xl">{title}</p>
+        {detail && <p className="mt-0.5 text-sm text-[#3A1640]/80 lg:text-base">{detail}</p>}
       </div>
     </div>
   );

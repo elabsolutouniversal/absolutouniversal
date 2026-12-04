@@ -21,8 +21,10 @@ export default function HomePage() {
     <div className="sathya">
       <SathyaHero />
       <ServicesSection />
+      {/* Paquete Integral Premium → barra de confianza → banda de cierre (orden de la referencia) */}
       <ExperienceSection />
       <TrustBar />
+      <ClosingBand />
       <ProfileSection />
       <SocialSection />
       <TestimonialsSection
@@ -33,7 +35,6 @@ export default function HomePage() {
         title="Experiencias que transforman vidas"
         subtitle="Testimonios reales de personas que han encontrado claridad, sanación y transformación a través de nuestros servicios especializados"
       />
-      <ClosingBand />
     </div>
   );
 }

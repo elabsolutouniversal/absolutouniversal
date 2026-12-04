@@ -7,10 +7,10 @@ export { Reveal } from './Reveal';
 export { Disclosure } from './Disclosure';
 export { CardLotus, SathyaCard, SectionLotus, ServiceCard, StageCard, Ribbon, TrustItem } from './cards';
 export { Section, PageHero, CheckList } from './layoutBlocks';
-export { SathyaPhoto } from './SathyaPhoto';
+export { SathyaPhoto, PhotoLotus } from './SathyaPhoto';
 export { Star4, FlowerOfLife, Lotus, Flourish, GoldParticles, SmokeWisps, GoldLightTrails, FlowerSparkles } from './ornaments';
 export * from './icons';
-export { GoldTarotIcon, GoldBookIcon, GoldHebrewPendulumIcon } from './goldIcons';
+export { GoldTarotIcon, GoldBookIcon, GoldHebrewPendulumIcon, GoldLotusIcon, GoldLotusOrnament } from './goldIcons';
 
 // Secciones completas reutilizables
 export { default as SocialSection } from './sections/SocialSection';
