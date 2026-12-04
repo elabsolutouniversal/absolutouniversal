@@ -47,7 +47,8 @@ export const therapiesData: TherapiesData = {
           "Desbloqueo y Potenciamiento de los Principales Centros Energéticos - Chakras",
           "Reparación de Grietas del Aura y Sellado Áurico",
           "Protecciones Energéticas",
-          "Una Sesión de Péndulo Personalizada"
+          // **…** se destaca en dorado en la tarjeta
+          "Una Sesión de Péndulo Personalizada **de Obsequio**"
         ],
         popular: true
       },

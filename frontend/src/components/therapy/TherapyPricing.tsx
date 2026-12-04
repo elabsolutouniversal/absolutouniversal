@@ -162,7 +162,18 @@ const PackageCard: React.FC<PackageCardProps> = ({
             {pkg.includes.map((item, index) => (
               <li key={index} className="flex items-start gap-2">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-amethyst" strokeWidth={2.5} aria-hidden="true" />
-                <span className="text-ink-soft">{item}</span>
+                <span className="text-ink-soft">
+                  {/* Las partes entre **…** se destacan en dorado (p. ej. "de Obsequio") */}
+                  {item.split(/\*\*(.+?)\*\*/).map((part, i) =>
+                    i % 2 === 1 ? (
+                      <strong key={i} className="font-semibold text-gold-deep">
+                        {part}
+                      </strong>
+                    ) : (
+                      part
+                    )
+                  )}
+                </span>
               </li>
             ))}
           </ul>
