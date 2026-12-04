@@ -4,8 +4,9 @@ import { FlowerOfLife, FlowerSparkles, Lotus, Star4 } from './ornaments';
 
 /**
  * Foto con la temática SATHYA, igual en todo el sitio:
- * - contornos difuminados solo en los bordes exteriores (máscara radial + lineal, nunca bordes duros),
- * - overlay lila en soft-light, más suave en el centro para no teñir la cara,
+ * - forma reconocible (rectángulo redondeado, círculo o arco) con un difuminado SUTIL solo en una franja
+ *   fina del borde (ver .photo-fade en sathya.css), sin halos que se desborden,
+ * - overlay lila muy suave (12 %) que solo armoniza colores,
  * - punto focal (cara) en la zona 100 % visible, con zoom opcional para centrarla,
  * - adornos en SVG/CSS (resplandor, flor de la vida, destellos, loto) POR FUERA de la foto,
  * - loto lila con brillo y destellos en la base de cada foto (PhotoLotus).
@@ -14,7 +15,8 @@ import { FlowerOfLife, FlowerSparkles, Lotus, Star4 } from './ornaments';
  * - `hero`: retrato grande del home (flor de la vida detrás de la cabeza, loto abajo a un lado).
  * - `circle`: perfil circular con flor de la vida alrededor y loto abajo.
  * - `arch`: arco con marco dorado separado, destellos y loto en la base.
- * - `soft`: difuminado + overlay + glow dorado tenue + loto (galerías y tarjetas). Rellena a su contenedor.
+ * - `soft`: rectángulo redondeado con borde difuminado, sombra lila tenue y loto (galerías, tarjetas,
+ *   productos). Rellena a su contenedor.
  *
  * En los visores/lightbox se usa <Image> directo, sin este componente (sin loto ni efectos).
  */
@@ -34,6 +36,10 @@ type SathyaPhotoProps = {
   lotus?: LotusPlacement;
   /** Loto más pequeño (galerías y fotos pequeñas) */
   smallLotus?: boolean;
+  /** Ancho de la franja difuminada del borde (p. ej. "4px" en miniaturas). Por defecto 12 px / 20 px. */
+  fade?: string;
+  /** Radio de las esquinas en `soft` (por defecto 18 px) */
+  radius?: string;
   sizes?: string;
   /** Solo para la foto principal visible al cargar (hero): carga prioritaria. El resto va en lazy. */
   priority?: boolean;
@@ -101,9 +107,19 @@ function PhotoImage({
 }
 
 /** Capa enmascarada: foto + overlay lila. `isolate` hace que el soft-light se mezcle solo con la foto. */
-function MaskedPhoto({ mask, className, children }: { mask: string; className?: string; children: React.ReactNode }) {
+function MaskedPhoto({
+  mask,
+  className,
+  style,
+  children,
+}: {
+  mask: string;
+  className?: string;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
+}) {
   return (
-    <div className={clsx('isolate overflow-hidden', mask, className)}>
+    <div className={clsx('isolate overflow-hidden', mask, className)} style={style}>
       {children}
       <span className="photo-tint" aria-hidden="true" />
     </div>
@@ -163,22 +179,22 @@ export function SathyaPhoto({
   zoom = 1,
   lotus = 'center',
   smallLotus,
+  fade,
+  radius = '18px',
   sizes,
   priority,
   cutout,
   children,
 }: SathyaPhotoProps) {
   const imgProps = { src, alt, focalPoint, zoom, sizes: sizes ?? DEFAULT_SIZES[variant], priority, className: imageClassName };
+  const fadeStyle = fade ? ({ '--photo-fade': fade } as React.CSSProperties) : undefined;
 
   if (variant === 'soft') {
     return (
-      <div className={clsx('absolute inset-0 [container-type:inline-size]', className)}>
-        {/* Glow dorado tenue detrás */}
-        <span
-          className="absolute inset-[8%] rounded-[40%] bg-[radial-gradient(ellipse,rgba(243,214,138,0.28)_0%,rgba(185,138,214,0.18)_45%,transparent_72%)] blur-2xl"
-          aria-hidden="true"
-        />
-        <MaskedPhoto mask="photo-fade" className="absolute inset-0">
+      <div className={clsx('absolute inset-0 [container-type:inline-size]', className)} style={fadeStyle}>
+        {/* Sombra lila muy tenue (sin halo) */}
+        <span className="photo-shadow absolute inset-0" style={{ borderRadius: radius }} aria-hidden="true" />
+        <MaskedPhoto mask="photo-fade" className="absolute inset-0" style={{ borderRadius: radius }}>
           <PhotoImage {...imgProps} />
         </MaskedPhoto>
         {lotus !== 'none' && <PhotoLotus className={lotusClasses(lotus, smallLotus)} />}
@@ -189,7 +205,10 @@ export function SathyaPhoto({
 
   if (variant === 'circle') {
     return (
-      <div className={clsx('relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[26rem] [container-type:inline-size]', className)}>
+      <div
+        className={clsx('relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[26rem] [container-type:inline-size]', className)}
+        style={fadeStyle}
+      >
         {/* Resplandor lila y halo dorado detrás */}
         <div
           className="absolute -inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(201,179,230,0.38)_0%,rgba(123,75,183,0.3)_38%,transparent_70%)] blur-2xl"
@@ -219,18 +238,14 @@ export function SathyaPhoto({
 
   if (variant === 'arch') {
     return (
-      <div className={clsx('relative mx-auto w-60 sm:w-72 [container-type:inline-size]', className)}>
-        {/* Resplandor lila detrás */}
-        <div
-          className="absolute -inset-[12%] rounded-full bg-[radial-gradient(ellipse,rgba(185,138,214,0.35)_0%,rgba(185,138,214,0.12)_45%,transparent_70%)] blur-2xl"
-          aria-hidden="true"
-        />
+      <div className={clsx('relative mx-auto w-60 sm:w-72 [container-type:inline-size]', className)} style={fadeStyle}>
         {/* Marco en arco: doble filo dorado POR FUERA de la foto */}
         <div className="absolute -inset-3 rounded-t-full rounded-b-[2rem] border border-gold/60" aria-hidden="true" />
         <div
           className="absolute -inset-1 rounded-t-full rounded-b-[1.7rem] border border-gold-light/80 shadow-[0_0_16px_-4px_rgba(243,214,138,0.55)]"
           aria-hidden="true"
         />
+        <span className="photo-shadow absolute inset-0 rounded-t-full rounded-b-3xl" aria-hidden="true" />
         <MaskedPhoto mask="photo-fade-arch" className="relative aspect-[3/4] rounded-t-full rounded-b-3xl">
           <PhotoImage {...imgProps} />
         </MaskedPhoto>
@@ -246,31 +261,26 @@ export function SathyaPhoto({
 
   // hero
   return (
-    <div className={clsx('relative', className)}>
-      {/* Resplandor lila intenso pero suave detrás de la persona */}
-      <div
-        className="absolute left-1/2 top-[40%] h-[80%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(201,179,230,0.55)_0%,rgba(123,75,183,0.45)_32%,rgba(91,42,134,0.18)_55%,transparent_72%)] blur-3xl"
-        aria-hidden="true"
-      />
-      {/* Flor de la vida detrás de la cabeza, con halo de luz y destellos */}
-      <div className="absolute left-1/2 top-[3%] aspect-square w-[80%] max-w-[30rem] -translate-x-1/2" aria-hidden="true">
+    <div className={clsx('relative', className)} style={fadeStyle}>
+      {/* Flor de la vida detrás de la foto (asoma por arriba y a los lados), con halo de luz y destellos */}
+      <div className="absolute left-1/2 top-0 aspect-square w-[96%] max-w-[36rem] -translate-x-1/2" aria-hidden="true">
         <div className="animate-sathya-glow absolute inset-[30%] rounded-full bg-[radial-gradient(circle,rgba(255,248,225,0.9)_0%,rgba(243,214,138,0.55)_30%,rgba(201,150,63,0.15)_60%,transparent_75%)] blur-xl" />
         <FlowerOfLife className="animate-sathya-spin absolute inset-0 h-full w-full drop-shadow-[0_0_8px_rgba(243,214,138,0.85)]" />
         <FlowerSparkles className="absolute -inset-[8%] h-[116%] w-[116%]" />
       </div>
-      {/* Persona */}
-      <MaskedPhoto mask={cutout ? 'photo-fade-base' : 'photo-fade-hero'} className="absolute inset-0">
+      {/* Persona: con PNG recortado ocupa todo y solo se funde la base; con foto, rectángulo redondeado
+          de borde difuminado algo más ancho para fundirse con el fondo oscuro */}
+      {!cutout && (
+        <span className="photo-shadow absolute inset-x-[7%] bottom-[3%] top-[9%] rounded-[24px]" aria-hidden="true" />
+      )}
+      <MaskedPhoto
+        mask={cutout ? 'photo-fade-base' : 'photo-fade-hero'}
+        className={cutout ? 'absolute inset-0' : 'absolute inset-x-[7%] bottom-[3%] top-[9%] rounded-[24px]'}
+      >
         <PhotoImage {...imgProps} className={clsx(cutout && '!object-contain', imageClassName)} />
-        {/* Foto con fondo: velo ciruela→negro en los bordes para fundir el cuarto con el fondo */}
-        {!cutout && (
-          <span
-            className="absolute inset-0 bg-[radial-gradient(ellipse_48%_54%_at_50%_48%,transparent_30%,rgba(91,42,134,0.45)_58%,rgba(7,4,11,0.92)_82%)]"
-            aria-hidden="true"
-          />
-        )}
       </MaskedPhoto>
       {/* Loto abajo a la izquierda de la persona (sin taparle la cara ni las manos) */}
-      <PhotoLotus className="-left-[6%] bottom-0 w-[44%] text-[28px] lg:-left-[10%]" />
+      <PhotoLotus className="-left-[2%] bottom-0 w-[34%] text-[24px] lg:-left-[4%]" />
       {children}
     </div>
   );

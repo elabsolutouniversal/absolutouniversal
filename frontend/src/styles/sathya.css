@@ -173,60 +173,55 @@
   }
 
   /* ---------- Fotos SATHYA (SathyaPhoto) ----------
-     Contornos difuminados: 100 % visible al centro y 0 % en el borde, con una zona de fundido ancha
-     (≈25–35 % exterior). La radial da la forma; la lineal funde la base con el fondo sin línea de corte.
-     Varias capas se intersectan (mask-composite: intersect / -webkit-mask-composite: source-in). */
+     Difuminado SUTIL: la foto se ve al 100 % en casi todo su interior y solo se desvanece en una franja
+     fina del borde, igual en los 4 lados. Dos linear-gradient (horizontal y vertical) en intersección
+     (mask-composite: intersect / -webkit-mask-composite: source-in) dan un borde suave y parejo.
+     Ancho de la franja: --photo-fade (por defecto 12 px en móvil y 20 px desde sm; el hero usa más). */
   .photo-fade,
-  .photo-fade-circle,
   .photo-fade-arch,
-  .photo-fade-hero,
-  .photo-fade-base {
+  .photo-fade-hero {
+    --pf: var(--photo-fade, 12px);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%);
+    mask-composite: intersect;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
   }
 
-  /* Galerías y tarjetas: rectángulo de esquinas muy suaves */
-  .photo-fade {
-    -webkit-mask-image:
-      radial-gradient(ellipse 62% 64% at 50% 44%, #000 58%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 100%);
-    -webkit-mask-composite: source-in, source-in;
-    mask-image:
-      radial-gradient(ellipse 62% 64% at 50% 44%, #000 58%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 100%);
-    mask-composite: intersect;
+  @media (min-width: 640px) {
+    .photo-fade,
+    .photo-fade-arch {
+      --pf: var(--photo-fade, 20px);
+    }
   }
 
-  /* Perfil circular: fundido en el 32 % exterior del radio */
-  .photo-fade-circle {
-    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 68%, transparent 100%);
-    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 68%, transparent 100%);
-  }
-
-  /* Arco: óvalo alto + base que se funde */
-  .photo-fade-arch {
-    -webkit-mask-image:
-      radial-gradient(ellipse 50% 50% at 50% 46%, #000 66%, transparent 100%),
-      linear-gradient(to bottom, #000 66%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      radial-gradient(ellipse 50% 50% at 50% 46%, #000 66%, transparent 100%),
-      linear-gradient(to bottom, #000 66%, transparent 100%);
-    mask-composite: intersect;
-  }
-
-  /* Hero con foto con fondo: óvalo centrado en la persona + base fundida */
+  /* Hero del home: franja algo más ancha para fundirse con el fondo oscuro */
   .photo-fade-hero {
-    -webkit-mask-image:
-      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
-      linear-gradient(to bottom, #000 70%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
-      linear-gradient(to bottom, #000 70%, transparent 100%);
-    mask-composite: intersect;
+    --pf: var(--photo-fade, 24px);
+  }
+
+  @media (min-width: 640px) {
+    .photo-fade-hero {
+      --pf: var(--photo-fade, 36px);
+    }
+  }
+
+  /* Perfil circular: franja fina en el borde del círculo */
+  .photo-fade-circle {
+    --pf: var(--photo-fade, 12px);
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 calc(100% - var(--pf)), transparent 100%);
+    mask-image: radial-gradient(circle closest-side, #000 calc(100% - var(--pf)), transparent 100%);
+  }
+
+  @media (min-width: 640px) {
+    .photo-fade-circle {
+      --pf: var(--photo-fade, 18px);
+    }
   }
 
   /* Hero con PNG recortado: solo se funde la base */
@@ -235,17 +230,19 @@
     mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   }
 
-  /* Overlay lila que unifica tonos (suaviza amarillos y azules fuertes sin alterar la piel) */
+  /* Sombra lila muy tenue (en lugar de halo): va en una capa aparte porque la máscara la recortaría */
+  .photo-shadow {
+    box-shadow: 0 8px 24px rgba(120, 80, 170, 0.15);
+  }
+
+  /* Overlay lila suave: solo armoniza los colores, sin cambiar piel ni ropa */
   .photo-tint {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: linear-gradient(160deg, #B98AD6 0%, #5A2A6E 100%);
     mix-blend-mode: soft-light;
-    opacity: 0.35;
-    /* Casi transparente en el centro (la cara) y pleno hacia los bordes */
-    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 45%, rgba(0, 0, 0, 0.25) 35%, #000 100%);
-    mask-image: radial-gradient(ellipse 60% 60% at 50% 45%, rgba(0, 0, 0, 0.25) 35%, #000 100%);
+    opacity: 0.12;
   }
 
   /* Resplandor lila detrás de los lotos de las tarjetas */

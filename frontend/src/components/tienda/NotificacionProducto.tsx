@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
+import { SathyaPhoto } from '@/components/sathya';
 import { CheckCircle, ShoppingCart, X } from 'lucide-react';
 
 interface NotificacionProductoProps {
@@ -56,7 +56,7 @@ export default function NotificacionProducto({ producto, onClose, onVerCarrito }
 
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 flex-shrink-0">
-                <Image src={producto.imagen} alt={producto.nombre} fill className="rounded-lg object-cover" sizes="40px" />
+                <SathyaPhoto src={producto.imagen} alt={producto.nombre} fade="3px" radius="10px" lotus="none" sizes="40px" />
               </div>
               <div className="flex-1">
                 <p className="line-clamp-1 text-sm text-ink-soft">{producto.nombre}</p>

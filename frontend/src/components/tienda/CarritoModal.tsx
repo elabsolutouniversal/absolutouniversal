@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import { SathyaPhoto } from '@/components/sathya';
 import { X, Plus, Minus, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCarrito } from '@/contexts/CarritoContext';
 
@@ -109,7 +109,7 @@ ${productos}
                   <div key={item.producto.id} className="flex gap-3 rounded-xl border border-gold/25 bg-ivory p-3 md:gap-4 md:p-4">
                     {/* Imagen */}
                     <div className="relative h-16 w-16 flex-shrink-0 md:h-20 md:w-20">
-                      <Image src={item.producto.imagen} alt={item.producto.nombre} fill className="rounded-lg object-cover" sizes="80px" />
+                      <SathyaPhoto src={item.producto.imagen} alt={item.producto.nombre} fade="3px" radius="10px" lotus="none" sizes="80px" />
                     </div>
 
                     {/* Detalles */}

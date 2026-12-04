@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import { SathyaPhoto } from '@/components/sathya';
 import clsx from 'clsx';
 import { ShoppingCart, Star, Tag } from 'lucide-react';
 import { Producto } from '@/data/tienda/productos';
@@ -38,12 +38,13 @@ export default function ProductoCard({ producto, onProductoAgregado }: ProductoC
   return (
     <article className="card-gold group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
       {/* Imagen del producto */}
-      <div className="relative h-52 overflow-hidden rounded-t-[1.2rem]">
-        <Image
+      <div className="relative mx-3 mt-3 h-52">
+        <SathyaPhoto
           src={producto.imagen}
           alt={producto.nombre}
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          focalPoint="50% 50%"
+          smallLotus
+          imageClassName="transition-transform duration-300 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
 

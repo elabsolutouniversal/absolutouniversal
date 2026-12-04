@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { X, Calendar, Tag, Clock, Share2, ArrowLeft } from 'lucide-react';
-import Image from 'next/image';
+import { SathyaPhoto } from '@/components/sathya';
 import { BlogModalProps } from '@/types/blog';
 
 const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
@@ -127,13 +127,11 @@ const BlogModal: React.FC<BlogModalProps> = ({ post, isOpen, onClose }) => {
           <div className="overflow-y-auto flex-1">
             {/* Imagen */}
             {post.imagen && (
-              <div className="w-full aspect-video sm:aspect-[21/9] relative bg-cosmic">
-                <Image
+              <div className="relative mx-4 mt-4 aspect-video sm:mx-6 sm:mt-6 sm:aspect-[21/9]">
+                <SathyaPhoto
                   src={post.imagen}
                   alt={post.titulo}
-                  fill
-                  className="object-cover"
-                  priority
+                  smallLotus
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
                 />
               </div>
