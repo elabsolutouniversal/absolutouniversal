@@ -40,13 +40,14 @@ export const therapiesData: TherapiesData = {
         booking: { label: premium.buttonLabel, whatsappUrl: premium.whatsappUrl },
         duration: "5 sesiones",
         includes: [
+          "Entrevista Inicial",
+          "Lectura de Tarot Terapéutico",
           "Diagnóstico energético completo",
-          "Limpieza de la Energías Densas y de Baja Vibración",
+          "Limpieza de las Energías Densas y de Baja Vibración",
           "Desbloqueo y Potenciamiento de los Principales Centros Energéticos - Chakras",
           "Reparación de Grietas del Aura y Sellado Áurico",
-          "Lectura de Tarot Terapéutico",
           "Protecciones Energéticas",
-          "Instrucciones de mantenimiento"
+          "Una Sesión de Péndulo Personalizada"
         ],
         popular: true
       },
