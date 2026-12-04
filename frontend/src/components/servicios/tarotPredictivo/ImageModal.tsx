@@ -49,7 +49,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ selectedImage, onClose }) => {
         </button>
 
         <div className="relative h-full w-full overflow-hidden rounded-2xl">
-          <Image src={selectedImage.src} alt={selectedImage.alt} fill className="object-contain" />
+          <Image src={selectedImage.src} alt={selectedImage.alt} fill sizes="(max-width: 768px) 90vw, 1200px" className="object-contain" />
         </div>
 
         <div className="absolute inset-x-0 bottom-0 rounded-b-2xl bg-gradient-to-t from-plum-950/90 to-transparent p-6">
