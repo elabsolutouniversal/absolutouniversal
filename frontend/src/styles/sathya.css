@@ -178,8 +178,7 @@
      (mask-composite: intersect / -webkit-mask-composite: source-in) dan un borde suave y parejo.
      Ancho de la franja: --photo-fade (por defecto 12 px en móvil y 20 px desde sm; el hero usa más). */
   .photo-fade,
-  .photo-fade-arch,
-  .photo-fade-hero {
+  .photo-fade-arch {
     --pf: var(--photo-fade, 12px);
     -webkit-mask-image:
       linear-gradient(to right, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%),
@@ -200,15 +199,19 @@
     }
   }
 
-  /* Hero del home: franja algo más ancha para fundirse con el fondo oscuro */
+  /* Hero del home (excluido del difuminado sutil): óvalo radial centrado en la persona + base fundida,
+     que oculta el fondo del cuarto en los bordes sin borrar la cara ni las manos */
   .photo-fade-hero {
-    --pf: var(--photo-fade, 24px);
-  }
-
-  @media (min-width: 640px) {
-    .photo-fade-hero {
-      --pf: var(--photo-fade, 36px);
-    }
+    -webkit-mask-image:
+      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
 
   /* Perfil circular: franja fina en el borde del círculo */

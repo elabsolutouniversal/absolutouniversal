@@ -259,28 +259,34 @@ export function SathyaPhoto({
     );
   }
 
-  // hero
+  // hero: variante propia, EXCLUIDA del difuminado sutil y del marco dorado. Su "marco" es el círculo
+  // de la flor de la vida; la máscara radial oculta el cuarto en los bordes sin borrar la cara ni las manos.
   return (
-    <div className={clsx('relative', className)} style={fadeStyle}>
-      {/* Flor de la vida detrás de la foto (asoma por arriba y a los lados), con halo de luz y destellos */}
-      <div className="absolute left-1/2 top-0 aspect-square w-[96%] max-w-[36rem] -translate-x-1/2" aria-hidden="true">
+    <div className={clsx('relative', className)}>
+      {/* Resplandor lila intenso pero suave detrás de la persona */}
+      <div
+        className="absolute left-1/2 top-[40%] h-[80%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(201,179,230,0.55)_0%,rgba(123,75,183,0.45)_32%,rgba(91,42,134,0.18)_55%,transparent_72%)] blur-3xl"
+        aria-hidden="true"
+      />
+      {/* Flor de la vida detrás de la cabeza, con halo de luz y destellos */}
+      <div className="absolute left-1/2 top-[3%] aspect-square w-[80%] max-w-[30rem] -translate-x-1/2" aria-hidden="true">
         <div className="animate-sathya-glow absolute inset-[30%] rounded-full bg-[radial-gradient(circle,rgba(255,248,225,0.9)_0%,rgba(243,214,138,0.55)_30%,rgba(201,150,63,0.15)_60%,transparent_75%)] blur-xl" />
         <FlowerOfLife className="animate-sathya-spin absolute inset-0 h-full w-full drop-shadow-[0_0_8px_rgba(243,214,138,0.85)]" />
         <FlowerSparkles className="absolute -inset-[8%] h-[116%] w-[116%]" />
       </div>
-      {/* Persona: con PNG recortado ocupa todo y solo se funde la base; con foto, rectángulo redondeado
-          de borde difuminado algo más ancho para fundirse con el fondo oscuro */}
-      {!cutout && (
-        <span className="photo-shadow absolute inset-x-[7%] bottom-[3%] top-[9%] rounded-[24px]" aria-hidden="true" />
-      )}
-      <MaskedPhoto
-        mask={cutout ? 'photo-fade-base' : 'photo-fade-hero'}
-        className={cutout ? 'absolute inset-0' : 'absolute inset-x-[7%] bottom-[3%] top-[9%] rounded-[24px]'}
-      >
+      {/* Persona */}
+      <MaskedPhoto mask={cutout ? 'photo-fade-base' : 'photo-fade-hero'} className="absolute inset-0">
         <PhotoImage {...imgProps} className={clsx(cutout && '!object-contain', imageClassName)} />
+        {/* Foto con fondo: velo ciruela→negro en los bordes para fundir el cuarto con el fondo */}
+        {!cutout && (
+          <span
+            className="absolute inset-0 bg-[radial-gradient(ellipse_48%_54%_at_50%_48%,transparent_30%,rgba(91,42,134,0.45)_58%,rgba(7,4,11,0.92)_82%)]"
+            aria-hidden="true"
+          />
+        )}
       </MaskedPhoto>
       {/* Loto abajo a la izquierda de la persona (sin taparle la cara ni las manos) */}
-      <PhotoLotus className="-left-[2%] bottom-0 w-[34%] text-[24px] lg:-left-[4%]" />
+      <PhotoLotus className="-left-[6%] bottom-0 w-[44%] text-[28px] lg:-left-[10%]" />
       {children}
     </div>
   );
