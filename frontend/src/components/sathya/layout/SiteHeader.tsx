@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -21,6 +21,14 @@ const NAV_LINKS = [
 
 const SATHYA_PATH = '/servicios/sanacion-integrativa-holistica';
 
+// Scroll de la ventana como store externo: el header es transparente arriba y sólido al bajar
+const subscribeScroll = (onChange: () => void) => {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+};
+const getScrolled = () => window.scrollY > 8;
+const getScrolledServer = () => false;
+
 function isActive(pathname: string, href: string) {
   if (href === '/home') return pathname === '/' || pathname === '/home';
   if (href === '/servicios') return pathname === '/servicios' || (pathname.startsWith('/servicios/') && pathname !== SATHYA_PATH);
@@ -32,6 +40,8 @@ export default function SiteHeader() {
   // Ruta en la que se abrió el menú móvil: al cambiar de página deja de coincidir y el menú se cierra solo
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  const scrolled = useSyncExternalStore(subscribeScroll, getScrolled, getScrolledServer);
+  const solid = scrolled || open;
   const setOpen = (value: boolean | ((prev: boolean) => boolean)) =>
     setOpenOn((prevPath) => {
       const next = typeof value === 'function' ? value(prevPath === pathname) : value;
@@ -47,7 +57,15 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sathya sticky top-0 z-50 border-b border-gold/25 bg-plum-950/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.7)] backdrop-blur-md">
+    <header
+      className={clsx(
+        // Fijo sobre el hero: transparente arriba; negro semitransparente con blur al hacer scroll o con el menú abierto
+        'sathya fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300',
+        solid
+          ? 'border-gold/20 bg-black/70 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md'
+          : 'border-transparent bg-transparent'
+      )}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         {/* Logo */}
         <Link href="/home" className="flex min-w-0 items-center gap-3">
@@ -117,7 +135,7 @@ export default function SiteHeader() {
         id="menu-movil"
         aria-label="Principal (móvil)"
         hidden={!open}
-        className="border-t border-gold/20 bg-plum-950/95 px-4 pb-6 pt-2 sm:px-6 lg:hidden"
+        className="border-t border-gold/20 bg-black/90 px-4 pb-6 pt-2 sm:px-6 lg:hidden"
       >
         <ul className="mx-auto max-w-md">
           {NAV_LINKS.map((link) => {

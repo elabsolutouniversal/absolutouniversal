@@ -1,16 +1,21 @@
-import Image from 'next/image';
-import { BookingButton, Divider, FlowerOfLife, GoldParticles, Lotus, SmokeWisps } from '@/components/sathya';
+import { BookingButton, Divider, GoldLightTrails, GoldParticles, SmokeWisps } from '@/components/sathya';
 import { heroContent } from '@/data/home/homeSathya';
+import HeroPortrait from './HeroPortrait';
 
 export default function SathyaHero() {
   return (
-    <section className="bg-cosmic relative overflow-hidden" aria-labelledby="hero-titulo">
+    <section className="bg-cosmic pt-header relative overflow-hidden" aria-labelledby="hero-titulo">
       <GoldParticles />
-      <SmokeWisps />
+      {/* Humo lila en los bordes izquierdo y derecho: destellos concentrados a media altura + volutas abajo */}
+      <div className="pointer-events-none absolute -left-[12%] top-[28%] h-[60%] w-[30%] rounded-full bg-[radial-gradient(ellipse,rgba(123,75,183,0.32)_0%,rgba(91,42,134,0.16)_45%,transparent_70%)] blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-[12%] top-[22%] h-[64%] w-[30%] rounded-full bg-[radial-gradient(ellipse,rgba(123,75,183,0.3)_0%,rgba(91,42,134,0.15)_45%,transparent_70%)] blur-3xl" aria-hidden="true" />
+      <SmokeWisps className="opacity-90 sm:!h-[80%]" />
+      {/* Trazos de luz dorada finos y curvos, abajo a los lados */}
+      <GoldLightTrails className="absolute inset-x-0 bottom-0 h-40 w-full sm:h-56" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:pt-4">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pt-8 sm:px-6 lg:grid-cols-2 lg:gap-4 lg:pt-0">
         {/* Texto, sin animación de entrada: se pinta desde el primer render */}
-        <div className="relative z-10 text-center lg:pb-10">
+        <div className="relative z-10 text-center lg:pb-12">
           <h1 id="hero-titulo" className="font-display leading-[0.95] drop-shadow-[0_0_22px_rgba(243,214,138,0.3)]">
             <span className="text-gold-gradient block text-[2.9rem] sm:text-6xl lg:text-[4.4rem]">{heroContent.titleTop}</span>
             <span className="text-gold-gradient block text-[4.1rem] font-medium sm:text-[5.5rem] lg:text-[7rem]">
@@ -28,40 +33,8 @@ export default function SathyaHero() {
           <BookingButton size="lg" className="mt-8" />
         </div>
 
-        {/* Retrato con flor de la vida, halo y loto */}
-        <div className="relative mx-auto aspect-square w-full max-w-[24rem] sm:max-w-[30rem] lg:max-w-[36rem]">
-          {/* Halo lila detrás de la foto */}
-          <div
-            className="absolute -inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(201,179,230,0.36)_0%,rgba(123,75,183,0.3)_38%,transparent_70%)] blur-2xl"
-            aria-hidden="true"
-          />
-          <div
-            className="animate-sathya-glow absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(243,214,138,0.5)_0%,rgba(201,150,63,0.18)_42%,transparent_70%)] blur-2xl"
-            aria-hidden="true"
-          />
-          <FlowerOfLife className="animate-sathya-spin absolute inset-0 h-full w-full opacity-80 drop-shadow-[0_0_6px_rgba(243,214,138,0.7)]" />
-          <div
-            className="absolute inset-[15%] overflow-hidden rounded-full"
-            style={{
-              maskImage: 'radial-gradient(circle, #000 60%, transparent 71%)',
-              WebkitMaskImage: 'radial-gradient(circle, #000 60%, transparent 71%)',
-            }}
-          >
-            <Image
-              src={heroContent.image}
-              alt={heroContent.imageAlt}
-              fill
-              preload
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 404px, (min-width: 640px) 336px, 72vw"
-              className="object-cover object-[50%_45%]"
-            />
-            {/* Velo ciruela para integrar la foto con el fondo */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_40%,rgba(42,18,64,0.55)_72%)]" aria-hidden="true" />
-          </div>
-          <Lotus className="animate-sathya-float absolute -bottom-[2%] left-1/2 w-[58%] -translate-x-1/2 drop-shadow-[0_0_22px_rgba(201,179,230,0.65)]" />
-        </div>
+        {/* Persona fundida con el fondo, mitad derecha */}
+        <HeroPortrait />
       </div>
     </section>
   );

@@ -6,6 +6,9 @@ export const heroContent = {
   subtitle: ['Sanación Transpersonal', 'Holística y Akasha'],
   description:
     'Un acompañamiento holístico, profundo y personalizado para transformar tu historia, liberar bloqueos y reconectar con tu esencia y propósito.',
+  // Foto recortada sin fondo (PNG con transparencia). Si el archivo existe en public/, el hero la usa;
+  // si no, usa `image` con una máscara radial difuminada.
+  cutoutImage: '/images/hero-dahiana.png',
   // Foto provisional de la terapeuta (se reemplazará por la definitiva)
   image: 'https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442587/IMG_3608_ug76nv.jpg',
   imageAlt: 'Lic. Nunash Dahiana Velásquez durante una sesión con péndulo hebreo',

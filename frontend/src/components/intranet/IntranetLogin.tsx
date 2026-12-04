@@ -7,7 +7,7 @@ const iconInField = 'absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ameth
 
 export default function IntranetLogin() {
   return (
-    <div className="bg-cosmic relative flex min-h-[calc(100vh-76px)] items-center justify-center overflow-hidden p-4 py-16">
+    <div className="bg-cosmic pt-header relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-16">
       <GoldParticles />
       <div className="relative w-full max-w-md">
         {/* Header */}

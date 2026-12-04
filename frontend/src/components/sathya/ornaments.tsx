@@ -175,6 +175,84 @@ export function SmokeWisps({ className }: SvgProps) {
   );
 }
 
+/** Trazos de luz dorada finos y curvos que cruzan la parte inferior, a los lados (hero). */
+export function GoldLightTrails({ className }: SvgProps) {
+  const id = useId();
+  // Curvas que nacen abajo hacia el centro y suben por el borde (como velos de seda)
+  const izquierda = [
+    'M430 200C300 188 170 160 90 110C50 85 20 50 -10 10',
+    'M360 200C250 192 150 170 80 135C40 115 15 90 -10 60',
+    'M260 200C180 194 100 178 40 150C20 140 5 128 -10 115',
+  ];
+  return (
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" className={clsx('pointer-events-none', className)} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-l`} x1="0" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#F3D68A" stopOpacity="0.15" />
+          <stop offset="0.25" stopColor="#FCEBB8" stopOpacity="0.9" />
+          <stop offset="0.65" stopColor="#C9963F" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#C9963F" stopOpacity="0" />
+        </linearGradient>
+        <filter id={`${id}-glow`} x="-5%" y="-50%" width="110%" height="200%">
+          <feGaussianBlur stdDeviation="2.2" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <g fill="none" stroke={`url(#${id}-l)`} filter={`url(#${id}-glow)`} strokeLinecap="round">
+        {izquierda.map((d, i) => (
+          <path key={`i${i}`} d={d} strokeWidth={i === 0 ? 1.6 : 1} />
+        ))}
+        {/* Lado derecho: los mismos trazos reflejados */}
+        <g transform="translate(1440 0) scale(-1 1)">
+          {izquierda.map((d, i) => (
+            <path key={`d${i}`} d={d} strokeWidth={i === 0 ? 1.6 : 1} />
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+// Destellos alrededor de la flor de la vida (posiciones fijas, sin aleatoriedad en el render)
+const SPARKLES: [number, number, number][] = [
+  [-52, -30, 1.4], [-40, -50, 0.9], [-18, -58, 1.2], [10, -60, 0.8], [34, -50, 1.5], [52, -32, 1],
+  [60, -6, 1.3], [56, 22, 0.9], [44, 44, 1.2], [20, 58, 0.8], [-8, 60, 1.1], [-34, 50, 1.4],
+  [-54, 28, 0.9], [-62, 2, 1.2], [-28, -22, 0.7], [26, -24, 0.8], [30, 20, 0.7], [-24, 26, 0.9],
+  [70, -40, 1], [-70, -44, 0.9], [74, 30, 1.1], [-72, 36, 0.8], [0, -72, 1], [4, 74, 0.9],
+];
+
+/** Partículas y pequeñas estrellas doradas alrededor de la flor de la vida. */
+export function FlowerSparkles({ className }: SvgProps) {
+  return (
+    <svg viewBox="-80 -80 160 160" className={clsx('pointer-events-none', className)} aria-hidden="true">
+      <g fill="#FCEBB8">
+        {SPARKLES.map(([x, y, r], i) => (
+          <circle
+            key={i}
+            cx={x}
+            cy={y}
+            r={r}
+            className={i % 3 === 0 ? 'animate-sathya-twinkle' : undefined}
+            style={i % 3 === 0 ? { animationDelay: `${(i % 5) * 0.4}s` } : undefined}
+          />
+        ))}
+      </g>
+      {[[-46, -42, 5], [48, 36, 4], [58, -46, 3.5], [-56, 44, 3.5]].map(([x, y, s], i) => (
+        <path
+          key={`e${i}`}
+          d={`M${x} ${y - s}C${x + s * 0.12} ${y - s * 0.12} ${x + s * 0.12} ${y - s * 0.12} ${x + s} ${y}C${x + s * 0.12} ${y + s * 0.12} ${x + s * 0.12} ${y + s * 0.12} ${x} ${y + s}C${x - s * 0.12} ${y + s * 0.12} ${x - s * 0.12} ${y + s * 0.12} ${x - s} ${y}C${x - s * 0.12} ${y - s * 0.12} ${x - s * 0.12} ${y - s * 0.12} ${x} ${y - s}Z`}
+          fill="#F3D68A"
+          className="animate-sathya-twinkle"
+          style={{ animationDelay: `${i * 0.6}s` }}
+        />
+      ))}
+    </svg>
+  );
+}
+
 /** Capa de partículas doradas (CSS puro, ver .gold-particles). */
 export function GoldParticles({ className }: SvgProps) {
   return <div className={clsx('gold-particles', className)} aria-hidden="true" />;

@@ -63,7 +63,7 @@ type PageHeroProps = {
 
 export function PageHero({ title, eyebrow, subtitle, children, aside, className }: PageHeroProps) {
   return (
-    <section className={clsx('bg-cosmic relative overflow-hidden', className)}>
+    <section className={clsx('bg-cosmic pt-header relative overflow-hidden', className)}>
       <GoldParticles />
       <SmokeWisps />
 
