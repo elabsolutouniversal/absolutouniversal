@@ -161,9 +161,22 @@ const PackageCard: React.FC<PackageCardProps> = ({
           </ul>
         </div>
 
-        <Button onClick={() => onSelect(pkg, therapyName, therapyId)} className="mt-auto w-full">
-          Reservar ahora
-        </Button>
+        {pkg.booking ? (
+          // Botón propio (p. ej. Paquete Integral Premium): abre WhatsApp con su mensaje
+          <Button
+            href={pkg.booking.whatsappUrl}
+            external
+            calendar
+            className="mt-auto w-full"
+            aria-label={`${pkg.booking.label} por WhatsApp (se abre en una pestaña nueva)`}
+          >
+            {pkg.booking.label}
+          </Button>
+        ) : (
+          <Button onClick={() => onSelect(pkg, therapyName, therapyId)} className="mt-auto w-full">
+            Reservar ahora
+          </Button>
+        )}
       </div>
     </SathyaCard>
   );

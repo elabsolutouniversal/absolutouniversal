@@ -13,6 +13,8 @@ export interface TherapyPackage {
   includes: string[];
   popular?: boolean;
   iconBgColor?: string; // Add icon background color property
+  /** Botón propio que abre WhatsApp directo (en lugar del modal de confirmación) */
+  booking?: { label: string; whatsappUrl: string };
 }
 
 export interface Therapy {

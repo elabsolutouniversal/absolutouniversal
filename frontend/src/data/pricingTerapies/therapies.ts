@@ -1,5 +1,6 @@
 // src/data/therapies.ts
 import type { TherapiesData } from '../../types/therapy.types';
+import { premiumPackage } from '@/data/paquetePremium';
 
 export const therapiesData: TherapiesData = {
   holistica: {
@@ -11,11 +12,13 @@ export const therapiesData: TherapiesData = {
     slug: "sanacion-integrativa-holistica",
    packages: [
       {
+        // Paquete Integral Premium: nombre, subtítulo, precios y botón salen de data/paquetePremium.ts
         id: 'pendulo-sanacion',
-        name: "Tratamiento de Limpieza Energética Completo",
-        description: "Limpieza y Curación Energética Integrativa (Tratamiento Base)",
-        price: 375 ,
-        pricePEN: 1400, // Assuming 1 USD = 3.75 PEN
+        name: premiumPackage.name,
+        description: premiumPackage.subtitle,
+        price: premiumPackage.priceUSD,
+        pricePEN: premiumPackage.pricePEN,
+        booking: { label: premiumPackage.buttonLabel, whatsappUrl: premiumPackage.whatsappUrl },
         duration: "5 sesiones",
         includes: [
           "Diagnóstico energético completo",
