@@ -1,6 +1,6 @@
 import {
   GoldBookIcon,
-  GoldPendulumIcon,
+  GoldHebrewPendulumIcon,
   GoldTarotIcon,
   SectionLotus,
   Reveal,
@@ -12,7 +12,7 @@ import { homeServices, type HomeServiceIcon } from '@/data/home/homeSathya';
 const ICONS: Record<HomeServiceIcon, React.ReactNode> = {
   tarot: <GoldTarotIcon />,
   akasha: <GoldBookIcon />,
-  pendulum: <GoldPendulumIcon />,
+  pendulum: <GoldHebrewPendulumIcon />,
 };
 
 export default function ServicesSection() {

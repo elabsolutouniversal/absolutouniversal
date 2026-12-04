@@ -1,6 +1,6 @@
 import { Sparkles } from 'lucide-react';
 import { penduloData } from '@/data/servicios/pendulo';
-import { Button, Divider, PendulumIcon, Reveal, Section, SathyaCard } from '@/components/sathya';
+import { Button, Divider, GoldHebrewPendulumIcon, Reveal, Section, SathyaCard } from '@/components/sathya';
 
 /** Resumen de Péndulo Hebreo para la página del Método SATHYA; el contenido completo está en /servicios/pendulo-hebreo. */
 export default function PenduloResumen() {
@@ -8,12 +8,9 @@ export default function PenduloResumen() {
     <Section tone="ivory" width="md">
       <Reveal>
         <SathyaCard as="article" className="flex flex-col items-center gap-6 p-7 text-center sm:p-10 md:flex-row md:text-left">
-          <div
-            className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-gold-light bg-[radial-gradient(circle_at_35%_28%,#7A3FB0_0%,#3D1A5C_55%,#2A1240_100%)] text-gold-light shadow-[0_0_0_4px_rgba(201,150,63,0.2)] [&>svg]:h-12 [&>svg]:w-12"
-            aria-hidden="true"
-          >
-            <PendulumIcon />
-          </div>
+          <span className="icon-orb h-24 w-24 shrink-0 [&>svg]:h-[72px] [&>svg]:w-[72px]" aria-hidden="true">
+            <GoldHebrewPendulumIcon />
+          </span>
           <div>
             <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-cream px-4 py-1 text-sm font-semibold text-amethyst">
               <Sparkles className="h-4 w-4" aria-hidden="true" />

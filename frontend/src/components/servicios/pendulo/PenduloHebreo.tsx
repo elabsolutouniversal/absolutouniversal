@@ -6,7 +6,7 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
 import { penduloData, galleryData } from '@/data/servicios/pendulo';
 import SimpleGallery from './SimpleGalery';
-import { Button, GoldParticles, IconBadge, PageHero, Reveal, Section, SathyaCard } from '@/components/sathya';
+import { Button, GoldHebrewPendulumIcon, GoldParticles, IconBadge, PageHero, Reveal, Section, SathyaCard } from '@/components/sathya';
 
 const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
 
@@ -26,7 +26,16 @@ export default function PenduloHebreo() {
 
   return (
     <>
-      <PageHero eyebrow="Terapia Energética" title={penduloData.title} subtitle={penduloData.description} />
+      <PageHero
+        eyebrow="Terapia Energética"
+        title={penduloData.title}
+        subtitle={penduloData.description}
+        aside={
+          <span className="icon-orb mx-auto h-40 w-40 sm:h-48 sm:w-48 [&>svg]:h-28 [&>svg]:w-28 sm:[&>svg]:h-32 sm:[&>svg]:w-32" aria-hidden="true">
+            <GoldHebrewPendulumIcon />
+          </span>
+        }
+      />
 
       <Section tone="ivory" width="lg">
         <div className="space-y-14">

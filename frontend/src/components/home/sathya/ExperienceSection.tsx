@@ -2,10 +2,10 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import {
   Button,
   Divider,
+  GoldHebrewPendulumIcon,
   GoldParticles,
   SmokeWisps,
   LotusIcon,
-  PendulumIcon,
   Reveal,
   Ribbon,
   StageCard,
@@ -16,7 +16,7 @@ import { sathyaGiftMessage, sathyaStages } from '@/data/home/homeSathya';
 const ICONS = {
   tarot: <TarotCardsIcon />,
   lotus: <LotusIcon />,
-  pendulum: <PendulumIcon />,
+  pendulum: <GoldHebrewPendulumIcon />,
 };
 
 export default function ExperienceSection() {

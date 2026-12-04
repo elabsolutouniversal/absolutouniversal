@@ -90,30 +90,57 @@ export function GoldBookIcon({ className }: IconProps) {
   );
 }
 
-/** Péndulo de cristal facetado colgando de una cadena. */
-export function GoldPendulumIcon({ className }: IconProps) {
-  const id = 'au-oro-pendulo';
-  const links = [5, 9.5, 14, 18.5];
+/**
+ * Péndulo hebreo REAL: cilindro de madera (proporción ≈ 1:1.4) colgando de un cordón, con la tapa en elipse,
+ * una etiqueta marfil alrededor del centro con trazos que sugieren letras hebreas (sin texto legible),
+ * la liga fina encima y la base dentada (almenada) con 3 muescas. Un solo componente para todo el sitio.
+ */
+export function GoldHebrewPendulumIcon({ className }: IconProps) {
+  const id = 'au-oro-pendulo-hebreo';
   return (
-    <svg viewBox="0 0 64 64" className={className} style={{ filter: GLOW }} aria-hidden="true">
+    <svg viewBox="12 0 40 52" className={className} style={{ filter: GLOW }} aria-hidden="true">
       <GoldDefs id={id} />
-      {/* Cadena */}
-      {links.map((y, i) => (
-        <ellipse key={y} cx="32" cy={y} rx={i % 2 ? 1.4 : 2.2} ry="2.6" fill="none" stroke={`url(#${id}-oro)`} strokeWidth="1.2" />
-      ))}
-      <circle cx="32" cy="23.5" r="1.8" fill={`url(#${id}-oro)`} />
-      {/* Casquillo */}
-      <path d="M26 26H38L37 30H27Z" fill={`url(#${id}-oro)`} />
-      <path d="M25 30H39V32H25Z" fill="#A87A2E" />
-      {/* Cristal facetado: cara clara a la izquierda, oscura a la derecha */}
-      <path d="M24 32H32V60L24.5 40Z" fill="#FFF0C4" />
-      <path d="M32 32H40L39.5 40L32 60Z" fill={`url(#${id}-oro-lado)`} />
-      <path d="M24 32L28 40L32 60L24.5 40Z" fill={`url(#${id}-oro)`} opacity="0.9" />
-      <path d="M40 32L36 40L32 60L39.5 40Z" fill="#B8893A" />
-      <path d="M28 32L32 40L36 32" fill="none" stroke="#FFF6D8" strokeWidth="0.7" />
-      <path d="M24.5 40H39.5M32 40V60" stroke="#FFF6D8" strokeWidth="0.6" opacity="0.7" />
-      {/* Destello */}
-      <circle cx="27.5" cy="36" r="1.1" fill="#FFFFFF" />
+      <defs>
+        {/* Sombreado de cilindro: luz a la izquierda, sombra a la derecha */}
+        <linearGradient id={`${id}-cilindro`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#C9963F" />
+          <stop offset="0.22" stopColor="#FCEBB8" />
+          <stop offset="0.5" stopColor="#F3D68A" />
+          <stop offset="1" stopColor="#A87A2E" />
+        </linearGradient>
+        <linearGradient id={`${id}-etiqueta`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#EFDDB0" />
+          <stop offset="0.3" stopColor="#FFF8E6" />
+          <stop offset="1" stopColor="#E2C88E" />
+        </linearGradient>
+      </defs>
+      {/* Cordón: sale del centro de la tapa y sube recto (color sólido: un degradado no se pinta en una línea de ancho cero) */}
+      <path d="M32 1.5V15" stroke="#E9C878" strokeWidth="1.4" strokeLinecap="round" />
+      {/* Cuerpo cilíndrico (22 × 31) con la base dentada: 4 dientes y 3 muescas rectangulares */}
+      <path
+        d="M21 16H43V50H40V46H37V50H34.2V46H29.8V50H27V46H24V50H21Z"
+        fill={`url(#${id}-cilindro)`}
+      />
+      {/* Brillo vertical del cilindro */}
+      <rect x="24" y="17.5" width="1.8" height="27" rx="0.9" fill="#FFFFFF" opacity="0.4" />
+      {/* Liga fina encima de la etiqueta */}
+      <path d="M21 23.4C28 25 36 25 43 23.4" fill="none" stroke="#8A6420" strokeWidth="0.9" />
+      {/* Etiqueta alrededor del centro (bordes curvos para dar volumen) */}
+      <path d="M21 26C28 27.6 36 27.6 43 26V35.2C36 36.8 28 36.8 21 35.2Z" fill={`url(#${id}-etiqueta)`} stroke="#B8893A" strokeWidth="0.5" />
+      {/* Trazos que sugieren letras hebreas */}
+      <path
+        d="M24.8 29.4V32.2Q24.8 33.5 26.3 33.5H27.3Q28.8 33.5 28.8 32.2V29.4M26.8 29.6V32.6M31 28.6V30.1H33.4V33.5M35.4 29.5L38.6 33.5M38.6 29.5Q38.6 31.2 37.4 31.6M35.4 33.5Q35.4 31.9 36.4 31.4"
+        fill="none"
+        stroke="#6E4A14"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Tapa superior en elipse: volumen 3D */}
+      <ellipse cx="32" cy="16" rx="11" ry="3.2" fill={`url(#${id}-oro)`} />
+      <ellipse cx="32" cy="16" rx="11" ry="3.2" fill="none" stroke="#A87A2E" strokeWidth="0.6" />
+      <ellipse cx="29.5" cy="15.3" rx="5" ry="1.1" fill="#FFF6D8" opacity="0.7" />
+      <circle cx="32" cy="16" r="1.1" fill="#8A6420" />
     </svg>
   );
 }

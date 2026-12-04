@@ -41,17 +41,6 @@ export function AkashicBookIcon({ className }: IconProps) {
   );
 }
 
-export function PendulumIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M24 2v13" />
-      <circle cx="24" cy="17" r="2" />
-      <path d="M16.5 22h15l-2 6L24 45l-5.5-17z" />
-      <path d="M18.5 28h11M24 22v23" strokeWidth="1.1" />
-    </svg>
-  );
-}
-
 export function LotusIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
