@@ -85,7 +85,7 @@ export const therapiesData: TherapiesData = {
          popular: false,
          iconBgColor: 'bg-fuchsia-500',
                   includes: [
-           "Incluye el Tratamiento de Limpieza Energética completo",
+           "Incluye el Paquete Integral Premium",
            "Retiro de daños energéticos, liberación de trabajos de brujería, magias y amarres",
            "Limpieza profunda de bloqueos y ataduras",
            "Protecciones Energéticas Avanzadas",
@@ -245,7 +245,7 @@ export const therapiesData: TherapiesData = {
          pricePEN: 1875.00, // Assuming 1 USD = 3.75 PEN
          duration: "7 sesiones de  tratamiento",
                   includes: [
-           "Incluye el Tratamiento de Limpieza Energética completo",
+           "Incluye el Paquete Integral Premium",
            "Retiro de daños energéticos, liberación de trabajos de brujería, magias y amarres",
            "Limpieza profunda de bloqueos y ataduras",
            "Protecciones Energéticas Avanzadas",

@@ -7,6 +7,8 @@ type SectionTitleProps = {
   eyebrow?: string;
   /** Subtítulo en serif itálica */
   subtitle?: React.ReactNode;
+  /** Texto pequeño dorado en mayúsculas espaciadas entre el título y el separador (como "5 SESIONES") */
+  caption?: string;
   /** `dark`: sobre fondo oscuro (título dorado) · `light`: sobre crema (título ciruela) */
   tone?: 'dark' | 'light';
   as?: 'h1' | 'h2' | 'h3';
@@ -22,6 +24,7 @@ export function SectionTitle({
   title,
   eyebrow,
   subtitle,
+  caption,
   tone = 'light',
   as: Heading = 'h2',
   sideLines = false,
@@ -60,6 +63,12 @@ export function SectionTitle({
         </Heading>
         {sideLines && <span className="hidden h-px w-28 bg-gradient-to-l from-transparent to-gold md:block lg:w-40" aria-hidden="true" />}
       </div>
+
+      {caption && (
+        <p className={clsx('mt-2 text-sm font-semibold uppercase tracking-wider sm:text-base', dark ? 'text-gold-light' : 'text-gold-deep')}>
+          {caption}
+        </p>
+      )}
 
       <Divider tone={tone} className="mt-4" />
 

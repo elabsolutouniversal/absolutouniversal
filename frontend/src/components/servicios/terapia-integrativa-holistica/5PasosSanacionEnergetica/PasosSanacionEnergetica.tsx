@@ -16,7 +16,8 @@ const SanacionEnergetica = () => {
           <Sparkles />
         </IconBadge>
         <SectionTitle
-          title="Tratamiento de Limpieza Energética Completo"
+          title={premiumPackage.name}
+          caption="Limpieza y Liberación Energética Completa"
           subtitle="Tratamiento de limpieza energética basado en 5 sesiones orientadas a restablecer tu bienestar y coherencia cuántica."
         />
         <div className="mx-auto mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-ink-soft sm:text-justify">
