@@ -16,29 +16,74 @@ type ServiceCardProps = {
   className?: string;
 };
 
+/* Destellos morado-lila alrededor de cada loto: [left %, bottom %, tamaño px, estrella de 4 puntas, retardo s] */
+// (la parte visible del loto va de ~30 % a 100 %: el resto queda fuera de la tarjeta)
+const LOTUS_SPARKS: [number, number, number, boolean, number][] = [
+  [38, 74, 11, true, 0],
+  [70, 92, 6, false, 1.1],
+  [94, 50, 9, true, 2.2],
+  [56, 104, 5, false, 0.6],
+  [100, 80, 5, false, 1.7],
+];
+
+/** Loto rosado-lila con resplandor lila detrás y destellos que parpadean (esquinas de las tarjetas perladas). */
+export function CardLotus({ side }: { side: 'left' | 'right' }) {
+  return (
+    <span
+      className={clsx(
+        'pointer-events-none absolute -bottom-5 w-36',
+        side === 'left' ? '-left-10' : '-right-10 -scale-x-100'
+      )}
+      aria-hidden="true"
+    >
+      <span className="lotus-glow absolute bottom-2 left-1/2 h-20 w-24 -translate-x-1/2" />
+      <Lotus variant="rose" className="relative w-full opacity-80" />
+      {LOTUS_SPARKS.map(([x, y, s, star, delay]) => (
+        <span
+          key={`${x}-${y}`}
+          className="lotus-spark absolute"
+          style={{ left: `${x}%`, bottom: `${y}%`, width: s, height: s, animationDelay: `${delay}s` }}
+        >
+          {star ? (
+            <svg viewBox="0 0 10 10" className="h-full w-full" fill="currentColor">
+              <path d="M5 0C5.4 3.6 6.4 4.6 10 5C6.4 5.4 5.4 6.4 5 10C4.6 6.4 3.6 5.4 0 5C3.6 4.6 4.6 3.6 5 0Z" />
+            </svg>
+          ) : (
+            <span className="block h-full w-full rounded-full bg-[#D9BDEB]" />
+          )}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /** Tarjeta de servicio: toda la tarjeta enlaza a su página (sin "Conocer más"). */
 export function ServiceCard({ icon, title, description, href, className }: ServiceCardProps) {
   return (
     <Link
       href={href}
       className={clsx(
-        'group card-pearl relative flex h-full flex-col items-center overflow-hidden px-4 pb-5 pt-3.5 text-center',
+        'group card-pearl relative flex h-full flex-col items-center overflow-hidden px-4 pb-5 pt-4 text-center',
         'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold',
         className
       )}
     >
-      {/* Lotos rosado-lila en las esquinas inferiores, cortados por el borde */}
-      <Lotus variant="rose" className="pointer-events-none absolute -bottom-5 -left-10 w-36 opacity-75" />
-      <Lotus variant="rose" className="pointer-events-none absolute -bottom-5 -right-10 w-36 opacity-75" />
+      <CardLotus side="left" />
+      <CardLotus side="right" />
 
-      <span className="icon-orb relative h-[76px] w-[76px] shrink-0 [&>svg]:h-[56px] [&>svg]:w-[56px]" aria-hidden="true">
+      <span className="icon-orb relative h-24 w-24 shrink-0 [&>svg]:h-[70px] [&>svg]:w-[70px]" aria-hidden="true">
         {icon}
       </span>
-      <h3 className="relative mt-2 whitespace-pre-line font-body text-[1.7rem] font-semibold leading-[1.0] text-[#3A1640] lg:text-[1.85rem]">
-        {title}
+      {/* Cada línea del título es un bloque: el salto queda igual en escritorio y móvil */}
+      <h3 className="relative mt-2.5 font-body text-[1.6rem] font-semibold leading-[1.02] text-[#5A2A6B] md:text-[1.3rem] lg:text-[1.7rem]">
+        {title.split('\n').map((line) => (
+          <span key={line} className="block whitespace-nowrap">
+            {line}
+          </span>
+        ))}
       </h3>
       <Divider tone="light" size="md" className="relative my-1.5" />
-      <p className="relative max-w-[17.5rem] text-[0.95rem] font-medium leading-[1.38] lg:text-[1.02rem] text-[#4A3346]">{description}</p>
+      <p className="relative max-w-[17.5rem] text-[0.95rem] font-medium leading-[1.38] text-[#6B4A70] lg:text-[1.02rem]">{description}</p>
     </Link>
   );
 }

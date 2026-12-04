@@ -2,7 +2,8 @@
 // Los ids de los degradados son fijos por ícono: si un ícono se repite, las definiciones son idénticas.
 type IconProps = { className?: string };
 
-const GLOW = 'drop-shadow(0 0 3px rgba(243,214,138,0.75)) drop-shadow(0 0 1px rgba(255,240,200,0.9))';
+const GLOW =
+  'drop-shadow(0 0 4px rgba(243,214,138,0.85)) drop-shadow(0 0 1.5px rgba(255,240,200,0.95)) brightness(1.08)';
 
 function GoldDefs({ id }: { id: string }) {
   return (

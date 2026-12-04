@@ -76,23 +76,24 @@ export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 
       <svg viewBox="0 0 200 112" className={className} aria-hidden="true">
         <defs>
           <linearGradient id={`${id}-atras`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#E8D5EC" />
-            <stop offset="1" stopColor="#CDB3DA" />
+            <stop offset="0" stopColor="#E9D2EE" />
+            <stop offset="1" stopColor="#C29FD3" />
           </linearGradient>
           <linearGradient id={`${id}-frente`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#F6ECF7" />
-            <stop offset="0.55" stopColor="#E8D5EC" />
-            <stop offset="1" stopColor="#CDB3DA" />
+            <stop offset="0" stopColor="#F0DDF2" />
+            <stop offset="1" stopColor="#CFAEDD" />
           </linearGradient>
         </defs>
         {LOTUS_PETALS.map((p, i) => (
           <g key={i} transform={`rotate(${p.angle} 100 105)`}>
+            {/* Borde claro: un trazo blanco ancho debajo del relleno deja un filo luminoso */}
+            <path d={petal(p.h, p.w)} fill="none" stroke="#FCF4FD" strokeWidth="2.4" />
             <path
               d={petal(p.h, p.w)}
               fill={`url(#${id}-${p.layer < 2 ? 'atras' : 'frente'})`}
-              stroke="#C3A6D2"
-              strokeOpacity={0.7}
-              strokeWidth="0.7"
+              stroke="#B993CC"
+              strokeOpacity={0.45}
+              strokeWidth="0.6"
             />
             {/* Nervio de luz para dar volumen */}
             <path d={`M100 104C${100 - p.w * 0.12} ${105 - p.h * 0.45} ${100 - p.w * 0.08} ${105 - p.h * 0.75} 100 ${105 - p.h * 0.9}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth="1.2" />
