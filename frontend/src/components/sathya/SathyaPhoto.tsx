@@ -15,8 +15,9 @@ import { FlowerOfLife, FlowerSparkles, Lotus, Star4 } from './ornaments';
  * - `hero`: retrato grande del home (flor de la vida detrás de la cabeza, loto abajo a un lado).
  * - `circle`: perfil circular con flor de la vida alrededor y loto abajo.
  * - `arch`: arco con marco dorado separado, destellos y loto en la base.
- * - `soft`: rectángulo redondeado con borde difuminado, sombra lila tenue y loto (galerías, tarjetas,
+ * - `soft`: rectángulo redondeado con borde difuminado, marco dorado por fuera y loto (galerías, tarjetas,
  *   productos). Rellena a su contenedor.
+ * Todas las variantes menos `hero` llevan marco dorado (.photo-frame) separado unos píxeles de la foto.
  *
  * En los visores/lightbox se usa <Image> directo, sin este componente (sin loto ni efectos).
  */
@@ -40,6 +41,8 @@ type SathyaPhotoProps = {
   fade?: string;
   /** Radio de las esquinas en `soft` (por defecto 18 px) */
   radius?: string;
+  /** Separación entre la foto y el marco dorado (por defecto 7 px; "2px" en miniaturas, que usan marco compacto) */
+  frameGap?: string;
   sizes?: string;
   /** Solo para la foto principal visible al cargar (hero): carga prioritaria. El resto va en lazy. */
   priority?: boolean;
@@ -181,6 +184,7 @@ export function SathyaPhoto({
   smallLotus,
   fade,
   radius = '18px',
+  frameGap = '7px',
   sizes,
   priority,
   cutout,
@@ -192,9 +196,13 @@ export function SathyaPhoto({
   if (variant === 'soft') {
     return (
       <div className={clsx('absolute inset-0 [container-type:inline-size]', className)} style={fadeStyle}>
-        {/* Sombra lila muy tenue (sin halo) */}
-        <span className="photo-shadow absolute inset-0" style={{ borderRadius: radius }} aria-hidden="true" />
-        <MaskedPhoto mask="photo-fade" className="absolute inset-0" style={{ borderRadius: radius }}>
+        {/* Marco dorado por fuera de la foto, separado frameGap, con el mismo radio de esquinas */}
+        <span
+          className={clsx('photo-frame inset-0', parseFloat(frameGap) <= 3 && 'photo-frame-compact')}
+          style={{ borderRadius: `calc(${radius} + ${frameGap})` }}
+          aria-hidden="true"
+        />
+        <MaskedPhoto mask="photo-fade" className="absolute" style={{ inset: frameGap, borderRadius: radius }}>
           <PhotoImage {...imgProps} />
         </MaskedPhoto>
         {lotus !== 'none' && <PhotoLotus className={lotusClasses(lotus, smallLotus)} />}
@@ -221,12 +229,9 @@ export function SathyaPhoto({
         {/* Flor de la vida y destellos, por fuera de la foto */}
         <FlowerOfLife className="animate-sathya-spin absolute inset-0 h-full w-full opacity-75 drop-shadow-[0_0_6px_rgba(243,214,138,0.7)]" />
         <FlowerSparkles className="absolute -inset-[6%] h-[112%] w-[112%]" />
-        {/* Aro dorado fino, separado unos píxeles del borde difuminado de la foto */}
-        <div
-          className="absolute inset-[14%] rounded-full border border-gold-light/80 shadow-[0_0_14px_-2px_rgba(243,214,138,0.6),inset_0_0_14px_-4px_rgba(243,214,138,0.45)]"
-          aria-hidden="true"
-        />
-        <MaskedPhoto mask="photo-fade-circle" className="absolute inset-[16%] rounded-full">
+        {/* Aro dorado (marco), separado 8 px del borde difuminado de la foto */}
+        <span className="photo-frame inset-[14%] rounded-full" aria-hidden="true" />
+        <MaskedPhoto mask="photo-fade-circle" className="absolute inset-[calc(14%+8px)] rounded-full">
           <PhotoImage {...imgProps} />
         </MaskedPhoto>
         {/* Loto abajo, sobre el borde difuminado (no tapa la cara) — el modelo de todas las fotos */}
@@ -239,13 +244,8 @@ export function SathyaPhoto({
   if (variant === 'arch') {
     return (
       <div className={clsx('relative mx-auto w-60 sm:w-72 [container-type:inline-size]', className)} style={fadeStyle}>
-        {/* Marco en arco: doble filo dorado POR FUERA de la foto */}
-        <div className="absolute -inset-3 rounded-t-full rounded-b-[2rem] border border-gold/60" aria-hidden="true" />
-        <div
-          className="absolute -inset-1 rounded-t-full rounded-b-[1.7rem] border border-gold-light/80 shadow-[0_0_16px_-4px_rgba(243,214,138,0.55)]"
-          aria-hidden="true"
-        />
-        <span className="photo-shadow absolute inset-0 rounded-t-full rounded-b-3xl" aria-hidden="true" />
+        {/* Marco en arco: dorado, POR FUERA de la foto y separado 8 px */}
+        <span className="photo-frame -inset-2 rounded-t-full rounded-b-[2rem]" aria-hidden="true" />
         <MaskedPhoto mask="photo-fade-arch" className="relative aspect-[3/4] rounded-t-full rounded-b-3xl">
           <PhotoImage {...imgProps} />
         </MaskedPhoto>

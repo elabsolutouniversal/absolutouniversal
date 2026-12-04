@@ -109,7 +109,7 @@ ${productos}
                   <div key={item.producto.id} className="flex gap-3 rounded-xl border border-gold/25 bg-ivory p-3 md:gap-4 md:p-4">
                     {/* Imagen */}
                     <div className="relative h-16 w-16 flex-shrink-0 md:h-20 md:w-20">
-                      <SathyaPhoto src={item.producto.imagen} alt={item.producto.nombre} fade="3px" radius="10px" lotus="none" sizes="80px" />
+                      <SathyaPhoto src={item.producto.imagen} alt={item.producto.nombre} fade="3px" radius="10px" frameGap="2px" lotus="none" sizes="80px" />
                     </div>
 
                     {/* Detalles */}

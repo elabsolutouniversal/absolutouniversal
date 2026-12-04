@@ -56,7 +56,7 @@ export default function NotificacionProducto({ producto, onClose, onVerCarrito }
 
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 flex-shrink-0">
-                <SathyaPhoto src={producto.imagen} alt={producto.nombre} fade="3px" radius="10px" lotus="none" sizes="40px" />
+                <SathyaPhoto src={producto.imagen} alt={producto.nombre} fade="3px" radius="10px" frameGap="2px" lotus="none" sizes="40px" />
               </div>
               <div className="flex-1">
                 <p className="line-clamp-1 text-sm text-ink-soft">{producto.nombre}</p>

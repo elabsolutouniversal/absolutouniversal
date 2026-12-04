@@ -51,7 +51,7 @@ export default function MiniCarrito({ isVisible, onToggle, onOpenCarritoCompleto
         {state.items.slice(0, 3).map((item) => (
           <div key={item.producto.id} className="flex items-center gap-3 rounded-xl border border-gold/25 bg-ivory p-3">
             <div className="relative h-12 w-12 flex-shrink-0">
-              <SathyaPhoto src={item.producto.imagen} alt={item.producto.nombre} fade="3px" radius="10px" lotus="none" sizes="48px" />
+              <SathyaPhoto src={item.producto.imagen} alt={item.producto.nombre} fade="3px" radius="10px" frameGap="2px" lotus="none" sizes="48px" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="line-clamp-1 text-sm font-semibold text-ink">{item.producto.nombre}</p>

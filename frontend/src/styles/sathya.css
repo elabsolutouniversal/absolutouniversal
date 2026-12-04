@@ -233,9 +233,48 @@
     mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   }
 
-  /* Sombra lila muy tenue (en lugar de halo): va en una capa aparte porque la máscara la recortaría */
-  .photo-shadow {
-    box-shadow: 0 8px 24px rgba(120, 80, 170, 0.15);
+  /* Marco dorado de las fotos (todas menos el hero): va POR FUERA de la foto, separado --frame-gap (7 px).
+     - ::before: línea de 2 px con degradado brillante; la máscara deja hueco el interior.
+     - ::after: segunda línea fina interior (1 px, 50 %), como en las tarjetas.
+     - box-shadow: glow dorado suave + sombra lila muy tenue (no la recorta ninguna máscara). */
+  .photo-frame {
+    position: absolute;
+    pointer-events: none;
+    box-shadow:
+      0 0 14px -3px rgba(243, 214, 138, 0.6),
+      0 8px 24px rgba(120, 80, 170, 0.15);
+  }
+
+  .photo-frame::before,
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+  }
+
+  .photo-frame::before {
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, #B8893A 0%, #F3D68A 50%, #B8893A 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .photo-frame::after {
+    inset: 4px;
+    border: 1px solid rgba(201, 150, 63, 0.5);
+  }
+
+  /* Miniaturas (carrito): marco de 1.5 px pegado a la foto, sin la línea interior */
+  .photo-frame-compact::before {
+    padding: 1.5px;
+  }
+
+  .photo-frame-compact::after {
+    display: none;
   }
 
   /* Overlay lila suave: solo armoniza los colores, sin cambiar piel ni ropa */
