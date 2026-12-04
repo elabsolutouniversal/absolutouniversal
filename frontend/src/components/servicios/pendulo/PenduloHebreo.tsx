@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Sparkles, Cross, EyeOff, HeartPulse, Brain, Shield, RefreshCw, Zap, Sun, Moon, ChevronDown } from 'lucide-react';
+import { Sparkles, Cross, EyeOff, HeartPulse, Brain, Shield, RefreshCw, Zap, Sun, Moon } from 'lucide-react';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
 import { penduloData } from '@/data/servicios/pendulo';
 import TherapyPricing from '@/components/therapy/TherapyPricing';
 import TerapiaEnAccion from './TerapiaEnAccion';
-import { Button, GoldHebrewPendulumIcon, GoldParticles, IconBadge, PageHero, Reveal, Section, SathyaCard } from '@/components/sathya';
+import { Button, GoldHebrewPendulumIcon, GoldParticles, PageHero, Reveal, Section } from '@/components/sathya';
 
 const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
 
@@ -19,7 +19,6 @@ const BenefitIcon = ({ index }: { index: number }) => {
 /** Página /servicios/pendulo-hebreo (en el Método SATHYA se muestra solo PenduloResumen) */
 export default function PenduloHebreo() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const [benefitsOpen, setBenefitsOpen] = useState(false);
 
   const toggleSection = (id: string) => {
     setActiveSection((curr) => (curr === id ? null : id));
@@ -41,30 +40,12 @@ export default function PenduloHebreo() {
       />
 
       <Section tone="ivory" width="lg">
-        <div className="space-y-14">
-
-          {/* Beneficios */}
-          <SathyaCard lotus="sm" lotusPadding={false} className="overflow-hidden">
-            <button
-              type="button"
-              aria-expanded={benefitsOpen}
-              aria-controls="pendulo-beneficios"
-              onClick={() => setBenefitsOpen(!benefitsOpen)}
-              className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-gold/5 sm:p-6"
-            >
-              <span className="flex items-center gap-4">
-                <IconBadge size="sm">
-                  <HeartPulse />
-                </IconBadge>
-                <span className="font-display text-xl text-ink sm:text-2xl">{penduloData.benefitsSection.title}</span>
-              </span>
-              <ChevronDown
-                className={`h-6 w-6 shrink-0 text-gold-deep transition-transform ${benefitsOpen ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              />
-            </button>
-
-            <div id="pendulo-beneficios" hidden={!benefitsOpen} className="border-t border-gold/30 p-5 sm:p-6">
+        {/* Acordeón: los beneficios van como un ítem más, con el mismo estilo que los demás */}
+        <div className="space-y-3">
+          <AccordionItem
+            id="beneficios"
+            title={penduloData.benefitsSection.title}
+            content={
               <ul className="grid gap-3 md:grid-cols-2">
                 {penduloData.benefitsSection.benefits.map((benefit, index) => (
                   <li key={index} className="flex items-start gap-3 rounded-xl border border-gold/25 bg-ivory p-3">
@@ -75,23 +56,22 @@ export default function PenduloHebreo() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </SathyaCard>
-
-          {/* Acordeón */}
-          <div className="space-y-3">
-            {penduloData.accordionSections.map((sec) => (
-              <AccordionItem
-                key={sec.id}
-                id={sec.id}
-                title={sec.title}
-                content={<div className="max-w-none text-ink-soft">{sec.content}</div>}
-                iconType={sec.iconType}
-                isOpen={activeSection === sec.id}
-                onClick={() => toggleSection(sec.id)}
-              />
-            ))}
-          </div>
+            }
+            iconType="healing"
+            isOpen={activeSection === 'beneficios'}
+            onClick={() => toggleSection('beneficios')}
+          />
+          {penduloData.accordionSections.map((sec) => (
+            <AccordionItem
+              key={sec.id}
+              id={sec.id}
+              title={sec.title}
+              content={<div className="max-w-none text-ink-soft">{sec.content}</div>}
+              iconType={sec.iconType}
+              isOpen={activeSection === sec.id}
+              onClick={() => toggleSection(sec.id)}
+            />
+          ))}
         </div>
       </Section>
 
