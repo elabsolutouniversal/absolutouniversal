@@ -11,6 +11,10 @@ type ButtonProps = {
   size?: 'sm' | 'md' | 'lg';
   /** Muestra el ícono de calendario a la izquierda */
   calendar?: boolean;
+  /** Ícono propio a la izquierda (en lugar del calendario) */
+  icon?: React.ReactNode;
+  /** Ícono propio a la derecha (en lugar de la flecha) */
+  iconEnd?: React.ReactNode;
   /** Muestra la flecha a la derecha */
   arrow?: boolean;
   /** Abre en una pestaña nueva (enlaces externos) */
@@ -27,6 +31,8 @@ export function Button({
   variant = 'gold',
   size = 'md',
   calendar = false,
+  icon,
+  iconEnd,
   arrow = false,
   external = false,
   className,
@@ -43,8 +49,10 @@ export function Button({
   const content = (
     <>
       {calendar && <CalendarDays className={size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'} aria-hidden="true" />}
+      {icon}
       <span>{children}</span>
       {arrow && <ChevronRight className="h-4 w-4" aria-hidden="true" />}
+      {iconEnd}
     </>
   );
 

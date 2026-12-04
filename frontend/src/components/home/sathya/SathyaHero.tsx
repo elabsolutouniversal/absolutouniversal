@@ -1,4 +1,5 @@
-import { BookingButton, Divider, GoldLightTrails, GoldParticles, SmokeWisps } from '@/components/sathya';
+import { ChevronDown, Sparkles } from 'lucide-react';
+import { Button, Divider, GoldLightTrails, GoldParticles, SmokeWisps } from '@/components/sathya';
 import { heroContent } from '@/data/home/homeSathya';
 import HeroPortrait from './HeroPortrait';
 
@@ -29,8 +30,20 @@ export default function SathyaHero() {
             {heroContent.subtitle[1]}
           </p>
           <Divider className="mt-4" />
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-cream/85 sm:text-xl">{heroContent.description}</p>
-          <BookingButton size="lg" className="mt-8" />
+          {/* Frase corta: un poco más grande y destacada que un párrafo normal */}
+          <p className="mx-auto mt-5 max-w-xl text-balance text-[1.35rem] font-medium leading-snug text-cream sm:text-[1.6rem]">
+            {heroContent.description}
+          </p>
+          {/* Baja con desplazamiento suave al paquete; el "Reservar Sesión" del header sigue yendo a WhatsApp */}
+          <Button
+            href="#paquete-integral-premium"
+            size="lg"
+            className="mt-8"
+            icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
+            iconEnd={<ChevronDown className="h-5 w-5" aria-hidden="true" />}
+          >
+            Descubre el Método SATHYA
+          </Button>
         </div>
 
         {/* Persona fundida con el fondo, mitad derecha */}

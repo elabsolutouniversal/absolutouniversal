@@ -4,8 +4,7 @@ export const heroContent = {
   titleTop: 'MÉTODO',
   titleBottom: 'SATHYA',
   subtitle: ['Sanación Transpersonal', 'Holística y Akasha'],
-  description:
-    'Un acompañamiento holístico, profundo y personalizado para transformar tu historia, liberar bloqueos y reconectar con tu esencia y propósito.',
+  description: 'Todo volverá a estar bien, te acompaño en el proceso.',
   // Foto recortada sin fondo (PNG con transparencia). Si el archivo existe en public/, el hero la usa;
   // si no, usa `image` con una máscara radial difuminada.
   cutoutImage: '/images/hero-dahiana.png',

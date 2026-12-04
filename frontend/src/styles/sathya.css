@@ -24,8 +24,16 @@
     line-height: 1.15;
   }
 
+  /* scroll-padding = altura del header fijo: las anclas (#paquete-integral-premium…) no quedan tapadas */
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 68px;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 76px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -315,6 +323,83 @@
   .btn-sathya-lg {
     padding: 0.95rem 2rem;
     font-size: 1.15rem;
+  }
+
+  /* "Paquete Integral Premium": pill dorado grande en Cinzel, encabezado de la sección del método */
+  .btn-premium {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 0.9rem 1.5rem;
+    border: 1px solid #F3D68A;
+    border-radius: 9999px;
+    /* el tramo más oscuro (#C9963F) mantiene contraste 6.3:1 con el texto #2A1240 */
+    background: linear-gradient(135deg, #C9963F 0%, #F3D68A 50%, #C9963F 100%);
+    color: #2A1240;
+    font-family: var(--font-cinzel), 'Cinzel', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.35),
+      0 0 0 4px rgba(243, 214, 138, 0.12),
+      0 0 28px -2px rgba(243, 214, 138, 0.55),
+      0 10px 24px -8px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .btn-premium::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s ease;
+  }
+
+  .btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.3),
+      0 0 0 5px rgba(243, 214, 138, 0.18),
+      0 0 40px 0 rgba(243, 214, 138, 0.75),
+      0 12px 28px -8px rgba(0, 0, 0, 0.6);
+  }
+
+  .btn-premium:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-premium:focus-visible {
+    outline: 2px solid #F3D68A;
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 640px) {
+    .btn-premium {
+      padding: 1.05rem 2.6rem;
+      font-size: 1.55rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .btn-premium {
+      padding: 1.15rem 3.2rem;
+      font-size: 1.9rem;
+    }
   }
 
   /* Secundario: contorno dorado sobre fondos oscuros */
