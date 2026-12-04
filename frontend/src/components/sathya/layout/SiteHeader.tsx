@@ -10,16 +10,14 @@ import { SITE_LOGO_MARK_URL } from '@/constants/siteLogo';
 import { BookingButton } from '../Button';
 import { Star4 } from '../ornaments';
 
+// /servicios no va en el menú: se llega desde el home, las tarjetas y el footer
 const NAV_LINKS = [
   { href: '/home', label: 'Inicio' },
-  { href: '/servicios', label: 'Servicios Especiales' },
   { href: '/servicios/sanacion-integrativa-holistica', label: 'Método SATHYA' },
   { href: '/sobre-mi', label: 'Sobre mí' },
   { href: '/testimonios', label: 'Testimonios' },
   { href: '/contacto', label: 'Contacto' },
 ];
-
-const SATHYA_PATH = '/servicios/sanacion-integrativa-holistica';
 
 // Scroll de la ventana como store externo: el header es transparente arriba y sólido al bajar
 const subscribeScroll = (onChange: () => void) => {
@@ -31,7 +29,6 @@ const getScrolledServer = () => false;
 
 function isActive(pathname: string, href: string) {
   if (href === '/home') return pathname === '/' || pathname === '/home';
-  if (href === '/servicios') return pathname === '/servicios' || (pathname.startsWith('/servicios/') && pathname !== SATHYA_PATH);
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
