@@ -1,18 +1,18 @@
 import {
-  AkashicBookIcon,
+  GoldBookIcon,
+  GoldPendulumIcon,
+  GoldTarotIcon,
   Lotus,
-  PendulumIcon,
   Reveal,
   SectionTitle,
   ServiceCard,
-  TarotCardsIcon,
 } from '@/components/sathya';
 import { homeServices, type HomeServiceIcon } from '@/data/home/homeSathya';
 
 const ICONS: Record<HomeServiceIcon, React.ReactNode> = {
-  tarot: <TarotCardsIcon />,
-  akasha: <AkashicBookIcon />,
-  pendulum: <PendulumIcon />,
+  tarot: <GoldTarotIcon />,
+  akasha: <GoldBookIcon />,
+  pendulum: <GoldPendulumIcon />,
 };
 
 export default function ServicesSection() {
@@ -24,9 +24,9 @@ export default function ServicesSection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <SectionTitle title="Nuestros Servicios" titleFont="serif" sideLines />
-        <div className="mt-10 grid gap-7 md:grid-cols-3 lg:gap-8">
+        <div className="mx-auto mt-10 grid max-w-[1050px] gap-6 md:grid-cols-3 md:gap-4">
           {homeServices.map((service, i) => (
-            <Reveal key={service.href + service.title} delay={i * 0.12} className="h-full">
+            <Reveal key={service.href} delay={i * 0.12} className="h-full">
               <ServiceCard
                 icon={ICONS[service.icon]}
                 title={service.title}

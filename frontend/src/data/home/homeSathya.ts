@@ -19,7 +19,8 @@ export type HomeServiceIcon = 'tarot' | 'akasha' | 'pendulum';
 export const homeServices: { icon: HomeServiceIcon; title: string; description: string; href: string }[] = [
   {
     icon: 'tarot',
-    title: 'Tarot con Enfoque Terapéutico',
+    // "\n": en la tarjeta va en dos líneas, como en la referencia
+    title: 'Tarot con\nEnfoque Terapéutico',
     description: 'Comprende tus patrones, reconoce aprendizajes y abre nuevas posibilidades para tu vida.',
     href: '/servicios/tarot-predictivo',
   },

@@ -10,6 +10,7 @@ export { Section, PageHero, CheckList } from './layoutBlocks';
 export { HaloImage, ArchImage, FramedImage } from './framed';
 export { Star4, FlowerOfLife, Lotus, Flourish, GoldParticles, SmokeWisps, GoldLightTrails, FlowerSparkles } from './ornaments';
 export * from './icons';
+export { GoldTarotIcon, GoldBookIcon, GoldPendulumIcon } from './goldIcons';
 
 // Secciones completas reutilizables
 export { default as SocialSection } from './sections/SocialSection';

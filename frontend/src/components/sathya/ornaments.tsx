@@ -68,8 +68,39 @@ const LOTUS_PETALS: { angle: number; h: number; w: number; layer: number }[] = [
  * - `filled`: pétalos lavanda con degradado y filo dorado (hero, banda de cierre).
  * - `line`: solo contorno, para esquinas de tarjetas y fondos crema (usa currentColor).
  */
-export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 'filled' | 'line' | 'soft' }) {
+export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 'filled' | 'line' | 'soft' | 'rose' }) {
   const id = useId();
+  if (variant === 'rose') {
+    // Rosado-lila con volumen: pétalos de atrás más oscuros, delanteros claros con brillo central
+    return (
+      <svg viewBox="0 0 200 112" className={className} aria-hidden="true">
+        <defs>
+          <linearGradient id={`${id}-atras`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#E8D5EC" />
+            <stop offset="1" stopColor="#CDB3DA" />
+          </linearGradient>
+          <linearGradient id={`${id}-frente`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#F6ECF7" />
+            <stop offset="0.55" stopColor="#E8D5EC" />
+            <stop offset="1" stopColor="#CDB3DA" />
+          </linearGradient>
+        </defs>
+        {LOTUS_PETALS.map((p, i) => (
+          <g key={i} transform={`rotate(${p.angle} 100 105)`}>
+            <path
+              d={petal(p.h, p.w)}
+              fill={`url(#${id}-${p.layer < 2 ? 'atras' : 'frente'})`}
+              stroke="#C3A6D2"
+              strokeOpacity={0.7}
+              strokeWidth="0.7"
+            />
+            {/* Nervio de luz para dar volumen */}
+            <path d={`M100 104C${100 - p.w * 0.12} ${105 - p.h * 0.45} ${100 - p.w * 0.08} ${105 - p.h * 0.75} 100 ${105 - p.h * 0.9}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth="1.2" />
+          </g>
+        ))}
+      </svg>
+    );
+  }
   if (variant === 'soft') {
     // Relleno lavanda translúcido con filo un poco más intenso (la opacidad final se ajusta con className)
     return (

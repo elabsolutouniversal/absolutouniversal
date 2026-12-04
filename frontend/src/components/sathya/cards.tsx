@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import clsx from 'clsx';
-import { ArrowRight } from 'lucide-react';
 import { Divider } from './Divider';
 import { IconBadge } from './IconBadge';
 import { Flourish, Lotus } from './ornaments';
@@ -10,38 +9,36 @@ import { Flourish, Lotus } from './ornaments';
 --------------------------------------------------------------- */
 type ServiceCardProps = {
   icon: React.ReactNode;
+  /** Admite "\n" para forzar el salto de línea (p. ej. "Tarot con\nEnfoque Terapéutico") */
   title: string;
   description: string;
   href: string;
-  ctaLabel?: string;
   className?: string;
 };
 
-export function ServiceCard({ icon, title, description, href, ctaLabel = 'Conocer más', className }: ServiceCardProps) {
+/** Tarjeta de servicio: toda la tarjeta enlaza a su página (sin "Conocer más"). */
+export function ServiceCard({ icon, title, description, href, className }: ServiceCardProps) {
   return (
     <Link
       href={href}
       className={clsx(
-        'group card-ivory relative flex h-full flex-col items-center overflow-hidden px-6 pb-10 pt-7 text-center lg:px-8',
-        'transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[inset_0_0_0_4px_rgba(250,244,234,0.85),inset_0_0_0_5px_rgba(201,150,63,0.45),0_0_28px_-2px_rgba(243,214,138,0.7),0_22px_40px_-18px_rgba(110,70,30,0.5)]',
+        'group card-pearl relative flex h-full flex-col items-center overflow-hidden px-4 pb-5 pt-3.5 text-center',
         'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold',
         className
       )}
     >
-      {/* Lotos lavanda en las esquinas inferiores */}
-      <Lotus variant="soft" className="pointer-events-none absolute -bottom-1 -left-5 w-32 opacity-70" />
-      <Lotus variant="soft" className="pointer-events-none absolute -bottom-1 -right-5 w-32 opacity-70" />
+      {/* Lotos rosado-lila en las esquinas inferiores, cortados por el borde */}
+      <Lotus variant="rose" className="pointer-events-none absolute -bottom-5 -left-10 w-36 opacity-75" />
+      <Lotus variant="rose" className="pointer-events-none absolute -bottom-5 -right-10 w-36 opacity-75" />
 
-      <IconBadge size="xl" ring="thick">
+      <span className="icon-orb relative h-[76px] w-[76px] shrink-0 [&>svg]:h-[56px] [&>svg]:w-[56px]" aria-hidden="true">
         {icon}
-      </IconBadge>
-      <h3 className="mt-4 font-accent text-[2.1rem] font-semibold leading-[1.05] text-[#3B1650] lg:text-[2.4rem]">{title}</h3>
-      <Divider tone="light" size="sm" className="my-3" />
-      <p className="relative text-[1.15rem] font-medium leading-snug text-[#4A2A5E] lg:text-[1.3rem]">{description}</p>
-      <span className="relative mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold tracking-wide text-gold-deep transition-[gap] group-hover:gap-2.5">
-        {ctaLabel}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </span>
+      <h3 className="relative mt-2 whitespace-pre-line font-body text-[1.7rem] font-semibold leading-[1.0] text-[#3A1640] lg:text-[1.85rem]">
+        {title}
+      </h3>
+      <Divider tone="light" size="md" className="relative my-1.5" />
+      <p className="relative max-w-[17.5rem] text-[0.95rem] font-medium leading-[1.38] lg:text-[1.02rem] text-[#4A3346]">{description}</p>
     </Link>
   );
 }
