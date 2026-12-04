@@ -27,7 +27,7 @@ const TarotPredictivo: React.FC = () => {
 
   return (
     <div className="min-h-screen">
-      <TarotHeader />
+      <TarotHeader stacked />
       <TarotGallery images={images} onImageClick={openModal} />
       <ServicesSection servicios={serviciosDataTarotTerapeutico} />
       <AudienceSection audiencia={audienciaDataTarotTerapeutico} />

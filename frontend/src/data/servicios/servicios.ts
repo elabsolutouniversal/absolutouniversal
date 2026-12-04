@@ -20,7 +20,7 @@ export const servicios: Servicio[] = [
   //   description: "Conecta con tu alma para comprender tus aprendizajes y caminos.",
   // },
   {
-    title: "Tarot Predictivo con Enfoque Terapéutico",
+    title: "Tarot Arquetipal - Predictivo Terapéutico",
     slug: "tarot-predictivo",
    image: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442586/IMG_3680_klmwz2.jpg",
     description: "Sesiones de Tarot para orientación, toma de decisiones y guía espiritual.",
