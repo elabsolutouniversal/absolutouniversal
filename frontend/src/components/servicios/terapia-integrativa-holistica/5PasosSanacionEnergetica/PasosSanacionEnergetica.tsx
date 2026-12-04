@@ -1,13 +1,15 @@
 'use client';
 
 import React from 'react';
-import { Clock, Sparkles } from 'lucide-react';
+import { CalendarDays, ChevronRight, Clock, Sparkles } from 'lucide-react';
+import { premiumPackage } from '@/data/paquetePremium';
 import { sesiones5Pasos as sesiones } from '@/data/servicios/terapia-holistica-integrativa/terapia-integrativa-holistica';
 import { Button, CheckList, Divider, GoldParticles, IconBadge, Reveal, Section, SectionTitle } from '@/components/sathya';
 
 const SanacionEnergetica = () => {
   return (
-    <Section tone="ivory" width="lg">
+    // id: destino de "Preparar" (etapa 2 del home). El header fijo se compensa con scroll-padding-top en <html>
+    <Section id="limpieza-energetica" tone="ivory" width="lg">
       {/* HEADER */}
       <Reveal className="mb-12 text-center">
         <IconBadge size="lg" className="mb-6">
@@ -77,14 +79,32 @@ const SanacionEnergetica = () => {
         })}
       </ol>
 
-      {/* Tratamiento Personalizado */}
-      <Reveal className="mt-14 text-center">
-        <h2 className="font-display text-3xl text-ink sm:text-4xl">Tratamiento Personalizado</h2>
-        <Divider tone="light" className="mt-4" />
-        <p className="mx-auto mt-6 max-w-4xl text-xl leading-relaxed text-ink-soft sm:text-justify">
-          En el tratamiento personalizado se identifica y se trata un tema especifico o situacion de vida de manera individual para cada tipo de persona sea un desafio de salud, fisica o emocional o algùn desafio de vida especifico a nivel personal, economico y/o espiritual.
-        </p>
-      </Reveal>
+      {/* Reserva del Paquete Integral Premium: precio y mensaje salen de data/paquetePremium.ts */}
+      <div className="mt-12 flex justify-center">
+        <a
+          href={premiumPackage.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-premium gap-3 !normal-case sm:!text-[1.35rem] lg:!text-[1.5rem]"
+          aria-label={`${premiumPackage.buttonLabel} por WhatsApp (se abre en una pestaña nueva)`}
+        >
+          <CalendarDays className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <span>{premiumPackage.buttonLabel}</span>
+          <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+
+      {/* Tratamiento Personalizado: destino de "Profundizar" (etapa 3 del home).
+          El id va en un contenedor sin animación para que el punto de llegada no se mueva. */}
+      <div id="tratamiento-personalizado" className="mt-14 scroll-mt-6">
+        <Reveal className="text-center">
+          <h2 className="font-display text-3xl text-ink sm:text-4xl">Tratamiento Personalizado</h2>
+          <Divider tone="light" className="mt-4" />
+          <p className="mx-auto mt-6 max-w-4xl text-xl leading-relaxed text-ink-soft sm:text-justify">
+            En el tratamiento personalizado se identifica y se trata un tema especifico o situacion de vida de manera individual para cada tipo de persona sea un desafio de salud, fisica o emocional o algùn desafio de vida especifico a nivel personal, economico y/o espiritual.
+          </p>
+        </Reveal>
+      </div>
 
       {/* CALL TO ACTION */}
       <Reveal className="mt-12">

@@ -49,7 +49,13 @@ export default function ExperienceSection() {
           {sathyaStages.map((stage, i) => (
             <li key={stage.title} className="relative">
               <Reveal delay={i * 0.15} className="h-full">
-                <StageCard stage={i + 1} title={stage.title} description={stage.description} icon={ICONS[stage.icon]} />
+                <StageCard
+                  stage={i + 1}
+                  title={stage.title}
+                  description={stage.description}
+                  icon={ICONS[stage.icon]}
+                  href={stage.href}
+                />
               </Reveal>
               {i < sathyaStages.length - 1 && (
                 <>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import clsx from 'clsx';
+import { ArrowRight } from 'lucide-react';
 import { Divider } from './Divider';
 import { IconBadge } from './IconBadge';
 import { Flourish, Lotus } from './ornaments';
@@ -96,12 +97,22 @@ type StageCardProps = {
   title: string;
   description: React.ReactNode;
   icon: React.ReactNode;
+  /** Con href, toda la tarjeta es un enlace (hover: elevación y brillo del borde) y muestra "Ver más →" */
+  href?: string;
   className?: string;
 };
 
-export function StageCard({ stage, title, description, icon, className }: StageCardProps) {
-  return (
-    <article className={clsx('card-gold-dark relative h-full px-5 pb-7 pt-10 sm:px-6', className)}>
+export function StageCard({ stage, title, description, icon, href, className }: StageCardProps) {
+  const card = (
+    <article
+      className={clsx(
+        'card-gold-dark relative h-full px-5 pt-10 sm:px-6',
+        href ? 'pb-12' : 'pb-7',
+        href &&
+          'transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_0_1px_#F3D68A,0_0_28px_-4px_rgba(243,214,138,0.65),0_18px_36px_-18px_rgba(0,0,0,0.7)] group-focus-visible:-translate-y-1',
+        className
+      )}
+    >
       <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-gold-light bg-gradient-to-b from-[#FAE8B0] to-gold px-5 py-0.5 font-display text-sm font-semibold tracking-[0.18em] text-ink shadow-[0_4px_12px_-4px_rgba(0,0,0,0.6)]">
         ETAPA {stage}
       </span>
@@ -114,7 +125,22 @@ export function StageCard({ stage, title, description, icon, className }: StageC
           <p className="mt-1 text-[1.05rem] leading-snug text-cream/90">{description}</p>
         </div>
       </div>
+      {href && (
+        <span className="absolute bottom-4 right-5 inline-flex items-center gap-1 text-[0.95rem] font-semibold text-gold-light transition-transform duration-300 group-hover:translate-x-0.5 sm:right-6">
+          Ver más <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </span>
+      )}
     </article>
+  );
+
+  if (!href) return card;
+  return (
+    <Link
+      href={href}
+      className="group block h-full cursor-pointer rounded-[1.25rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
+    >
+      {card}
+    </Link>
   );
 }
 

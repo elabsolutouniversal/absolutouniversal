@@ -40,13 +40,25 @@ export const homeServices: { icon: HomeServiceIcon; title: string; description: 
   },
 ];
 
-export const sathyaStages: { icon: 'tarot' | 'lotus' | 'pendulum'; title: string; description: string }[] = [
-  { icon: 'tarot', title: 'Comprender', description: '1 lectura de Tarot con enfoque terapéutico.' },
-  { icon: 'lotus', title: 'Preparar', description: 'Entrevista inicial + 3 sesiones de limpieza con Péndulo Hebreo.' },
+// Cada etapa enlaza a su sección (los id están en la página del Método SATHYA)
+export const sathyaStages: { icon: 'tarot' | 'lotus' | 'pendulum'; title: string; description: string; href: string }[] = [
+  {
+    icon: 'tarot',
+    title: 'Comprender',
+    description: '1 lectura de Tarot con enfoque terapéutico.',
+    href: '/servicios/tarot-predictivo',
+  },
+  {
+    icon: 'lotus',
+    title: 'Preparar',
+    description: 'Entrevista inicial + 3 sesiones de limpieza con Péndulo Hebreo.',
+    href: '/servicios/sanacion-integrativa-holistica#limpieza-energetica',
+  },
   {
     icon: 'pendulum',
     title: 'Profundizar',
     description: '1 sesión de Péndulo Hebreo personalizada: el inicio de tu tratamiento específico.',
+    href: '/servicios/sanacion-integrativa-holistica#tratamiento-personalizado',
   },
 ];
 
