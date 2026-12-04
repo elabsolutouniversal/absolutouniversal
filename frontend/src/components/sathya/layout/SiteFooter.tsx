@@ -7,7 +7,7 @@ import { socialMediaData } from '@/data/RedesSocialesData';
 import { correoContacto, mailtoContacto } from '@/data/contacto';
 import { BookingButton } from '../Button';
 import { Divider } from '../Divider';
-import { GoldParticles } from '../ornaments';
+import { GoldParticles, SmokeWisps } from '../ornaments';
 
 const FOOTER_COLUMNS = [
   {
@@ -39,6 +39,7 @@ export default function SiteFooter() {
   return (
     <footer className="sathya bg-cosmic relative overflow-hidden text-cream/85">
       <GoldParticles className="opacity-50" />
+      <SmokeWisps />
       <div className="h-px bg-gradient-to-r from-transparent via-gold to-transparent" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr] lg:gap-12">

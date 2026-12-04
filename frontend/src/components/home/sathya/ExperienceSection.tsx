@@ -2,6 +2,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import {
   Button,
   GoldParticles,
+  SmokeWisps,
   LotusIcon,
   PendulumIcon,
   Reveal,
@@ -22,6 +23,7 @@ export default function ExperienceSection() {
   return (
     <section className="bg-cosmic relative overflow-hidden py-16 sm:py-20">
       <GoldParticles />
+      <SmokeWisps />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionTitle tone="dark" eyebrow="Experiencia Integral Premium" title="MÉTODO SATHYA" />
 

@@ -119,6 +119,62 @@ export function Flourish({ className }: SvgProps) {
   );
 }
 
+/** Una voluta de humo para la esquina inferior izquierda (se refleja para la derecha). */
+function SmokeSide({ className }: SvgProps) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 640 320" preserveAspectRatio="none" className={className}>
+      <defs>
+        <radialGradient id={`${id}-nube`} cx="0.1" cy="0.95" r="0.75">
+          <stop offset="0" stopColor="#7B4BB7" stopOpacity="0.45" />
+          <stop offset="0.55" stopColor="#5B2A86" stopOpacity="0.18" />
+          <stop offset="1" stopColor="#5B2A86" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}-cinta`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#9B6FD0" stopOpacity="0.5" />
+          <stop offset="0.6" stopColor="#7B4BB7" stopOpacity="0.2" />
+          <stop offset="1" stopColor="#7B4BB7" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}-filo`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#C9B3E6" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#C9B3E6" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}-oro`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#F3D68A" stopOpacity="0.4" />
+          <stop offset="1" stopColor="#F3D68A" stopOpacity="0" />
+        </linearGradient>
+        <filter id={`${id}-difuso`} x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="22" />
+        </filter>
+        <filter id={`${id}-suave`} x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+      </defs>
+      {/* Nube difusa en la esquina */}
+      <ellipse cx="70" cy="300" rx="300" ry="150" fill={`url(#${id}-nube)`} filter={`url(#${id}-difuso)`} />
+      {/* Cintas de humo */}
+      <g filter={`url(#${id}-suave)`} fill={`url(#${id}-cinta)`}>
+        <path d="M0 320C60 250 140 300 220 250C300 200 360 240 450 190C520 150 580 170 640 120L640 150C580 195 520 180 455 220C370 270 300 230 225 280C150 320 70 300 0 320Z" />
+        <path d="M0 320C20 260 0 200 40 150C80 100 70 60 110 20L125 30C95 70 105 115 65 165C30 210 50 260 25 320Z" />
+        <path d="M0 320C120 300 220 320 330 290C420 265 500 285 600 250L600 262C500 300 420 282 330 305C220 330 110 318 0 320Z" />
+      </g>
+      {/* Filos de luz: lila y un hilo dorado */}
+      <path d="M0 310C70 270 150 290 225 262C305 222 370 250 452 205C520 168 585 180 640 135" fill="none" stroke={`url(#${id}-filo)`} strokeWidth="1.2" />
+      <path d="M0 318C110 305 210 318 330 297C420 276 500 292 600 256" fill="none" stroke={`url(#${id}-oro)`} strokeWidth="1" />
+    </svg>
+  );
+}
+
+/** Volutas de humo morado en los bordes inferiores izquierdo y derecho de las secciones oscuras. */
+export function SmokeWisps({ className }: SvgProps) {
+  return (
+    <div className={clsx('pointer-events-none absolute inset-x-0 bottom-0 h-48 sm:h-64', className)} aria-hidden="true">
+      <SmokeSide className="absolute bottom-0 left-0 h-full w-[75%] sm:w-[48%]" />
+      <SmokeSide className="absolute bottom-0 right-0 h-full w-[75%] -scale-x-100 sm:w-[48%]" />
+    </div>
+  );
+}
+
 /** Capa de partículas doradas (CSS puro, ver .gold-particles). */
 export function GoldParticles({ className }: SvgProps) {
   return <div className={clsx('gold-particles', className)} aria-hidden="true" />;

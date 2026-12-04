@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { Check } from 'lucide-react';
 import { Divider } from './Divider';
-import { GoldParticles } from './ornaments';
+import { GoldParticles, SmokeWisps } from './ornaments';
 import { Reveal } from './Reveal';
 
 /* ---------------------------------------------------------------
@@ -65,8 +65,7 @@ export function PageHero({ title, eyebrow, subtitle, children, aside, className 
   return (
     <section className={clsx('bg-cosmic relative overflow-hidden', className)}>
       <GoldParticles />
-      <div className="pointer-events-none absolute -left-40 top-1/4 h-[26rem] w-[26rem] rounded-full bg-amethyst/30 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-32 -top-24 h-[22rem] w-[22rem] rounded-full bg-[#7A3FB0]/25 blur-3xl" aria-hidden="true" />
+      <SmokeWisps />
 
       <div
         className={clsx(

@@ -15,6 +15,11 @@ type FramedImageProps = {
 export function HaloImage({ src, alt, className, imageClassName, sizes = '(min-width: 1024px) 360px, 70vw', priority }: FramedImageProps) {
   return (
     <div className={clsx('relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[26rem]', className)}>
+      {/* Halo lila detrás de la foto */}
+      <div
+        className="absolute -inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(201,179,230,0.36)_0%,rgba(123,75,183,0.3)_38%,transparent_70%)] blur-2xl"
+        aria-hidden="true"
+      />
       <div
         className="animate-sathya-glow absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(243,214,138,0.45)_0%,rgba(201,150,63,0.15)_42%,transparent_70%)] blur-2xl"
         aria-hidden="true"

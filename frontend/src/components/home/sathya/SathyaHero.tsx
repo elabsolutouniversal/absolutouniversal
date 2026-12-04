@@ -1,14 +1,12 @@
 import Image from 'next/image';
-import { BookingButton, Divider, FlowerOfLife, GoldParticles, Lotus } from '@/components/sathya';
+import { BookingButton, Divider, FlowerOfLife, GoldParticles, Lotus, SmokeWisps } from '@/components/sathya';
 import { heroContent } from '@/data/home/homeSathya';
 
 export default function SathyaHero() {
   return (
     <section className="bg-cosmic relative overflow-hidden" aria-labelledby="hero-titulo">
       <GoldParticles />
-      {/* Nebulosas */}
-      <div className="pointer-events-none absolute -left-48 top-1/4 h-[30rem] w-[30rem] rounded-full bg-amethyst/30 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-32 -top-24 h-[26rem] w-[26rem] rounded-full bg-[#7A3FB0]/25 blur-3xl" aria-hidden="true" />
+      <SmokeWisps />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:pt-4">
         {/* Texto, sin animación de entrada: se pinta desde el primer render */}
@@ -32,6 +30,11 @@ export default function SathyaHero() {
 
         {/* Retrato con flor de la vida, halo y loto */}
         <div className="relative mx-auto aspect-square w-full max-w-[24rem] sm:max-w-[30rem] lg:max-w-[36rem]">
+          {/* Halo lila detrás de la foto */}
+          <div
+            className="absolute -inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(201,179,230,0.36)_0%,rgba(123,75,183,0.3)_38%,transparent_70%)] blur-2xl"
+            aria-hidden="true"
+          />
           <div
             className="animate-sathya-glow absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(243,214,138,0.5)_0%,rgba(201,150,63,0.18)_42%,transparent_70%)] blur-2xl"
             aria-hidden="true"
