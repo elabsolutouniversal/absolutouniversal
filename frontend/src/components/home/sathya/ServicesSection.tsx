@@ -23,7 +23,7 @@ export default function ServicesSection() {
       <SectionLotus side="right" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <SectionTitle title="Nuestros Servicios" titleFont="serif" sideLines />
+        <SectionTitle title="Servicios Especiales" titleFont="serif" sideLines />
         <div className="mx-auto mt-10 grid max-w-[1050px] gap-6 md:grid-cols-3 md:gap-4">
           {homeServices.map((service, i) => (
             <Reveal key={service.href} delay={i * 0.12} className="h-full">

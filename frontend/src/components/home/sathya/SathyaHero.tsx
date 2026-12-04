@@ -18,20 +18,20 @@ export default function SathyaHero() {
         {/* Texto, sin animación de entrada: se pinta desde el primer render */}
         <div className="relative z-10 text-center lg:pb-12">
           <h1 id="hero-titulo" className="font-display leading-[0.95] drop-shadow-[0_0_22px_rgba(243,214,138,0.3)]">
-            <span className="text-gold-gradient block text-[2.9rem] sm:text-6xl lg:text-[4.4rem]">{heroContent.titleTop}</span>
-            <span className="text-gold-gradient block text-[4.1rem] font-medium sm:text-[5.5rem] lg:text-[7rem]">
+            <span className="text-gold-gradient block text-[2.3rem] sm:text-[2.9rem] lg:text-[3.4rem]">{heroContent.titleTop}</span>
+            <span className="text-gold-gradient block text-[3.2rem] font-medium sm:text-[4.2rem] lg:text-[5.4rem]">
               {heroContent.titleBottom}
             </span>
           </h1>
           <Divider size="lg" className="mt-2" />
-          <p className="mt-4 font-accent text-[1.8rem] font-medium italic leading-tight text-cream sm:text-[2.4rem]">
+          <p className="mt-3 font-accent text-[1.55rem] font-medium italic leading-tight text-cream sm:text-[2.05rem]">
             {heroContent.subtitle[0]}
             <br />
             {heroContent.subtitle[1]}
           </p>
-          <Divider className="mt-4" />
-          {/* Frase corta: un poco más grande y destacada que un párrafo normal */}
-          <p className="mx-auto mt-5 max-w-xl text-[1.3rem] font-medium leading-snug text-cream sm:text-[1.6rem] lg:text-[1.85rem]">
+          <Divider className="mt-3" />
+          {/* La frase es lo más destacado después del título: marfil y, debajo, itálica dorada */}
+          <p className="mx-auto mt-4 max-w-2xl text-[1.7rem] font-medium leading-[1.15] text-cream sm:text-[2.2rem] lg:text-[2.6rem]">
             <span className="block">{heroContent.description[0]}</span>
             <span className="block italic text-gold-light/90">{heroContent.description[1]}</span>
           </p>
@@ -39,7 +39,7 @@ export default function SathyaHero() {
           <Button
             href="#paquete-integral-premium"
             size="lg"
-            className="mt-8"
+            className="mt-6"
             icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
             iconEnd={<ChevronDown className="h-5 w-5" aria-hidden="true" />}
           >

@@ -22,9 +22,9 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: 'Servicios',
+    title: 'Servicios Especiales',
     links: [
-      { href: '/servicios', label: 'Nuestros Servicios' },
+      { href: '/servicios', label: 'Servicios Especiales' },
       { href: '/servicios/sanacion-integrativa-holistica', label: 'Método SATHYA' },
       { href: '/servicios/tarot-predictivo', label: 'Tarot con Enfoque Terapéutico' },
       { href: '/servicios/tarot-akashico', label: 'Registros Akáshicos' },

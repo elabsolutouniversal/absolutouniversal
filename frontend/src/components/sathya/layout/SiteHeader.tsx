@@ -12,7 +12,7 @@ import { Star4 } from '../ornaments';
 
 const NAV_LINKS = [
   { href: '/home', label: 'Inicio' },
-  { href: '/servicios', label: 'Nuestros Servicios' },
+  { href: '/servicios', label: 'Servicios Especiales' },
   { href: '/servicios/sanacion-integrativa-holistica', label: 'Método SATHYA' },
   { href: '/sobre-mi', label: 'Sobre mí' },
   { href: '/testimonios', label: 'Testimonios' },

@@ -12,8 +12,8 @@ export default function ClosingBand() {
       <PhotoLotus className="-bottom-2 -right-6 w-24 text-[16px] sm:right-0 sm:w-44 sm:text-[22px] lg:bottom-0 lg:right-4 lg:w-60 lg:text-[26px]" />
 
       <Reveal className="relative mx-auto max-w-4xl px-12 pb-10 text-center sm:px-44 sm:pb-0 lg:px-20 xl:max-w-[58rem] xl:px-0">
-        {/* Una sola línea en escritorio grande */}
-        <p className="text-balance font-accent text-2xl italic leading-snug text-[#F4EAF7] sm:text-3xl xl:whitespace-nowrap xl:text-[1.8rem]">
+        {/* Frase larga: en escritorio se reparte en dos líneas equilibradas entre los lotos */}
+        <p className="text-balance font-accent text-2xl italic leading-snug text-[#F4EAF7] sm:text-3xl xl:text-[2rem]">
           {closingMessage}
         </p>
         <Divider className="mt-6" />

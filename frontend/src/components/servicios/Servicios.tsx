@@ -3,7 +3,7 @@ import { servicios } from "@/data/servicios/servicios";
 import { SITE_LOGO_ALT, SITE_LOGO_URL } from '@/constants/siteLogo';
 import Image from 'next/image';
 import clsx from 'clsx';
-import { Button, Lotus, Reveal } from '@/components/sathya';
+import { Button, Reveal, SectionLotus } from '@/components/sathya';
 
 interface ServiciosProps {
   showTitle?: boolean;
@@ -25,8 +25,8 @@ export default function Servicios({
 
   return (
     <section className={clsx('bg-cream-paper relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20', className)} id="servicios">
-      <Lotus variant="line" className="pointer-events-none absolute -left-12 top-6 hidden w-60 -rotate-12 text-lavender/60 sm:block" />
-      <Lotus variant="line" className="pointer-events-none absolute -right-12 top-6 hidden w-60 rotate-12 text-lavender/60 sm:block" />
+      <SectionLotus side="left" />
+      <SectionLotus side="right" />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Grid de servicios */}

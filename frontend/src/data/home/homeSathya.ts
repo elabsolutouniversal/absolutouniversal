@@ -72,4 +72,4 @@ export const trustItems: { icon: 'lotus' | 'person' | 'infinity' | 'shield'; tit
   { icon: 'shield', title: 'Espacio seguro y confidencial' },
 ];
 
-export const closingMessage = 'Tu bienestar es un viaje interior… y en Absoluto Universal te acompañamos en él.';
+export const closingMessage = 'El bienestar es un viaje a tu interior… y en Absoluto Universal te acompañamos en el camino.';

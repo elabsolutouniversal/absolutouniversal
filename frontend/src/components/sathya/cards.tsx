@@ -71,7 +71,7 @@ export function CardLotus({ side, size = 'md' }: { side: 'left' | 'right'; size?
 }
 
 /* ---------------------------------------------------------------
-   SathyaCard: la tarjeta clara del sistema (formato de "Nuestros Servicios")
+   SathyaCard: la tarjeta clara del sistema (formato de "Servicios Especiales" del home)
 --------------------------------------------------------------- */
 type SathyaCardProps = React.HTMLAttributes<HTMLElement> & {
   as?: 'div' | 'article' | 'aside' | 'section' | 'li';
