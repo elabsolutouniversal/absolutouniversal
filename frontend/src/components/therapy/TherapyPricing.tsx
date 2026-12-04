@@ -172,7 +172,9 @@ const PackageCard: React.FC<PackageCardProps> = ({
 const TherapyPricing: React.FC<TherapyPricingProps> = ({
   category = null,
   onPackageSelect,
-  whatsappNumber = "51962305362"
+  whatsappNumber = "51962305362",
+  title,
+  subtitle,
 }) => {
   const [selectedPackage, setSelectedPackage] = useState<SelectedPackage | null>(null);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -214,10 +216,10 @@ const TherapyPricing: React.FC<TherapyPricingProps> = ({
       <header className="mb-14 text-center">
         {category && therapiesData[category] ? (
           <>
-            <h2 className="text-gold-gradient font-display text-4xl md:text-5xl">{therapiesData[category].name}</h2>
+            <h2 className="text-gold-gradient font-display text-4xl md:text-5xl">{title ?? therapiesData[category].name}</h2>
             <Divider className="mt-4" />
-            {therapiesData[category].subtitle && (
-              <p className="mt-4 font-display text-xl text-lavender-soft sm:text-2xl">{therapiesData[category].subtitle}</p>
+            {(subtitle ?? therapiesData[category].subtitle) && (
+              <p className="mt-4 font-display text-xl text-lavender-soft sm:text-2xl">{subtitle ?? therapiesData[category].subtitle}</p>
             )}
             <p className="mx-auto mt-4 max-w-3xl font-accent text-xl italic text-cream/90 sm:text-2xl">
               {therapiesData[category].description}

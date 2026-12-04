@@ -47,6 +47,9 @@ export interface TherapyPricingProps {
   category?: TherapyCategory | null;
   onPackageSelect?: (selectedPackage: SelectedPackage) => void;
   whatsappNumber?: string;
+  /** Título y subtítulo propios del encabezado (por defecto, nombre y subtítulo de la terapia) */
+  title?: string;
+  subtitle?: string;
 }
 
 export interface ConfirmationModalProps {

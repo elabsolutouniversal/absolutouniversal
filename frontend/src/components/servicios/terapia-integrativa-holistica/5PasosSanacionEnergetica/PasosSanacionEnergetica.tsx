@@ -4,7 +4,7 @@ import React from 'react';
 import { Clock, Sparkles } from 'lucide-react';
 import { premiumPackage } from '@/data/paquetePremium';
 import { sesiones5Pasos as sesiones } from '@/data/servicios/terapia-holistica-integrativa/terapia-integrativa-holistica';
-import { Button, CheckList, Divider, GoldParticles, IconBadge, Reveal, Section, SectionTitle, SathyaCard } from '@/components/sathya';
+import { Button, CheckList, Divider, IconBadge, Reveal, Section, SectionTitle, SathyaCard } from '@/components/sathya';
 
 const SanacionEnergetica = () => {
   return (
@@ -105,30 +105,6 @@ const SanacionEnergetica = () => {
           </p>
         </Reveal>
       </div>
-
-      {/* CALL TO ACTION */}
-      <Reveal className="mt-12">
-        <div className="card-gold-dark relative overflow-hidden px-6 py-10 text-center sm:px-10">
-          <GoldParticles />
-          <div className="relative">
-            <h3 className="text-gold-gradient font-display text-2xl sm:text-3xl">
-              ¿Listo para Iniciar el camino hacia tu máximo bienestar?
-            </h3>
-            <p className="mx-auto mt-3 max-w-2xl font-accent text-xl italic leading-relaxed text-lavender-soft">
-              Inicia tu camino hacia el bienestar integral y descubre el poder de la sanación energética
-            </p>
-            <Button
-              href="https://wa.me/51962305362?text=Hola%20Dahiana,%20quisiera%20agendar%20una%20sesión"
-              calendar
-              arrow
-              size="lg"
-              className="mt-7 w-full sm:w-auto"
-            >
-              Reservar mi Tratamiento
-            </Button>
-          </div>
-        </div>
-      </Reveal>
     </Section>
   );
 };

@@ -4,8 +4,8 @@ import type { TherapiesData } from '../../types/therapy.types';
 export const therapiesData: TherapiesData = {
   holistica: {
     id: 'holistica',
-    name: "Metodo SATHYA",
-    subtitle: "Sanacion Transpersonal, Holistica y Akasha",
+    name: "Método SATHYA",
+    subtitle: "Sanación Transpersonal, Holística y Akasha",
     description: "",
     image: "/images/sanacion-holistica.jpg",
     slug: "sanacion-integrativa-holistica",
@@ -19,11 +19,11 @@ export const therapiesData: TherapiesData = {
         duration: "5 sesiones",
         includes: [
           "Diagnóstico energético completo",
-          "Limpieza de la Energias Densas y de Baja Vibración",
+          "Limpieza de la Energías Densas y de Baja Vibración",
           "Desbloqueo y Potenciamiento de los Principales Centros Energéticos - Chakras",
-          "Reparación de Grietas del Aura y Sellado Aurico",
+          "Reparación de Grietas del Aura y Sellado Áurico",
           "Lectura de Tarot Terapéutico",
-          "Protecciones Enérgeticas",
+          "Protecciones Energéticas",
           "Instrucciones de mantenimiento"
         ],
         popular: true
@@ -43,9 +43,9 @@ export const therapiesData: TherapiesData = {
         includes: [
           "Diagnóstico energético del espacio",
           "Limpieza Energética Completa del espacio",
-          "Proteccion Energética de todos los Ambientes",
+          "Protección Energética de todos los Ambientes",
           "Ritual de consagración del hogar",
-          "Códigos para el Mantemiento Energetico Optimo del Espacio",
+          "Códigos para el Mantemiento Energético Óptimo del Espacio",
         ]
       },
              {
@@ -61,8 +61,8 @@ export const therapiesData: TherapiesData = {
            "Incluye el Tratamiento de Limpieza Energética completo",
            "Retiro de daños energéticos, liberación de trabajos de brujería, magias y amarres",
            "Limpieza profunda de bloqueos y ataduras",
-           "Protecciones Enérgeticas Avanzadas",
-           "Códigos de Protección y Seguimiento Post Sesion"
+           "Protecciones Energéticas Avanzadas",
+           "Códigos de Protección y Seguimiento Post Sesión"
          ]
       }
     ]
@@ -183,7 +183,7 @@ export const therapiesData: TherapiesData = {
   
   pendulo: {
     id: 'pendulo',
-    name: "Metodo SATHYA",
+    name: "Método SATHYA",
     subtitle: "Sanacion Ancestral, Transpersonal, Holistica y Akasha",
     description: "",
     image: "/images/sanacion-holistica.jpg",
@@ -198,9 +198,9 @@ export const therapiesData: TherapiesData = {
         duration: "5 sesiones tratamiento base",
         includes: [
           "Diagnóstico energético completo",
-          "Limpieza de la Energias Densas y de Baja Vibración",
+          "Limpieza de la Energías Densas y de Baja Vibración",
           "Desbloqueo y Potenciamiento de los Principales Centros Energéticos - Chakras",
-          "Protecciones Enérgeticas Avanzadas",
+          "Protecciones Energéticas Avanzadas",
           "Instrucciones de mantenimiento"
         ],
         popular: true
@@ -218,7 +218,7 @@ export const therapiesData: TherapiesData = {
         includes: [
           "Diagnóstico energético del espacio",
           "Limpieza Energética Completa del espacio",
-          "Proteccion Energética de todos los Ambientes",
+          "Protección Energética de todos los Ambientes",
           "Ritual de consagración del hogar",
           "Códigos para el Mantemiento Energetico Optimo del Espacio"
         ]
@@ -234,8 +234,8 @@ export const therapiesData: TherapiesData = {
            "Incluye el Tratamiento de Limpieza Energética completo",
            "Retiro de daños energéticos, liberación de trabajos de brujería, magias y amarres",
            "Limpieza profunda de bloqueos y ataduras",
-           "Protecciones Enérgeticas Avanzadas",
-           "Códigos de Protección y Seguimiento Post Sesion"
+           "Protecciones Energéticas Avanzadas",
+           "Códigos de Protección y Seguimiento Post Sesión"
          ]
       }
     ]

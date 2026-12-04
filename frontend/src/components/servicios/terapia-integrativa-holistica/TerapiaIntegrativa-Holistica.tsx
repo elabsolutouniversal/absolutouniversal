@@ -18,6 +18,7 @@ import {
 import SanacionEnergetica from './5PasosSanacionEnergetica/PasosSanacionEnergetica';
 import TherapyPricing from '@/components/therapy/TherapyPricing';
 import PenduloResumen from '@/components/servicios/pendulo/PenduloResumen';
+import CierreReserva from './CierreReserva';
 
 const sathyaWord = <span className="text-gold-deep font-display">SATHYA</span>;
 
@@ -82,13 +83,20 @@ export default function TerapiaIntegrativaHolistica() {
         </div>
       </Section>
 
-      <TherapyPricing category="holistica" />
-
       {/* FAQ */}
       <FAQSection faqs={faqs} />
 
       {/* Resumen: el contenido completo está en /servicios/pendulo-hebreo */}
       <PenduloResumen />
+
+      {/* Precios al final, justo antes del bloque final de reserva */}
+      <TherapyPricing
+        category="holistica"
+        title="Elige tu tratamiento"
+        subtitle="Método SATHYA · Sanación Transpersonal, Holística y Akasha"
+      />
+
+      <CierreReserva />
 
       {/* Lightbox */}
       <AnimatePresence>
