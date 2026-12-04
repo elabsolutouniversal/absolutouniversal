@@ -94,3 +94,9 @@ export const tarotAkashicoMedia = {
     focalPoint: '50% 25%',
   },
 };
+
+/** Precio de la sesión de Tarot Akáshico: lo usan la tarjeta y el mensaje de WhatsApp */
+export const tarotAkashicoPrecio = {
+  priceUSD: 180,
+  pricePEN: 600,
+};

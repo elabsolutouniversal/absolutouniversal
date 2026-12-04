@@ -4,6 +4,7 @@ import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import clsx from 'clsx';
 import { Check, ShieldCheck } from 'lucide-react';
 import { therapiesData } from '@/data/pricingTerapies/therapies';
+import { MOSTRAR_SOLES } from '@/constants/precios';
 import { Button, Divider, IconBadge, Reveal, Section, SathyaCard } from '@/components/sathya';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import type {
@@ -139,8 +140,10 @@ const PackageCard: React.FC<PackageCardProps> = ({
           <div className="flex flex-wrap items-baseline justify-center gap-2">
             {pkg.isStartingPrice && <span className="mr-1 text-xl font-semibold text-ink-soft">Desde</span>}
             <span className="font-display text-4xl text-amethyst">{formatPrice(pkg.price)}</span>
-            {pkg.pricePEN != null && (
+            {MOSTRAR_SOLES && pkg.pricePEN != null ? (
               <span className="text-base text-ink-soft">dólares (S/. {pkg.pricePEN} soles)</span>
+            ) : (
+              <span className="text-base text-ink-soft">dólares</span>
             )}
             {hasDiscount && (
               <span className="text-lg text-ink-soft/70 line-through">{formatPrice(pkg.originalPrice!)}</span>

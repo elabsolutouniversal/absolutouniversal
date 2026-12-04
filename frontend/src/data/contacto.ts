@@ -29,7 +29,13 @@ export type DatoAtencion = {
   detalle: string;
   /** Enlace opcional (p. ej. mailto:) */
   href?: string;
+  /** Dato aún sin confirmar: no se muestra mientras MOSTRAR_DATOS_PENDIENTES sea false */
+  pendiente?: boolean;
 };
+
+/** Flags para reactivar fácil los datos provisionales de /contacto cuando estén confirmados */
+export const MOSTRAR_DATOS_PENDIENTES = false;
+export const MOSTRAR_FAQ_CONTACTO = false;
 
 export const datosAtencion: DatoAtencion[] = [
   {
@@ -42,6 +48,7 @@ export const datosAtencion: DatoAtencion[] = [
     titulo: 'Horario de atención',
     // TODO: confirmar el horario real de atención
     detalle: 'Lunes a sábado, de 9:00 a 19:00 (hora de Perú, GMT-5).',
+    pendiente: true,
   },
   {
     icon: 'internacional',
@@ -59,12 +66,14 @@ export const datosAtencion: DatoAtencion[] = [
     titulo: 'Medios de pago',
     // TODO: confirmar los medios de pago aceptados
     detalle: 'Transferencia bancaria, Yape/Plin (Perú) y pagos internacionales. Te los detallo por WhatsApp.',
+    pendiente: true,
   },
   {
     icon: 'presencial',
     titulo: 'Atención presencial',
     // TODO: confirmar la dirección del consultorio (o quitar esta tarjeta si solo hay atención online)
     detalle: 'Consultorio en Lima, Perú. Dirección exacta al confirmar la cita.',
+    pendiente: true,
   },
 ];
 

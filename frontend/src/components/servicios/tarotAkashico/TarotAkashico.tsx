@@ -6,7 +6,9 @@ import {
   serviciosDataTarotAkashico,
   audienciaDataTarotAkashico,
   tarotAkashicoMedia,
+  tarotAkashicoPrecio,
 } from '@/data/servicios/tarot-akashico/tarot-akashico';
+import { MOSTRAR_SOLES } from '@/constants/precios';
 import TarotHeader from '@/components/servicios/tarotPredictivo/TarotHeader';
 import ServicesSection from '@/components/servicios/tarotPredictivo/ServicesSection';
 import AudienceSection from '@/components/servicios/tarotPredictivo/AudienceSection';
@@ -28,7 +30,7 @@ const INCLUYE = [
 const TarotAkashico: React.FC = () => {
   const handleBooking = () => {
     const whatsappNumber = '51962305362';
-    const priceUSD = 95;
+    const { priceUSD } = tarotAkashicoPrecio;
     const message = `🌟 ¡Hola! Estoy interesado/a en reservar una sesión de Tarot Akáshico.\n\n• Servicio: Sesión Completa\n• Inversión: $${priceUSD}\n\n¿Podríamos coordinar una fecha? ✨`;
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
   };
@@ -92,8 +94,10 @@ const TarotAkashico: React.FC = () => {
                   </h3>
                   <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-gold-deep">1 hora y 45 minutos</p>
                   <div className="my-6">
-                    <span className="font-display text-5xl text-amethyst">$180</span>
-                    <p className="mt-1 text-ink-soft">S/.600  soles</p>
+                    <span className="font-display text-5xl text-amethyst">${tarotAkashicoPrecio.priceUSD}</span>
+                    <p className="mt-1 text-ink-soft">
+                      {MOSTRAR_SOLES ? `dólares (S/. ${tarotAkashicoPrecio.pricePEN} soles)` : 'dólares'}
+                    </p>
                   </div>
                 </div>
 
