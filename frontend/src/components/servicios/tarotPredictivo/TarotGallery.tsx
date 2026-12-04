@@ -30,6 +30,7 @@ const TarotGallery: React.FC<TarotGalleryProps> = ({ images, onImageClick }) => 
                   <SathyaPhoto
                     src={image.src}
                     alt={image.alt}
+                    position={image.position}
                     imageClassName="transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, 50vw"
                   />

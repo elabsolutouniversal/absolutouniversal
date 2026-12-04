@@ -95,6 +95,7 @@ export const tarotAkashicoImages: ImageData[] = [
       title: "",
       subtitle: "",
       objectFit: "contain",
+      position: "50% 8%",
     }
      
   ]

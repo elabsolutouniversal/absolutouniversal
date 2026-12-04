@@ -5,6 +5,8 @@ export interface ImageData {
   title: string;
   subtitle: string;
   objectFit?: 'cover' | 'contain';
+  /** Foco de la foto (object-position) para que el difuminado no borre la cara */
+  position?: string;
 }
 
 export interface Servicio {
