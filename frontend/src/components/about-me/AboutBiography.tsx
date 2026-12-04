@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import { AboutData } from '@/data/aboutme/aboutData';
-import { Disclosure, FramedImage, Reveal, Section } from '@/components/sathya';
+import { Disclosure, Reveal, SathyaPhoto, Section } from '@/components/sathya';
 
 interface AboutBiographyProps {
   biography: AboutData['biography'];
@@ -35,6 +35,13 @@ const TextCard: React.FC<{ number: number; title: string; children: React.ReactN
   </div>
 );
 
+/** Foto de la biografía: difuminada (SathyaPhoto `soft`), sin marco duro */
+const BioPhoto: React.FC<{ src: string; alt: string; position?: string; className?: string }> = ({ src, alt, position, className }) => (
+  <div className={clsx('relative h-72 lg:h-96', className)}>
+    <SathyaPhoto src={src} alt={alt} position={position} sizes="(min-width: 1024px) 50vw, 100vw" />
+  </div>
+);
+
 const AboutBiography: React.FC<AboutBiographyProps> = ({ biography, images }) => {
   const [expandedStudy, setExpandedStudy] = useState<string | null>(null);
 
@@ -47,7 +54,7 @@ const AboutBiography: React.FC<AboutBiographyProps> = ({ biography, images }) =>
       <div className="space-y-16">
         {/* Sección 1: El Despertar de un Don */}
         <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <FramedImage src={images.terapiaHolistica} alt="Terapia Holística" className="h-64 lg:order-2 lg:h-80" />
+          <BioPhoto src={images.terapiaHolistica} alt="Terapia Holística" className="lg:order-2" />
           <TextCard number={1} title={biography.awakening.title} className="lg:order-1">
             {biography.awakening.content.map((p, idx) => (
               <p key={idx} className="sm:text-justify">{p}</p>
@@ -57,7 +64,7 @@ const AboutBiography: React.FC<AboutBiographyProps> = ({ biography, images }) =>
 
         {/* Sección 2: La Formación Profesional */}
         <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <FramedImage src={images.workspace1} alt="Formación Profesional" className="h-64 lg:h-80" />
+          <BioPhoto src={images.workspace1} alt="Formación Profesional" />
           <TextCard number={2} title={biography.professionalFormation.title}>
             {biography.professionalFormation.content.map((p, idx) => (
               <p key={idx} className="sm:text-justify">{p}</p>
@@ -67,7 +74,7 @@ const AboutBiography: React.FC<AboutBiographyProps> = ({ biography, images }) =>
 
         {/* Sección 3: La Fusión */}
         <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <FramedImage src={images.workspace2 || images.tarot} alt="Fusión de disciplinas" className="h-64 lg:order-2 lg:h-80" />
+          <BioPhoto src={images.workspace2 || images.tarot} alt="Fusión de disciplinas" className="lg:order-2" />
           <TextCard number={3} title={biography.fusion.title} className="lg:order-1">
             {biography.fusion.content.map((p, idx) => (
               <p key={idx} className="sm:text-justify">
@@ -89,11 +96,12 @@ const AboutBiography: React.FC<AboutBiographyProps> = ({ biography, images }) =>
 
         {/* Sección 4: La Integración de Enfoques */}
         <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-start">
-          <FramedImage
+          {/* La persona está en la mitad inferior de la foto: el foco va abajo para que el fundido no la borre */}
+          <BioPhoto
             src={images.especializaciones}
             alt="Especializaciones profesionales"
-            className="aspect-[3/4] max-h-[560px] w-full !bg-ivory"
-            imageClassName="!object-contain object-center"
+            position="50% 78%"
+            className="!h-auto aspect-[4/5] w-full max-w-[34rem] justify-self-center"
           />
           <TextCard number={4} title={biography.integration.title}>
             {biography.integration.content.map((p, idx) => (

@@ -1,5 +1,4 @@
-import Image from 'next/image';
-import { Button } from '@/components/sathya';
+import { Button, SathyaPhoto } from '@/components/sathya';
 
 interface ServicioCardProps {
   title: string;
@@ -12,16 +11,13 @@ export default function ServicioCard({ title, slug, image, description }: Servic
   return (
     <article className="card-gold group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(91,42,134,0.55)]">
       {/* Imagen */}
-      <div className="relative h-56 w-full overflow-hidden rounded-t-[1.2rem]">
-        <Image
+      <div className="relative mx-3 mt-3 h-60">
+        <SathyaPhoto
           src={image}
           alt={title}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          imageClassName="transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-plum-900/50 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-light to-transparent" />
       </div>
 
       {/* Contenido */}

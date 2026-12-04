@@ -56,7 +56,7 @@ type PageHeroProps = {
   subtitle?: React.ReactNode;
   /** Contenido extra bajo el subtítulo (botones, chips, etc.) */
   children?: React.ReactNode;
-  /** Elemento visual a la derecha (p. ej. <HaloImage />). Sin él, el hero va centrado. */
+  /** Elemento visual a la derecha (p. ej. <SathyaPhoto variant="circle" />). Sin él, el hero va centrado. */
   aside?: React.ReactNode;
   className?: string;
 };

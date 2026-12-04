@@ -172,6 +172,17 @@
       0 14px 30px rgba(120, 80, 60, 0.16);
   }
 
+  /* ---------- Fotos SATHYA (SathyaPhoto) ---------- */
+  /* Overlay lila que unifica tonos (suaviza amarillos y azules fuertes sin alterar la piel) */
+  .photo-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(160deg, #B98AD6 0%, #5A2A6E 100%);
+    mix-blend-mode: soft-light;
+    opacity: 0.35;
+  }
+
   /* Resplandor lila detrás de los lotos de las tarjetas */
   .lotus-glow {
     background: radial-gradient(closest-side, rgba(185, 138, 214, 0.4), rgba(185, 138, 214, 0) 100%);

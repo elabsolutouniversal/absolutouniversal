@@ -7,7 +7,7 @@ export { Reveal } from './Reveal';
 export { Disclosure } from './Disclosure';
 export { CardLotus, ServiceCard, StageCard, Ribbon, TrustItem } from './cards';
 export { Section, PageHero, CheckList } from './layoutBlocks';
-export { HaloImage, ArchImage, FramedImage } from './framed';
+export { SathyaPhoto } from './SathyaPhoto';
 export { Star4, FlowerOfLife, Lotus, Flourish, GoldParticles, SmokeWisps, GoldLightTrails, FlowerSparkles } from './ornaments';
 export * from './icons';
 export { GoldTarotIcon, GoldBookIcon, GoldPendulumIcon } from './goldIcons';

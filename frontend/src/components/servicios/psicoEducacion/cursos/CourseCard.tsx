@@ -1,9 +1,8 @@
 // components/cursos/CourseCard.tsx
 import React from 'react';
-import Image from 'next/image';
 import { BookOpen } from 'lucide-react';
 import { Course } from '@/types/servicios/cursos';
-import { Button } from '@/components/sathya';
+import { Button, SathyaPhoto } from '@/components/sathya';
 
 interface CourseCardProps {
   course: Course;
@@ -11,28 +10,26 @@ interface CourseCardProps {
 
 const CourseCard: React.FC<CourseCardProps> = ({ course }) => (
   <article className="card-gold group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
-    <div className="relative h-52 w-full overflow-hidden rounded-t-[1.2rem]">
-      <Image
+    <div className="relative mx-3 mt-3 h-52">
+      <SathyaPhoto
         src={course.image}
         alt={course.title}
-        width={400}
-        height={240}
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        imageClassName="transition-transform duration-500 group-hover:scale-105"
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-plum-950/95 via-plum-950/55 to-transparent" />
       {course.icon === 'BookOpen' && (
         <span className="absolute left-3 top-3 rounded-full border border-gold-light bg-plum-900/80 p-1.5 text-gold-light shadow-sm">
           <BookOpen className="h-5 w-5" aria-hidden="true" />
         </span>
       )}
-      <div className="absolute inset-x-4 bottom-3">
-        <h3 className="font-display text-lg leading-snug text-gold-light">{course.title}</h3>
-        <span className="mt-1.5 inline-block rounded-full border border-gold/60 bg-plum-900/80 px-2.5 py-0.5 text-xs text-cream">
+    </div>
+    <div className="flex flex-1 flex-col gap-4 p-5 pt-1">
+      <div>
+        <h3 className="font-display text-lg leading-snug text-ink">{course.title}</h3>
+        <span className="mt-1.5 inline-block rounded-full border border-gold/60 bg-ivory px-2.5 py-0.5 text-xs text-ink-soft">
           {course.duracion}
         </span>
       </div>
-    </div>
-    <div className="flex flex-1 flex-col gap-4 p-5">
       <p className="line-clamp-2 text-ink-soft">{course.description}</p>
       <div className="mt-auto flex items-center justify-between gap-3">
         <div>

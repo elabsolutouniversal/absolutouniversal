@@ -4,7 +4,7 @@ import React from 'react';
 import { SITE_LOGO_ALT, SITE_LOGO_URL } from '@/constants/siteLogo';
 import Image from 'next/image';
 import { Facebook, Instagram } from 'lucide-react';
-import { Divider, IconBadge } from '@/components/sathya';
+import { Divider, IconBadge, SathyaPhoto } from '@/components/sathya';
 
 // Iconos TikTok y YouTube
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -36,12 +36,13 @@ export default function SocialAside() {
     <aside className="card-gold space-y-6 p-6">
       {/* Perfil del autor */}
       <div className="flex flex-col items-center space-y-3">
-        <Image
+        <SathyaPhoto
+          variant="circle"
           src="https://res.cloudinary.com/dhhjcvwll/image/upload/v1753150894/about-profile_kuacih.jpg"
           alt="Dahiana Velasquez"
-          width={120}
-          height={120}
-          className="rounded-full shadow-[0_0_0_2px_#C9963F,0_0_0_6px_rgba(201,150,63,0.15)]"
+          position="50% 30%"
+          sizes="128px"
+          className="!max-w-[12rem]"
         />
         <p className="text-center text-ink-soft">
           Psicóloga, Psicoterapeuta Holística<br />

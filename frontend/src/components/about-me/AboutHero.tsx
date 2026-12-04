@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Disclosure, Divider, HaloImage, PageHero, Section } from '@/components/sathya';
+import { Disclosure, Divider, PageHero, SathyaPhoto, Section } from '@/components/sathya';
 
 interface AboutHeroProps {
   name: string;
@@ -30,7 +30,11 @@ const AboutHero: React.FC<AboutHeroProps> = ({ name, title, license, specialties
             <p className="mt-1 font-body text-base not-italic text-cream/80 sm:text-lg">{license}</p>
           </>
         }
-        aside={profileImage ? <HaloImage src={profileImage} alt={name} priority /> : undefined}
+        aside={
+          profileImage ? (
+            <SathyaPhoto variant="circle" src={profileImage} alt={name} position="50% 30%" priority sizes="(min-width: 1024px) 300px, 70vw" />
+          ) : undefined
+        }
       >
         <div className="mx-auto grid max-w-xl gap-3 text-left lg:mx-0">
           {specialties.map((specialty) => (

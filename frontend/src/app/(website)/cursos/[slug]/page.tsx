@@ -1,8 +1,8 @@
 import { courses } from '@/data/servicios/cursos';
 import { notFound } from 'next/navigation';
 import { Calendar, Clock, Users, Award, BookOpen } from 'lucide-react';
-import { Button, CheckList, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
-import Image from 'next/image';
+import { Button, CheckList, IconBadge, PageHero, Reveal, SathyaPhoto, Section } from '@/components/sathya';
+
 
 
 // Función auxiliar para obtener el curso (compartida)
@@ -30,9 +30,7 @@ export default async function CourseDetailPage({
         eyebrow="Curso"
         title={course.title}
         aside={
-          <div className="frame-gold relative mx-auto aspect-[5/3] w-full max-w-xl">
-            <Image src={course.image} alt={course.title} width={400} height={240} className="h-full w-full object-cover" priority />
-          </div>
+          <SathyaPhoto variant="arch" src={course.image} alt={course.title} position="50% 40%" priority />
         }
       >
         <div className="space-y-5 text-left">

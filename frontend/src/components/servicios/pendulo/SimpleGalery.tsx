@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { AnimatePresence } from 'framer-motion';
 
 import { galleryData } from '@/data/servicios/pendulo';
-import { Reveal, SectionTitle } from '@/components/sathya';
+import { Reveal, SathyaPhoto, SectionTitle } from '@/components/sathya';
 import Lightbox from './Lightbox';
 
 interface Props {
@@ -58,20 +57,20 @@ export default function SimpleGallery({ data = galleryData }: Props) {
                 type="button"
                 onClick={() => openLightbox(index)}
                 aria-label={`Ampliar imagen: ${img.title}`}
-                className="frame-gold group relative block aspect-[4/3] w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                className="group block w-full rounded-[1.25rem] text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                <Image
-                  src={img.url}
-                  alt={img.alt}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  loading={index > 2 ? 'lazy' : 'eager'}
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-plum-950/85 via-plum-950/20 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="block font-display text-base text-gold-light">{img.title}</span>
-                  {img.description && <span className="line-clamp-2 block text-sm text-cream/90">{img.description}</span>}
+                {/* Foto difuminada; en el visor se ve sin efectos */}
+                <span className="relative block aspect-[4/3]">
+                  <SathyaPhoto
+                    src={img.url}
+                    alt={img.alt}
+                    imageClassName="transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                </span>
+                <span className="block px-2">
+                  <span className="block font-display text-base text-ink">{img.title}</span>
+                  {img.description && <span className="line-clamp-2 block text-sm text-ink-soft">{img.description}</span>}
                 </span>
               </button>
             </Reveal>

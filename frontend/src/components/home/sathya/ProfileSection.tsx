@@ -1,6 +1,5 @@
-import Image from 'next/image';
 import { Check } from 'lucide-react';
-import { Button, Lotus, Reveal, SectionTitle, Star4 } from '@/components/sathya';
+import { Button, Lotus, Reveal, SathyaPhoto, SectionTitle } from '@/components/sathya';
 import { profileData } from '@/data/profile/tearseprofiledata';
 
 // Perfil de la terapeuta (antes ProfileTeaser), mismos datos con el estilo SATHYA
@@ -17,21 +16,15 @@ export default function ProfileSection() {
 
         <Reveal className="mt-12">
           <div className="card-gold grid items-center gap-10 p-6 sm:p-10 md:grid-cols-[auto_1fr] md:gap-12">
-            {/* Foto en arco con marco dorado */}
-            <div className="relative mx-auto w-56 sm:w-64">
-              <div className="absolute -inset-3 rounded-t-full rounded-b-[2rem] border border-gold/60" aria-hidden="true" />
-              <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-3xl shadow-[0_0_0_1px_#C9963F,0_18px_36px_-18px_rgba(42,18,64,0.6)]">
-                <Image
-                  src={generalInfo.imageUrl}
-                  alt={generalInfo.name}
-                  fill
-                  sizes="256px"
-                  className="object-cover object-[50%_30%]"
-                />
-              </div>
-              <Star4 className="absolute -right-5 top-8 h-5 w-5 text-gold" />
-              <Star4 className="absolute -left-4 bottom-10 h-3.5 w-3.5 text-gold" />
-            </div>
+            {/* Foto de perfil circular con flor de la vida y loto */}
+            <SathyaPhoto
+              variant="circle"
+              src={generalInfo.imageUrl}
+              alt={generalInfo.name}
+              position="50% 30%"
+              sizes="(min-width: 640px) 320px, 288px"
+              className="w-72 sm:w-80"
+            />
 
             <div className="text-center md:text-left">
               <h3 className="font-display text-2xl leading-snug text-ink sm:text-3xl">{generalInfo.name}</h3>

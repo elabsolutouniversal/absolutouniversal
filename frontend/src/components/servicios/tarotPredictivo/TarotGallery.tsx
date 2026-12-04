@@ -1,10 +1,8 @@
 // components/tarot/TarotGallery.tsx
 import React from 'react';
-import Image from 'next/image';
-import clsx from 'clsx';
 import { Eye } from 'lucide-react';
 import { ImageData } from '@/types/servicios/tarot-terapeutico';
-import { Reveal, Section } from '@/components/sathya';
+import { Reveal, SathyaPhoto, Section } from '@/components/sathya';
 
 interface TarotGalleryProps {
   images: ImageData[];
@@ -25,26 +23,23 @@ const TarotGallery: React.FC<TarotGalleryProps> = ({ images, onImageClick }) => 
                 type="button"
                 onClick={() => onImageClick(image)}
                 aria-label={`Ampliar imagen: ${image.title || image.alt}`}
-                className={clsx(
-                  'frame-gold group relative block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold',
-                  image.objectFit === 'contain' ? 'h-96 !bg-ivory' : 'h-80'
-                )}
+                className="group relative block w-full rounded-[1.25rem] text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  className={clsx(
-                    image.objectFit === 'contain' ? 'object-contain' : 'object-cover',
-                    'object-center transition-transform duration-700 group-hover:scale-105'
-                  )}
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-plum-950/80 via-transparent to-transparent" />
-                <span className="absolute bottom-4 left-4 right-4">
-                  <span className="block font-display text-xl text-gold-light drop-shadow-lg">{image.title}</span>
-                  <span className="block text-sm text-cream/90 drop-shadow-lg">{image.subtitle}</span>
+                {/* Foto difuminada; en el visor se ve sin efectos */}
+                <span className="relative block h-96">
+                  <SathyaPhoto
+                    src={image.src}
+                    alt={image.alt}
+                    imageClassName="transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                  />
                 </span>
+                {(image.title || image.subtitle) && (
+                  <span className="mt-2 block">
+                    <span className="block font-display text-xl text-ink">{image.title}</span>
+                    <span className="block text-sm text-ink-soft">{image.subtitle}</span>
+                  </span>
+                )}
                 <span className="absolute right-4 top-4 rounded-full border border-gold-light bg-plum-900/80 p-2 text-gold-light opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Eye className="h-5 w-5" aria-hidden="true" />
                 </span>

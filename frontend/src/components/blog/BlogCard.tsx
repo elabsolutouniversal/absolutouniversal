@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Calendar, Tag, ArrowRight, Clock } from 'lucide-react';
-import Image from 'next/image';
+import { SathyaPhoto } from '@/components/sathya';
 import { BlogCardProps } from '@/types/blog';
 
 const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
@@ -23,15 +23,13 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
 
   return (
     <article className="card-gold group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
-      <div className="relative aspect-video overflow-hidden rounded-t-[1.2rem] bg-cosmic">
+      <div className={post.imagen ? 'relative mx-3 mt-3 aspect-video' : 'relative aspect-video overflow-hidden rounded-t-[1.2rem] bg-cosmic'}>
         {post.imagen ? (
-          <Image
+          <SathyaPhoto
             src={post.imagen}
             alt={post.titulo}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            imageClassName="transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            loading="lazy"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
@@ -43,7 +41,6 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
             </div>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-plum-950/40 to-transparent" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">
