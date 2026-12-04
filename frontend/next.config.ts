@@ -18,6 +18,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // 75 = valor por defecto; 80 para las imágenes de Tarot Akáshico (foto de la terapeuta y banner con texto)
+    qualities: [75, 80],
     remotePatterns: [
       {
         protocol: 'https',

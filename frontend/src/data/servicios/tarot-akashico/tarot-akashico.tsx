@@ -1,7 +1,6 @@
 // @/data/servicios/tarot-akashico.ts
 import { Heart, Eye, Users, Star, Triangle, Sparkles, Target, Compass, RotateCcw, Scale } from 'lucide-react'
 import { Servicio, AudienciaItem } from '@/types/servicios/tarot-terapeutico'
-import { ImageData } from '@/types/servicios/tarot-terapeutico';
 
 // Datos de servicios del Tarot Akáshico
 export const serviciosDataTarotAkashico: Servicio[] = [
@@ -82,22 +81,16 @@ export const audienciaDataTarotAkashico: AudienciaItem[] = [
 ]
 
 
-export const tarotAkashicoImages: ImageData[] = [
-    {
-      src: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1754076008/IMG_3626_xznh7g.jpg",
-      alt: "Sesión de Tarot Akáshico",
-      focalPoint: "62% 37%",
-      zoom: 1.1,
-      title: "",
-      subtitle: ""
-    },
-    {
-      src: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1782272403/WhatsApp_Image_2026-06-23_at_10.34.33_PM_l7pq6u.jpg",
-      alt: "Tarot Akáshico — cartas y oráculos",
-      title: "",
-      subtitle: "",
-      objectFit: "contain",
-      focalPoint: "57% 25%",
-    }
-     
-  ]
+/** Imágenes de la página (en /public/images): banner con texto y logo, y foto vertical de la terapeuta */
+export const tarotAkashicoMedia = {
+  banner: {
+    src: '/images/biblioteca-registros-akashicos.png',
+    alt: 'Biblioteca de Registros Akáshicos – Absoluto Universal',
+  },
+  foto: {
+    src: '/images/dahiana-tarot-akashico.jpeg',
+    alt: 'Lic. Nunash Dahiana Velásquez con el Tarot Akáshico',
+    // la cara está arriba al centro; las manos, a media altura
+    focalPoint: '50% 25%',
+  },
+};

@@ -17,6 +17,7 @@ import { FlowerOfLife, FlowerSparkles, Lotus, Star4 } from './ornaments';
  * - `arch`: arco con marco dorado separado, destellos y loto en la base.
  * - `soft`: rectángulo redondeado con borde difuminado, marco dorado por fuera y loto (galerías, tarjetas,
  *   productos). Rellena a su contenedor.
+ * - `banner`: imagen con texto o logo, completa y sin efectos; solo el marco dorado.
  * Todas las variantes menos `hero` llevan marco dorado (.photo-frame) separado unos píxeles de la foto.
  *
  * En los visores/lightbox se usa <Image> directo, sin este componente (sin loto ni efectos).
@@ -26,7 +27,7 @@ export type LotusPlacement = 'center' | 'left' | 'right' | 'none';
 type SathyaPhotoProps = {
   src: string;
   alt: string;
-  variant?: 'hero' | 'circle' | 'arch' | 'soft';
+  variant?: 'hero' | 'circle' | 'arch' | 'soft' | 'banner';
   className?: string;
   imageClassName?: string;
   /** Punto focal (donde está la cara), "x% y%" de la foto original. Va a object-position. */
@@ -43,6 +44,8 @@ type SathyaPhotoProps = {
   radius?: string;
   /** Separación entre la foto y el marco dorado (por defecto 7 px; "2px" en miniaturas, que usan marco compacto) */
   frameGap?: string;
+  /** Calidad de next/image (75 por defecto; los valores permitidos están en next.config.ts) */
+  quality?: number;
   sizes?: string;
   /** Solo para la foto principal visible al cargar (hero): carga prioritaria. El resto va en lazy. */
   priority?: boolean;
@@ -57,6 +60,7 @@ const DEFAULT_SIZES = {
   circle: '(min-width: 1024px) 300px, 60vw',
   arch: '(min-width: 640px) 288px, 240px',
   soft: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+  banner: '(min-width: 1024px) 1024px, 100vw',
 };
 
 const DEFAULT_FOCAL = '50% 40%';
@@ -83,6 +87,7 @@ function PhotoImage({
   zoom,
   sizes,
   priority,
+  quality,
   className,
 }: {
   src: string;
@@ -91,6 +96,7 @@ function PhotoImage({
   zoom: number;
   sizes: string;
   priority?: boolean;
+  quality?: number;
   className?: string;
 }) {
   return (
@@ -101,6 +107,7 @@ function PhotoImage({
         alt={alt}
         fill
         sizes={sizes}
+        quality={quality}
         {...(priority ? { preload: true, loading: 'eager' as const, fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
         className={clsx('object-cover', className)}
         style={{ objectPosition: focalPoint }}
@@ -185,12 +192,13 @@ export function SathyaPhoto({
   fade,
   radius = '18px',
   frameGap = '7px',
+  quality,
   sizes,
   priority,
   cutout,
   children,
 }: SathyaPhotoProps) {
-  const imgProps = { src, alt, focalPoint, zoom, sizes: sizes ?? DEFAULT_SIZES[variant], priority, className: imageClassName };
+  const imgProps = { src, alt, focalPoint, zoom, sizes: sizes ?? DEFAULT_SIZES[variant], priority, quality, className: imageClassName };
   const fadeStyle = fade ? ({ '--photo-fade': fade } as React.CSSProperties) : undefined;
 
   if (variant === 'soft') {
@@ -206,6 +214,20 @@ export function SathyaPhoto({
           <PhotoImage {...imgProps} />
         </MaskedPhoto>
         {lotus !== 'none' && <PhotoLotus className={lotusClasses(lotus, smallLotus)} />}
+        {children}
+      </div>
+    );
+  }
+
+  if (variant === 'banner') {
+    // Imagen con texto o logo (banner): se ve COMPLETA (object-contain), sin difuminado, sin overlay y sin loto.
+    // Solo lleva el marco dorado con glow. El contenedor debe tener la proporción de la imagen (className).
+    return (
+      <div className={clsx('relative', className)}>
+        <span className="photo-frame inset-0" style={{ borderRadius: `calc(${radius} + ${frameGap})` }} aria-hidden="true" />
+        <div className="absolute overflow-hidden" style={{ inset: frameGap, borderRadius: radius }}>
+          <PhotoImage {...imgProps} className={clsx('!object-contain', imageClassName)} />
+        </div>
         {children}
       </div>
     );
