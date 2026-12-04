@@ -12,7 +12,7 @@ export default function HeroSection() {
           size="lg"
           aria-label="Agenda tu sesión por WhatsApp (se abre en una pestaña nueva)"
         >
-          Agenda tu sesion
+          Agenda tu sesión
         </Button>
         <Button href="#que-consiste" variant="outline" arrow>
           Conocer más

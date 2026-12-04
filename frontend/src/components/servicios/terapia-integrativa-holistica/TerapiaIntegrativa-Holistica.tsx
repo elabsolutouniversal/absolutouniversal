@@ -52,13 +52,13 @@ export default function TerapiaIntegrativaHolistica() {
         titulo={<>¿En qué consiste el método {sathyaWord}?</>}
         texto={
           <p className="sm:text-justify">
-            El metodo {sathyaWord}{' '}
+            El método {sathyaWord}{' '}
             integra y combina  técnicas de{' '}
-            <span className="font-semibold text-ink">Psicología Cientifica</span>{' '}
-            <span className="font-semibold text-ink">Terapia de Radiestecia con Pendulo Hebreo</span> y{' '}
-            <span className="font-semibold text-ink"> lectura de tarot terapeutico y akashico</span>.
+            <span className="font-semibold text-ink">Psicología Científica</span>{' '}
+            <span className="font-semibold text-ink">Terapia de Radiestecia con Péndulo Hebreo</span> y{' '}
+            <span className="font-semibold text-ink"> lectura de tarot terapéutico y akáshico</span>.
             Este tratamiento está diseñado para abrir tu camino hacia el máximo bienestar,
-            abordando tanto tus necesidades emocionales, fisicas y energèticas, iniciando
+            abordando tanto tus necesidades emocionales, físicas y energéticas, iniciando
             un profundo proceso de autoconocimiento y armonía para vivir en verdad y coherencia.
           </p>
         }
