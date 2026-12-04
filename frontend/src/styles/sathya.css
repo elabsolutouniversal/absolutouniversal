@@ -172,7 +172,69 @@
       0 14px 30px rgba(120, 80, 60, 0.16);
   }
 
-  /* ---------- Fotos SATHYA (SathyaPhoto) ---------- */
+  /* ---------- Fotos SATHYA (SathyaPhoto) ----------
+     Contornos difuminados: 100 % visible al centro y 0 % en el borde, con una zona de fundido ancha
+     (≈25–35 % exterior). La radial da la forma; la lineal funde la base con el fondo sin línea de corte.
+     Varias capas se intersectan (mask-composite: intersect / -webkit-mask-composite: source-in). */
+  .photo-fade,
+  .photo-fade-circle,
+  .photo-fade-arch,
+  .photo-fade-hero,
+  .photo-fade-base {
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Galerías y tarjetas: rectángulo de esquinas muy suaves */
+  .photo-fade {
+    -webkit-mask-image:
+      radial-gradient(ellipse 62% 64% at 50% 44%, #000 58%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 68%, transparent 100%);
+    -webkit-mask-composite: source-in, source-in;
+    mask-image:
+      radial-gradient(ellipse 62% 64% at 50% 44%, #000 58%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 68%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Perfil circular: fundido en el 32 % exterior del radio */
+  .photo-fade-circle {
+    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 68%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 68%, transparent 100%);
+  }
+
+  /* Arco: óvalo alto + base que se funde */
+  .photo-fade-arch {
+    -webkit-mask-image:
+      radial-gradient(ellipse 50% 50% at 50% 46%, #000 66%, transparent 100%),
+      linear-gradient(to bottom, #000 66%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 50% 50% at 50% 46%, #000 66%, transparent 100%),
+      linear-gradient(to bottom, #000 66%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Hero con foto con fondo: óvalo centrado en la persona + base fundida */
+  .photo-fade-hero {
+    -webkit-mask-image:
+      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Hero con PNG recortado: solo se funde la base */
+  .photo-fade-base {
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+
   /* Overlay lila que unifica tonos (suaviza amarillos y azules fuertes sin alterar la piel) */
   .photo-tint {
     position: absolute;
