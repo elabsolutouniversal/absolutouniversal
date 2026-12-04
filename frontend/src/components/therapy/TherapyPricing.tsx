@@ -26,7 +26,6 @@ const PACKAGE_BUTTON_CLASS = 'mt-auto w-full !gap-1.5 !px-3 !tracking-[0.02em] s
 const PACKAGE_ICON_PATHS: Record<string, string> = {
   'tarot-esencial': 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
   'tarot-profunda': 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
-  'tarot-premium': 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
   'tarot-anual': 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
   'tarot-pregunta': 'M13 10V3L4 14h7v7l9-11h-7z',
   'tarot-express': 'M13 10V3L4 14h7v7l9-11h-7z',
@@ -131,6 +130,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
             </svg>
           </IconBadge>
           <h3 className="font-display text-xl leading-snug text-ink">{pkg.name}</h3>
+          {pkg.subtitle && <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-gold-deep">{pkg.subtitle}</p>}
           <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-gold-deep">{pkg.duration}</p>
           {pkg.description && <p className="mt-3 leading-relaxed text-ink-soft">{pkg.description}</p>}
         </div>
@@ -269,14 +269,15 @@ const TherapyPricing: React.FC<TherapyPricingProps> = ({
             // `show` elige qué tarjetas mostrar; con una sola, va centrada y más ancha
             const packages = show ? therapy.packages.filter((pkg) => pkg.priceKey && show.includes(pkg.priceKey)) : therapy.packages;
             return (
-              <div
-                className={clsx(
-                  'grid grid-cols-1 gap-8',
-                  packages.length === 1 ? 'mx-auto max-w-[500px]' : 'md:grid-cols-2 lg:grid-cols-3'
-                )}
-              >
+              // Filas centradas: con 5 tarjetas quedan 3 arriba y 2 centradas abajo
+              <div className={clsx('flex flex-wrap justify-center gap-8', packages.length === 1 && 'mx-auto max-w-[500px]')}>
                 {packages.map((pkg, i) => (
-                  <Reveal key={pkg.id} delay={i * 0.08} className="h-full">
+                  <Reveal
+                    key={pkg.id}
+                    delay={i * 0.08}
+                    // sin h-full: en flex, el estiramiento iguala la altura de las tarjetas de cada fila
+                    className={clsx('w-full', packages.length > 1 && 'md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]')}
+                  >
                     <PackageCard package={pkg} therapyName={therapy.name} therapyId={therapy.id} onSelect={handleSelectPackage} />
                   </Reveal>
                 ))}

@@ -1,8 +1,24 @@
 // src/data/therapies.ts
 import type { TherapiesData } from '../../types/therapy.types';
 import { preciosTratamientos } from '@/data/preciosTratamientos';
+import { WHATSAPP_NUMBER } from '@/constants/booking';
 
 const { premium, espacios, danos } = preciosTratamientos;
+
+/**
+ * Tarot: reserva directa por WhatsApp. El mensaje sale del nombre, subtítulo, duración y precio del plan,
+ * p. ej. "Hola, quiero reservar la Lectura Express de 15 minutos ($35)". Nada escrito a mano.
+ */
+function withTarotBooking<T extends { name: string; subtitle?: string; duration: string; price: number }>(pkg: T) {
+  const article = pkg.name.startsWith('Lectura') ? 'la ' : '';
+  const minutes = pkg.duration.match(/\d+ minutos/)?.[0];
+  const plan = [article + pkg.name, pkg.subtitle].filter(Boolean).join(' ') + (minutes ? ` de ${minutes}` : '');
+  const message = `Hola, quiero reservar ${plan} ($${pkg.price})`;
+  return {
+    ...pkg,
+    booking: { label: 'Reservar ahora', whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` },
+  };
+}
 
 export const therapiesData: TherapiesData = {
   holistica: {
@@ -81,84 +97,13 @@ export const therapiesData: TherapiesData = {
   
   tarot: {
     id: 'tarot',
-    name: "Tarot Predictivo con Enfoque Terapéutico",
+    name: "Tarot Arquetipal - Predictivo Terapéutico",
     description: "Sesiones de Tarot para orientación, toma de decisiones y guía espiritual. El Tarot no dicta tu destino, te muestra cómo estás creándolo, para que puedas transformarlo.",
     image: "/images/tarot-terapeutico.jpg",
     slug: "tarot-predictivo-terapeutico",
+    // Ordenados de menor a mayor precio. Cada botón "Reservar ahora" abre WhatsApp con un mensaje
+    // armado desde estos mismos datos (nombre, subtítulo, duración y precio): ver withTarotBooking.
     packages: [
-      {
-        id: 'tarot-esencial',
-        name: "Lectura esencial",
-        description: "Tirada de visión general con espacio para preguntas y seguimiento",
-        price: 55,
-        pricePEN: 185,
-        duration: "30 minutos",
-        includes: [
-          "Tirada de visión general personalizada",
-          "Espacio para preguntas",
-          "1 Lectura esencial de Seguimiento con 10% descuento en el año",
-          "Mensaje del oráculo de Ángeles",
-          "Palabra clave",
-          "Recomendaciones específicas",
-          "Atención privada y confidencial"
-        ]
-      },
-      {
-        id: 'tarot-profunda',
-        name: "Lectura profunda",
-        description: "Sesión privada y personalizada para identificar patrones inconscientes y tomar mejores decisiones frente a cualquier desafío de vida",
-        price: 100,
-        pricePEN: 335,
-        duration: "60 minutos (recomendable)",
-        includes: [
-          "2 Tiradas principales personalizadas",
-          "Tiradas complementarias para profundizar",
-          "Análisis de relaciones, trabajo, decisiones o proyectos según lo que surja",
-          "Espacio para preguntas durante la sesión",
-          "Palabra clave",
-          "Mensaje de cierre",
-          "Fotografía de la sesión",
-          "Atención privada y confidencial"
-        ],
-        popular: true
-      },
-      {
-        id: 'tarot-premium',
-        name: "Lectura premium",
-        description: "Método de lectura Las 7 puertas, con interpretación profunda de las cartas",
-        price: 130,
-        pricePEN: 435,
-        duration: "90 minutos",
-        includes: [
-          "Método de lectura: las 7 puertas",
-          "Interpretación profunda de las cartas",
-          "2 Tiradas personalizadas",
-          "Tiradas complementarias cuando sea necesario",
-          "Espacio para preguntas",
-          "Fotografía de la tirada",
-          "Mensaje del oráculo de Ángeles",
-          "Palabra clave",
-          "Atención privada y confidencial"
-        ]
-      },
-      {
-        id: 'tarot-anual',
-        name: "Lectura especial anual y de cumpleaños",
-        description: "Tirada anual mes por mes, con seguimiento y terapia floral personalizada",
-        price: 180,
-        pricePEN: 600,
-        duration: "120 minutos",
-        includes: [
-          "Tirada anual mes por mes",
-          "Tiradas complementarias cuando sea necesario",
-          "1 Lectura profunda de Seguimiento con 10% de descuento al año",
-          "Espacio para preguntas",
-          "Palabra clave",
-          "Mensaje de cierre",
-          "Tratamiento incluido de Flores de Bach y California personalizado",
-          "Atención privada y confidencial"
-        ]
-      },
       {
         id: 'tarot-pregunta',
         name: "1 Pregunta",
@@ -175,7 +120,7 @@ export const therapiesData: TherapiesData = {
       },
       {
         id: 'tarot-express',
-        name: "Lectura express",
+        name: "Lectura Express",
         description: "Respuesta clara y directa a varias preguntas concretas",
         price: 35,
         pricePEN: 117,
@@ -188,8 +133,66 @@ export const therapiesData: TherapiesData = {
           "Mensaje de cierre",
           "Atención privada y confidencial"
         ]
+      },
+      {
+        id: 'tarot-esencial',
+        name: "Lectura Esencial",
+        description: "Tirada de visión general con espacio para preguntas y seguimiento",
+        price: 65,
+        // TODO: confirmar el precio en soles con la clienta (sigue el valor anterior, S/. 185)
+        pricePEN: 185,
+        duration: "30 minutos",
+        includes: [
+          "Tirada de visión general personalizada",
+          "Espacio para preguntas",
+          "1 Lectura esencial de Seguimiento con 10% descuento en el año",
+          "Mensaje del oráculo de Ángeles",
+          "Palabra clave",
+          "Recomendaciones específicas",
+          "Atención privada y confidencial"
+        ]
+      },
+      {
+        id: 'tarot-profunda',
+        name: "Lectura Profunda",
+        description: "Sesión privada y personalizada para identificar patrones inconscientes y tomar mejores decisiones frente a cualquier desafío de vida",
+        price: 110,
+        // TODO: confirmar el precio en soles con la clienta (sigue el valor anterior, S/. 335)
+        pricePEN: 335,
+        duration: "60 minutos (recomendable)",
+        includes: [
+          "2 Tiradas principales personalizadas",
+          "Tiradas complementarias para profundizar",
+          "Análisis de relaciones, trabajo, decisiones o proyectos según lo que surja",
+          "Espacio para preguntas durante la sesión",
+          "Palabra clave",
+          "Mensaje de cierre",
+          "Fotografía de la sesión",
+          "Atención privada y confidencial"
+        ],
+        popular: true
+      },
+      {
+        id: 'tarot-anual',
+        name: "Lectura Especial",
+        subtitle: "Anual y de Cumpleaños",
+        description: "Tirada anual mes por mes, con seguimiento y terapia floral personalizada",
+        price: 197,
+        // TODO: confirmar el precio en soles con la clienta (sigue el valor anterior, S/. 600)
+        pricePEN: 600,
+        duration: "120 minutos",
+        includes: [
+          "Tirada anual mes por mes",
+          "Tiradas complementarias cuando sea necesario",
+          "1 Lectura profunda de Seguimiento con 10% de descuento al año",
+          "Espacio para preguntas",
+          "Palabra clave",
+          "Mensaje de cierre",
+          "Tratamiento incluido de Flores de Bach y California personalizado",
+          "Atención privada y confidencial"
+        ]
       }
-    ]
+    ].map(withTarotBooking)
   },
   
   pendulo: {

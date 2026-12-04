@@ -2,6 +2,8 @@
 export interface TherapyPackage {
   id: string;
   name: string;
+  /** Subtítulo pequeño bajo el nombre (p. ej. "Anual y de Cumpleaños") */
+  subtitle?: string;
   description: string;
   price: number;
   pricePEN?: number; // Precio en Soles Peruanos
