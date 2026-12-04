@@ -157,3 +157,47 @@ export const galleryData: GalleryData = {
     }
   ]
 };
+
+/**
+ * "La Terapia en Acción" (Péndulo Hebreo): 3 fotos de sesión con título y texto corto.
+ * También se muestran en /fotos, en la categoría "Péndulo Hebreo".
+ * Las fotos ya tienen tonos morados: van sin overlay lila (ver TerapiaEnAccion).
+ */
+export const terapiaEnAccion: GalleryData = {
+  title: "La Terapia en Acción",
+  subtitle: "Así trabajamos en cada sesión de Péndulo Hebreo",
+  images: [
+    {
+      id: "pendulo-programacion-si-no",
+      url: "/images/pendulo-programacion-si-no.jpeg",
+      alt: "Programación del péndulo con tabla de sí y no",
+      title: "Programación del péndulo",
+      // TODO: confirmar el texto con la clienta
+      description: "Antes de iniciar, se calibra el péndulo para obtener respuestas claras de sí y no.",
+      focalPoint: "50% 55%",
+      // centrado taparía la tabla de sí/no
+      lotus: "right",
+    },
+    {
+      id: "pendulo-hebreo-mapa-corporal",
+      url: "/images/pendulo-hebreo-mapa-corporal.jpeg",
+      alt: "Péndulo hebreo sobre el mapa del cuerpo humano",
+      title: "Tratamiento con Péndulo Hebreo",
+      // TODO: confirmar el texto con la clienta
+      description: "El péndulo hebreo se trabaja sobre el mapa del cuerpo para limpiar y equilibrar cada zona.",
+      // foto horizontal recortada a 4:5: el péndulo está un poco a la derecha del centro
+      focalPoint: "54% 35%",
+      lotus: "left",
+    },
+    {
+      id: "pendulo-tabla-arcangeles-cristales",
+      url: "/images/pendulo-tabla-arcangeles-cristales.jpeg",
+      alt: "Péndulo sobre tabla de arcángeles y cristales",
+      title: "Tabla de Arcángeles y Cristales",
+      // TODO: confirmar el texto con la clienta
+      description: "Se identifican las energías, cristales y arcángeles que acompañan tu proceso de sanación.",
+      focalPoint: "55% 50%",
+      lotus: "right",
+    },
+  ],
+};

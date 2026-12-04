@@ -6,6 +6,7 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
 import { penduloData } from '@/data/servicios/pendulo';
 import TherapyPricing from '@/components/therapy/TherapyPricing';
+import TerapiaEnAccion from './TerapiaEnAccion';
 import { Button, GoldHebrewPendulumIcon, GoldParticles, IconBadge, PageHero, Reveal, Section, SathyaCard } from '@/components/sathya';
 
 const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
@@ -93,6 +94,9 @@ export default function PenduloHebreo() {
           </div>
         </div>
       </Section>
+
+      {/* Fotos de sesión, antes de los precios */}
+      <TerapiaEnAccion />
 
       {/* Precios: mismo componente y mismos datos que en el Método SATHYA */}
       <TherapyPricing

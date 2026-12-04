@@ -46,6 +46,8 @@ type SathyaPhotoProps = {
   frameGap?: string;
   /** Calidad de next/image (75 por defecto; los valores permitidos están en next.config.ts) */
   quality?: number;
+  /** Overlay lila (por defecto sí); `false` en fotos que ya tienen tonos morados */
+  tint?: boolean;
   sizes?: string;
   /** Solo para la foto principal visible al cargar (hero): carga prioritaria. El resto va en lazy. */
   priority?: boolean;
@@ -121,17 +123,19 @@ function MaskedPhoto({
   mask,
   className,
   style,
+  tint = true,
   children,
 }: {
   mask: string;
   className?: string;
   style?: React.CSSProperties;
+  tint?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div className={clsx('isolate overflow-hidden', mask, className)} style={style}>
       {children}
-      <span className="photo-tint" aria-hidden="true" />
+      {tint && <span className="photo-tint" aria-hidden="true" />}
     </div>
   );
 }
@@ -193,6 +197,7 @@ export function SathyaPhoto({
   radius = '18px',
   frameGap = '7px',
   quality,
+  tint = true,
   sizes,
   priority,
   cutout,
@@ -210,7 +215,7 @@ export function SathyaPhoto({
           style={{ borderRadius: `calc(${radius} + ${frameGap})` }}
           aria-hidden="true"
         />
-        <MaskedPhoto mask="photo-fade" className="absolute" style={{ inset: frameGap, borderRadius: radius }}>
+        <MaskedPhoto mask="photo-fade" className="absolute" style={{ inset: frameGap, borderRadius: radius }} tint={tint}>
           <PhotoImage {...imgProps} />
         </MaskedPhoto>
         {lotus !== 'none' && <PhotoLotus className={lotusClasses(lotus, smallLotus)} />}
