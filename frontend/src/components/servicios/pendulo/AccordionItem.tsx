@@ -1,7 +1,8 @@
 "use client";
 
 import React from 'react';
-import { ChevronDown, ChevronUp, Clock, Home, HeartPulse, Globe } from 'lucide-react';
+import { ChevronDown, Clock, Home, HeartPulse, Globe } from 'lucide-react';
+import { IconBadge, SathyaCard } from '@/components/sathya';
 
 interface Props {
   id: string;
@@ -13,46 +14,45 @@ interface Props {
 }
 
 const iconMap = {
-  healing: { Icon: HeartPulse, color: 'bg-pink-100 text-pink-600' },
-  distance: { Icon: Globe, color: 'bg-purple-100 text-purple-600' },
-  time: { Icon: Clock, color: 'bg-blue-100 text-blue-600' },
-  space: { Icon: Home, color: 'bg-teal-100 text-teal-600' },
+  healing: HeartPulse,
+  distance: Globe,
+  time: Clock,
+  space: Home,
 };
 
 export default function AccordionItem({ id, title, content, iconType = 'healing', isOpen, onClick }: Props) {
-  const { Icon, color } = iconMap[iconType] || iconMap.healing;
+  const Icon = iconMap[iconType] || iconMap.healing;
 
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow mb-3 last:mb-0">
+    <SathyaCard lotus="sm" lotusPadding={false} className="overflow-hidden">
       <button
+        type="button"
         id={`hdr-${id}`}
         aria-controls={`panel-${id}`}
         aria-expanded={isOpen}
         onClick={onClick}
-        className="w-full flex items-center justify-between p-4 bg-white hover:bg-gray-50 transition-colors"
+        className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:bg-gold/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold sm:p-5"
       >
-        <div className="flex items-center gap-3">
-          <div className={`p-2 rounded-lg ${color}`}>
-            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-          </div>
-          <span className="font-medium text-base sm:text-lg text-gray-800 text-left">{title}</span>
-        </div>
-        {isOpen ? (
-          <ChevronUp className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
-        ) : (
-          <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
-        )}
+        <span className="flex items-center gap-4">
+          <IconBadge size="sm">
+            <Icon />
+          </IconBadge>
+          <span className="text-lg font-semibold leading-snug text-ink">{title}</span>
+        </span>
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 text-gold-deep transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
       </button>
       <div
         id={`panel-${id}`}
         role="region"
         aria-labelledby={`hdr-${id}`}
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-screen opacity-100 p-4 bg-gray-50' : 'max-h-0 opacity-0'}`}
+        hidden={!isOpen}
+        className="border-t border-gold/30 px-4 pb-5 pt-4 text-[1.05rem] leading-relaxed sm:px-5"
       >
-        <div className="prose prose-sm sm:prose-base max-w-none text-gray-700">
-          {content}
-        </div>
+        {content}
       </div>
-    </div>
+    </SathyaCard>
   );
 }

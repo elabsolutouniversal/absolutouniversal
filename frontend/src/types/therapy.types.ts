@@ -2,6 +2,8 @@
 export interface TherapyPackage {
   id: string;
   name: string;
+  /** Subtítulo pequeño bajo el nombre (p. ej. "Anual y de Cumpleaños") */
+  subtitle?: string;
   description: string;
   price: number;
   pricePEN?: number; // Precio en Soles Peruanos
@@ -13,6 +15,10 @@ export interface TherapyPackage {
   includes: string[];
   popular?: boolean;
   iconBgColor?: string; // Add icon background color property
+  /** Botón propio que abre WhatsApp directo (en lugar del modal de confirmación) */
+  booking?: { label: string; whatsappUrl: string };
+  /** Clave del tratamiento en data/preciosTratamientos.ts (para elegir qué tarjetas mostrar con `show`) */
+  priceKey?: 'premium' | 'espacios' | 'danos';
 }
 
 export interface Therapy {
@@ -47,6 +53,11 @@ export interface TherapyPricingProps {
   category?: TherapyCategory | null;
   onPackageSelect?: (selectedPackage: SelectedPackage) => void;
   whatsappNumber?: string;
+  /** Título y subtítulo propios del encabezado (por defecto, nombre y subtítulo de la terapia) */
+  title?: string;
+  subtitle?: string;
+  /** Qué tarjetas mostrar (por priceKey). Sin `show`, se muestran todas. */
+  show?: ('premium' | 'espacios' | 'danos')[];
 }
 
 export interface ConfirmationModalProps {

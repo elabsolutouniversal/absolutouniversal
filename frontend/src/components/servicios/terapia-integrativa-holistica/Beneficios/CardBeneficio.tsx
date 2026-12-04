@@ -1,17 +1,17 @@
-'use client';
-
 import type { BeneficioTerapiaIntegrativa } from '@/types/servicios/terapia-integrativa-holistica';
+import { SathyaCard } from '@/components/sathya';
 
 export default function CardBeneficio({ icon, titulo, descripcion }: BeneficioTerapiaIntegrativa) {
   return (
-    <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 text-center group hover:scale-105 border border-gray-100">
-      <div className="flex justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-        <div className="p-3 bg-gradient-to-br from-amber-50/40 to-yellow-50/30 rounded-full">
-          {icon}
-        </div>
+    <SathyaCard className="group h-full p-6 text-center transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+      <div
+        className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold-light/80 bg-[radial-gradient(circle_at_35%_28%,#7A3FB0_0%,#3D1A5C_55%,#2A1240_100%)] shadow-[0_0_0_3px_rgba(201,150,63,0.22)] transition-transform duration-300 group-hover:scale-110 [&>svg]:m-0 [&>svg]:h-7 [&>svg]:w-7 [&>svg]:text-gold-light"
+        aria-hidden="true"
+      >
+        {icon}
       </div>
-      <h3 className="text-lg sm:text-xl font-bold mb-3 text-brand-dark">{titulo}</h3>
-      <p className="text-brand-medium leading-relaxed text-sm sm:text-base">{descripcion}</p>
-    </div>
+      <h3 className="mb-3 font-display text-xl text-ink">{titulo}</h3>
+      <p className="leading-relaxed text-ink-soft">{descripcion}</p>
+    </SathyaCard>
   );
 }

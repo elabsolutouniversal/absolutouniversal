@@ -28,8 +28,10 @@ export default function Lightbox({
   onPrev,
   direction
 }: LightboxProps) {
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [imageError, setImageError] = useState(false);
+  const [loadedIndex, setLoadedIndex] = useState<number | null>(null);
+  const [errorIndex, setErrorIndex] = useState<number | null>(null);
+  const imageLoaded = loadedIndex === currentIndex;
+  const imageError = errorIndex === currentIndex;
 
   // Navegación con teclado
   useEffect(() => {
@@ -52,15 +54,12 @@ export default function Lightbox({
     delta: 50
   });
 
-  // Resetear estado de imagen al cambiar
-  useEffect(() => {
-    setImageLoaded(false);
-    setImageError(false);
-  }, [currentIndex]);
-
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-plum-950/95 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Visor de fotos"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -69,7 +68,7 @@ export default function Lightbox({
     >
       {/* Botón de cerrar */}
       <button
-        className="absolute top-4 right-4 text-white hover:text-pink-300 transition-colors bg-black/50 hover:bg-black/70 rounded-full p-3 backdrop-blur-sm z-10"
+        className="absolute top-4 right-4 text-gold-light hover:text-white transition-colors border border-gold/50 bg-plum-900/70 hover:bg-plum-800 rounded-full p-3 backdrop-blur-sm z-10"
         onClick={(e) => {
           e.stopPropagation();
           onClose();
@@ -85,7 +84,7 @@ export default function Lightbox({
           e.stopPropagation();
           onPrev();
         }}
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-pink-300 transition-colors p-3 bg-black/50 hover:bg-black/70 rounded-full backdrop-blur-sm z-10"
+        className="absolute left-4 top-1/2 -translate-y-1/2 text-gold-light hover:text-white transition-colors p-3 border border-gold/50 bg-plum-900/70 hover:bg-plum-800 rounded-full backdrop-blur-sm z-10"
         aria-label="Imagen anterior"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -97,7 +96,7 @@ export default function Lightbox({
           e.stopPropagation();
           onNext();
         }}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-pink-300 transition-colors p-3 bg-black/50 hover:bg-black/70 rounded-full backdrop-blur-sm z-10"
+        className="absolute right-4 top-1/2 -translate-y-1/2 text-gold-light hover:text-white transition-colors p-3 border border-gold/50 bg-plum-900/70 hover:bg-plum-800 rounded-full backdrop-blur-sm z-10"
         aria-label="Imagen siguiente"
       >
         <ChevronRight className="w-6 h-6" />
@@ -119,7 +118,7 @@ export default function Lightbox({
           >
             {!imageLoaded && !imageError && (
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-gold border-t-transparent rounded-full animate-spin"></div>
               </div>
             )}
 
@@ -140,8 +139,8 @@ export default function Lightbox({
                 }`}
                 sizes="(max-width: 768px) 90vw, (max-width: 1200px) 80vw, 1200px"
                 priority
-                onLoad={() => setImageLoaded(true)}
-                onError={() => setImageError(true)}
+                onLoad={() => setLoadedIndex(currentIndex)}
+                onError={() => setErrorIndex(currentIndex)}
               />
             )}
           </motion.div>
@@ -156,7 +155,7 @@ export default function Lightbox({
         className="absolute bottom-4 left-1/2 transform -translate-x-1/2"
         onClick={(e: React.MouseEvent) => e.stopPropagation()}
       >
-        <div className="text-center text-white bg-black/60 backdrop-blur-sm rounded-full px-6 py-2">
+        <div className="text-center text-white rounded-full border border-gold/40 bg-plum-900/80 px-6 py-2 backdrop-blur-sm">
           <h3 className="text-lg font-medium">
             {images[currentIndex].title}
           </h3>

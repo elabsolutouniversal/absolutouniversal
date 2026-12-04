@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Filter, X } from 'lucide-react';
 import { BlogSearchProps, BlogSearchFilters } from '@/types/blog';
+import { Button, SathyaCard } from '@/components/sathya';
 
 const BlogSearchComponent: React.FC<BlogSearchProps> = ({
   onSearch,
@@ -56,23 +57,27 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
   }, [filters, onSearch]); // Incluir todas las dependencias
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-brand-light/20 p-6 mb-8">
+    <SathyaCard lotus="sm" className="mb-8 p-5 sm:p-6">
       {/* Barra principal */}
       <div className="relative mb-4">
-        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-brand-light/70 w-5 h-5" />
+        <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-amethyst" aria-hidden="true" />
         <input
           type="text"
           placeholder="Buscar en artículos, títulos, contenido..."
           value={filters.query}
           onChange={e => handleInputChange('query', e.target.value)}
-          className="w-full pl-12 pr-16 py-4 text-brand-medium bg-stone-50/80 border border-brand-light/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light/40 transition-all duration-200 placeholder-gray-400"
+          aria-label="Buscar artículos"
+          className="input-sathya !py-3.5 !pl-12 !pr-16"
         />
         <button
+          type="button"
           onClick={() => setShowFilters(x => !x)}
-          className={`absolute right-4 top-1/2 transform -translate-y-1/2 p-2 rounded-lg transition-all duration-200 ${
+          aria-expanded={showFilters}
+          aria-label="Mostrar filtros"
+          className={`absolute right-3 top-1/2 -translate-y-1/2 rounded-full border p-2 transition-colors duration-200 ${
             showFilters || hasActiveFilters
-              ? 'bg-yellow-100/60 text-brand-medium'
-              : 'bg-gray-100 text-brand-light/70 hover:bg-gray-200'
+              ? 'border-gold bg-gradient-to-b from-[#FAE8B0] to-gold text-ink'
+              : 'border-gold/50 bg-ivory text-amethyst hover:bg-gold/10'
           }`}
         >
           <Filter className="w-4 h-4" />
@@ -81,15 +86,15 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
 
       {/* Filtros avanzados */}
       {showFilters && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-brand-light/20 animate-in slide-in-from-top-2 duration-200">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gold/30">
           <div>
-            <label className="block text-sm font-medium text-brand-medium mb-2">
+            <label className="mb-2 block text-sm font-semibold text-ink">
               Categoría
             </label>
             <select
               value={filters.categoria}
               onChange={e => handleInputChange('categoria', e.target.value)}
-              className="w-full px-4 py-3 bg-stone-50/80 border border-brand-light/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light/40 transition-all duration-200"
+              className="input-sathya"
             >
               <option value="">Todas las categorías</option>
               {categorias.map(cat => (
@@ -101,7 +106,7 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-brand-medium mb-2">
+            <label className="mb-2 block text-sm font-semibold text-ink">
               Etiqueta
             </label>
             <input
@@ -109,26 +114,26 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
               placeholder="ej: meditación, chakras..."
               value={filters.tag}
               onChange={e => handleInputChange('tag', e.target.value)}
-              className="w-full px-4 py-3 bg-stone-50/80 border border-brand-light/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light/40 transition-all duration-200 placeholder-gray-400"
+              className="input-sathya"
             />
           </div>
         </div>
       )}
 
       {/* Resultados y limpiar */}
-      <div className="flex items-center justify-between mt-4 pt-4 border-t border-brand-light/20">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gold/30 pt-4">
         <div className="text-sm">
           {typeof totalResults === 'number' && (
-            <span className={`${isLoading ? 'text-brand-medium' : 'text-brand-medium'} ${isLoading ? 'animate-pulse' : ''}`}>
+            <span className={`${isLoading ? 'text-ink-soft' : 'text-ink-soft'} ${isLoading ? 'animate-pulse' : ''}`}>
               {isLoading ? (
                 <span className="flex items-center">
-                  <div className="w-4 h-4 border-2 border-brand-medium border-t-transparent rounded-full animate-spin mr-2"></div>
+                  <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-amethyst border-t-transparent"></span>
                   Buscando...
                 </span>
               ) : (
                 <>
-                  <span className="font-semibold text-brand-medium">{totalResults}</span>
-                  <span className="text-brand-medium"> artículo{totalResults !== 1 ? 's' : ''} encontrado{totalResults !== 1 ? 's' : ''}</span>
+                  <span className="font-semibold text-ink-soft">{totalResults}</span>
+                  <span className="text-ink-soft"> artículo{totalResults !== 1 ? 's' : ''} encontrado{totalResults !== 1 ? 's' : ''}</span>
                 </>
               )}
             </span>
@@ -136,16 +141,12 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
         </div>
 
         {hasActiveFilters && (
-          <button
-            onClick={clearFilters}
-            className="btn-gold flex items-center space-x-2 px-4 py-2"
-          >
-            <X className="w-4 h-4" />
-            <span>Limpiar filtros</span>
-          </button>
+          <Button size="sm" onClick={clearFilters} icon={<X className="h-4 w-4" aria-hidden="true" />}>
+            Limpiar filtros
+          </Button>
         )}
       </div>
-    </div>
+    </SathyaCard>
   );
 };
 

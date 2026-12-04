@@ -1,74 +1,50 @@
 // components/cursos/CourseCard.tsx
-'use client';
 import React from 'react';
-import Link from 'next/link';
+import { BookOpen } from 'lucide-react';
 import { Course } from '@/types/servicios/cursos';
-import Image from 'next/image';
-import { BookOpen } from "lucide-react";
+import { Button, SathyaPhoto, SathyaCard } from '@/components/sathya';
 
 interface CourseCardProps {
   course: Course;
 }
 
 const CourseCard: React.FC<CourseCardProps> = ({ course }) => (
-  <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
-    <div className="relative h-48 w-full overflow-hidden">
-      <Image
+  <SathyaCard as="article" className="group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+    <div className="relative mx-3 mt-3 h-52">
+      <SathyaPhoto
         src={course.image}
         alt={course.title}
-         width={400}         // ancho en px
-        height={240}      
-        className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+        focalPoint={course.focalPoint}
+        imageClassName="transition-transform duration-500 group-hover:scale-105"
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-      <div className="absolute top-3 left-3 bg-white/90 rounded-full p-1.5 shadow-sm">
-        {course.icon === 'BookOpen' && <BookOpen className="w-5 h-5 text-brand-dark" />}
-      </div>
-      <div className="absolute bottom-3 left-4 right-4">
-        <h3 className="text-lg font-bold text-white">{course.title}</h3>
-        <div className="flex items-center mt-1">
-          <span className="text-xs bg-brand-dark/90 text-white px-2 py-1 rounded-full">
-            {course.duracion}
-          </span>
-        </div>
-      </div>
+      {course.icon === 'BookOpen' && (
+        <span className="absolute left-3 top-3 rounded-full border border-gold-light bg-plum-900/80 p-1.5 text-gold-light shadow-sm">
+          <BookOpen className="h-5 w-5" aria-hidden="true" />
+        </span>
+      )}
     </div>
-    <div className="p-4 space-y-3">
-      <p className="text-brand-medium text-sm line-clamp-2">{course.description}</p>
-      <div className="flex justify-between items-center">
+    <div className="flex flex-1 flex-col gap-4 p-5 pt-1">
+      <div>
+        <h3 className="font-display text-lg leading-snug text-ink">{course.title}</h3>
+        <span className="mt-1.5 inline-block rounded-full border border-gold/60 bg-ivory px-2.5 py-0.5 text-xs text-ink-soft">
+          {course.duracion}
+        </span>
+      </div>
+      <p className="line-clamp-2 text-ink-soft">{course.description}</p>
+      <div className="mt-auto flex items-center justify-between gap-3">
         <div>
           {course.precioOriginal && (
-            <span className="text-xs text-brand-light/70 line-through mr-2">
-              {course.precioOriginal}
-            </span>
+            <span className="mr-2 text-sm text-ink-soft/70 line-through">{course.precioOriginal}</span>
           )}
-          <span className="font-medium text-brand-dark text-sm">
-            {course.price} USD
-          </span>
+          <span className="font-display text-lg text-amethyst">{course.price} USD</span>
         </div>
-        <Link
-          href={`/cursos/${course.slug}`}
-          className="btn-gold px-4 py-1.5 flex items-center"
-        >
+        <Button href={`/cursos/${course.slug}`} size="sm" arrow>
           Ver más
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            className="h-4 w-4 ml-1" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-          >
-            <path 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              strokeWidth={2} 
-              d="M9 5l7 7-7 7" 
-            />
-          </svg>
-        </Link>
+        </Button>
       </div>
     </div>
-  </div>
+  </SathyaCard>
 );
 
 export default CourseCard;

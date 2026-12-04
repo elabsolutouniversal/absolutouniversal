@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import Image from 'next/image';
-import React from 'react'
+import React, { useEffect } from 'react'
 
 interface ImageData {
   src: string;
@@ -15,6 +15,13 @@ interface ImageModalProps {
 }
 
 const ImageModal: React.FC<ImageModalProps> = ({ selectedImage, onClose }) => {
+  useEffect(() => {
+    if (!selectedImage) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selectedImage, onClose])
+
   if (!selectedImage) return null
 
   const handleModalClick = (e: React.MouseEvent<HTMLDivElement>): void => {
@@ -24,35 +31,30 @@ const ImageModal: React.FC<ImageModalProps> = ({ selectedImage, onClose }) => {
   }
 
   return (
-    <div 
-      className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-plum-950/95 p-4"
       onClick={handleModalClick}
+      role="dialog"
+      aria-modal="true"
+      aria-label={selectedImage.title}
     >
-      <div className="relative max-w-6xl max-h-[90vh] w-full h-full">
-        {/* Botón cerrar */}
+      <div className="relative h-full max-h-[90vh] w-full max-w-6xl">
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 z-10 bg-white/90 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-200 hover:scale-110"
+          className="absolute right-2 top-2 z-10 rounded-full border border-gold-light bg-plum-900/80 p-2 text-gold-light shadow-lg transition-colors hover:bg-plum-800"
           type="button"
           aria-label="Cerrar modal"
         >
-          <X className="w-6 h-6 text-brand-dark" />
+          <X className="h-6 w-6" />
         </button>
-        
-        {/* Imagen ampliada: uso de fill dentro de contenedor relativo */}
-        <div className="relative w-full h-full rounded-2xl overflow-hidden">
-          <Image
-            src={selectedImage.src}
-            alt={selectedImage.alt}
-            fill
-            className="object-contain"
-          />
+
+        <div className="relative h-full w-full overflow-hidden rounded-2xl">
+          <Image src={selectedImage.src} alt={selectedImage.alt} fill sizes="(max-width: 768px) 90vw, 1200px" className="object-contain" />
         </div>
-        
-        {/* Información de la imagen */}
-        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
-          <h3 className="text-2xl font-bold mb-2">{selectedImage.title}</h3>
-          <p className="text-white/90">{selectedImage.subtitle}</p>
+
+        <div className="absolute inset-x-0 bottom-0 rounded-b-2xl bg-gradient-to-t from-plum-950/90 to-transparent p-6">
+          <h3 className="mb-1 font-display text-2xl text-gold-light">{selectedImage.title}</h3>
+          <p className="text-cream/90">{selectedImage.subtitle}</p>
         </div>
       </div>
     </div>

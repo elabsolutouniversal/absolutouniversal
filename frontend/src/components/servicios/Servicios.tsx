@@ -1,11 +1,9 @@
-"use client";
-
 import ServicioCard from "@/components/servicios/ServiciosCard";
 import { servicios } from "@/data/servicios/servicios";
-import { FLORAL_BACKGROUND_URL } from '@/constants/floralBackground';
 import { SITE_LOGO_ALT, SITE_LOGO_URL } from '@/constants/siteLogo';
 import Image from 'next/image';
-import Link from 'next/link';
+import clsx from 'clsx';
+import { Button, Reveal, SectionLotus } from '@/components/sathya';
 
 interface ServiciosProps {
   showTitle?: boolean;
@@ -16,86 +14,58 @@ interface ServiciosProps {
   className?: string;
 }
 
-export default function Servicios({ 
-  showTitle = true,
-  showDescription = true,
+export default function Servicios({
   showViewAllButton = true,
   showLogoAtEnd = false,
   maxItems,
-  className = "relative overflow-hidden py-16 px-6"
+  className,
 }: ServiciosProps) {
-  
   // Si se especifica maxItems, limitar los servicios mostrados
   const serviciosToShow = maxItems ? servicios.slice(0, maxItems) : servicios;
 
   return (
-    <section className={className} id="servicios">
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('${FLORAL_BACKGROUND_URL}')`,
-        }}
-      />
-      <div className="absolute inset-0 z-[1] bg-white/35" />
+    <section className={clsx('bg-cream-paper relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20', className)} id="servicios">
+      <SectionLotus side="left" />
+      <SectionLotus side="right" />
 
-      <div className="relative z-[2] max-w-7xl mx-auto">
-        
-        {/* Título de la sección - condicional */}
-        {showTitle && (
-          <div className="text-center mb-12">
-             <h2 className="text-6xl md:text-7xl font-lora-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
-                  
-             </h2>
-             <p className="text-2xl font-lora-italic text-purple-500 max-w-4xl mx-auto my-6">
-             
-            </p>
-          
-            {showDescription && (
-              <p className="text-xl font-lora text-purple-700 max-w-3xl mx-auto mb-8">
-           
-              </p>
-            
-            )}  
-          </div>
-        )}
-
+      <div className="relative mx-auto max-w-7xl">
         {/* Grid de servicios */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {serviciosToShow.map((servicio) => (
-            <ServicioCard
-              key={servicio.slug}
-              title={servicio.title}
-              slug={servicio.slug}
-              image={servicio.image}
-              description={servicio.description}
-            />
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2">
+          {serviciosToShow.map((servicio, i) => (
+            <Reveal key={servicio.slug} delay={i * 0.12} className="h-full">
+              <ServicioCard
+                title={servicio.title}
+                slug={servicio.slug}
+                image={servicio.image}
+                focalPoint={servicio.focalPoint}
+                zoom={servicio.zoom}
+                lotus={servicio.lotus}
+                description={servicio.description}
+              />
+            </Reveal>
           ))}
         </div>
 
         {/* Botón para ver todos los servicios - condicional */}
         {showViewAllButton && maxItems && servicios.length > maxItems && (
-          <div className="text-center mt-12">
-            <Link
-              href="/servicios"
-              className="btn-gold inline-block px-8 py-4"
-            >
+          <div className="mt-12 text-center">
+            <Button href="/servicios" arrow>
               Ver todos los servicios
-            </Link>
+            </Button>
           </div>
         )}
 
         {showLogoAtEnd && (
-          <div className="flex justify-center mt-12 pt-6 px-4">
+          <Reveal className="mt-14 flex justify-center px-4">
             <Image
               src={SITE_LOGO_URL}
               alt={SITE_LOGO_ALT}
               width={432}
               height={432}
-              className="w-[min(360px,85vw)] h-auto sm:w-96 md:w-[432px] rounded-2xl object-contain"
+              className="h-auto w-[min(360px,85vw)] rounded-2xl object-contain shadow-[0_0_0_1px_#C9963F,0_0_0_6px_rgba(201,150,63,0.15),0_24px_44px_-24px_rgba(42,18,64,0.55)] sm:w-96"
             />
-          </div>
+          </Reveal>
         )}
-
       </div>
     </section>
   );

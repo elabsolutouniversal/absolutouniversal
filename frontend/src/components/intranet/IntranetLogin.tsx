@@ -1,44 +1,45 @@
 import React from 'react';
 import { User, Lock, Eye, LogIn } from 'lucide-react';
+import { Button, Divider, GoldParticles, IconBadge, SathyaCard } from '@/components/sathya';
+
+const labelClass = 'flex items-center text-sm font-semibold text-ink';
+const iconInField = 'absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-amethyst';
 
 export default function IntranetLogin() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="bg-cosmic pt-header relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-16">
+      <GoldParticles />
+      <div className="relative w-full max-w-md">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg">
-            <User className="w-10 h-10 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Intranet</h1>
-          <p className="text-gray-600">Acceso exclusivo para profesionales</p>
+        <div className="mb-8 text-center">
+          <IconBadge size="lg" className="mb-4">
+            <User />
+          </IconBadge>
+          <h1 className="text-gold-gradient font-display text-4xl">Intranet</h1>
+          <Divider className="mt-3" />
+          <p className="mt-3 font-accent text-xl italic text-lavender-soft">Acceso exclusivo para profesionales</p>
         </div>
 
         {/* Login Form */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
-          <form className="space-y-6">
+        <SathyaCard className="p-7 sm:p-8">
+          {/* POST para que usuario y contraseña no queden en la URL */}
+          <form method="post" className="space-y-6">
             {/* Username Field */}
             <div className="space-y-2">
-              <label htmlFor="username" className="text-sm font-medium text-gray-700 flex items-center">
-                <User className="w-4 h-4 mr-2 text-purple-600" />
+              <label htmlFor="username" className={labelClass}>
+                <User className="mr-2 h-4 w-4 text-amethyst" aria-hidden="true" />
                 Usuario
               </label>
               <div className="relative">
-                <input
-                  type="text"
-                  id="username"
-                  name="username"
-                  placeholder="Ingresa tu usuario"
-                  className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 bg-gray-50 hover:bg-white focus:bg-white"
-                />
-                <User className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <input type="text" id="username" name="username" placeholder="Ingresa tu usuario" className="input-sathya !pl-12" />
+                <User className={iconInField} aria-hidden="true" />
               </div>
             </div>
 
             {/* Password Field */}
             <div className="space-y-2">
-              <label htmlFor="password" className="text-sm font-medium text-gray-700 flex items-center">
-                <Lock className="w-4 h-4 mr-2 text-purple-600" />
+              <label htmlFor="password" className={labelClass}>
+                <Lock className="mr-2 h-4 w-4 text-amethyst" aria-hidden="true" />
                 Contraseña
               </label>
               <div className="relative">
@@ -47,69 +48,60 @@ export default function IntranetLogin() {
                   id="password"
                   name="password"
                   placeholder="Ingresa tu contraseña"
-                  className="w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 bg-gray-50 hover:bg-white focus:bg-white"
+                  className="input-sathya !pl-12 !pr-12"
                 />
-                <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Lock className={iconInField} aria-hidden="true" />
                 <button
                   type="button"
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  aria-label="Mostrar contraseña"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-soft transition-colors hover:text-ink"
                 >
-                  <Eye className="w-5 h-5" />
+                  <Eye className="h-5 w-5" />
                 </button>
               </div>
             </div>
 
             {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="flex items-center">
-                <input
-                  type="checkbox"
-                  className="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
-                />
-                <span className="ml-2 text-sm text-gray-600">Recordarme</span>
+                <input type="checkbox" className="h-4 w-4 rounded border-gold accent-[#5B2A86]" />
+                <span className="ml-2 text-ink-soft">Recordarme</span>
               </label>
-              <button
-                type="button"
-                className="text-sm text-purple-600 hover:text-purple-700 font-medium transition-colors"
-              >
+              <button type="button" className="font-semibold text-amethyst underline decoration-gold/50 underline-offset-4 transition-colors hover:text-ink">
                 ¿Olvidaste tu contraseña?
               </button>
             </div>
 
             {/* Login Button */}
-            <button
-              type="submit"
-              className="btn-gold w-full py-3 px-4 flex items-center justify-center"
-            >
-              <LogIn className="w-5 h-5 mr-2" />
+            <Button type="submit" className="w-full" icon={<LogIn className="h-5 w-5" aria-hidden="true" />}>
               Iniciar Sesión
-            </button>
+            </Button>
           </form>
 
           {/* Divider */}
           <div className="my-6 flex items-center">
-            <div className="flex-1 border-t border-gray-200"></div>
-            <span className="px-4 text-sm text-gray-500">o</span>
-            <div className="flex-1 border-t border-gray-200"></div>
+            <div className="flex-1 border-t border-gold/30" />
+            <span className="px-4 text-ink-soft">o</span>
+            <div className="flex-1 border-t border-gold/30" />
           </div>
 
           {/* Alternative Login */}
           <div className="space-y-3">
-            <button className="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-xl text-gray-700 hover:bg-gray-50 transition-colors duration-200">
-              <div className="w-5 h-3 bg-blue-600 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-bold">G</span>
-              </div>
+            <Button
+              className="w-full"
+              icon={
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#2A1240] text-xs font-bold text-cream" aria-hidden="true">
+                  G
+                </span>
+              }
+            >
               Continuar con Google
-            </button>
+            </Button>
           </div>
-        </div>
+        </SathyaCard>
 
         {/* Footer Note */}
-        <div className="text-center mt-6">
-          <p className="text-sm text-gray-500">
-            Sistema en desarrollo 
-          </p>
-        </div>
+        <p className="mt-6 text-center text-cream/70">Sistema en desarrollo</p>
       </div>
     </div>
   );

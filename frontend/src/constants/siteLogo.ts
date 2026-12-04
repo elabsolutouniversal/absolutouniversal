@@ -6,6 +6,6 @@ export const SITE_LOGO_URL = '/brand/logo-absoluto-universal-card.jpg';
 export const SITE_LOGO_MARK_URL = '/brand/logo-absoluto-universal-mark.png';
 
 // Imagen Open Graph 1200x630 (redes sociales, WhatsApp, etc.).
-export const SITE_OG_IMAGE_URL = '/brand/og-absoluto-universal.jpg';
+export const SITE_OG_IMAGE_URL = '/brand/og-absoluto-universal-sathya.jpg';
 
 export const SITE_LOGO_ALT = 'El Absoluto Universal - Psico Educación Consciente';

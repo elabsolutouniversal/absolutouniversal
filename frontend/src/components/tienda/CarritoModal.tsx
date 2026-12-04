@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import { Button, SathyaPhoto } from '@/components/sathya';
 import { X, Plus, Minus, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCarrito } from '@/contexts/CarritoContext';
 
@@ -9,6 +9,9 @@ interface CarritoModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+const qtyButton =
+  'flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 bg-ivory text-amethyst transition-colors hover:bg-gold/15';
 
 export default function CarritoModal({ isOpen, onClose }: CarritoModalProps) {
   const { state, cambiarCantidad, removerProducto, limpiarCarrito } = useCarrito();
@@ -37,7 +40,7 @@ export default function CarritoModal({ isOpen, onClose }: CarritoModalProps) {
   const generarMensajeWhatsApp = () => {
     if (state.items.length === 0) return '';
 
-    const productos = state.items.map(item => 
+    const productos = state.items.map(item =>
       `• ${item.producto.nombre} x${item.cantidad} - ${formatearPrecio(item.producto.precio * item.cantidad)}`
     ).join('\n');
 
@@ -59,9 +62,9 @@ ${productos}
     setIsEnviando(true);
     const mensaje = generarMensajeWhatsApp();
     const url = `https://wa.me/51962305362?text=${mensaje}`;
-    
+
     window.open(url, '_blank');
-    
+
     setTimeout(() => {
       limpiarCarrito();
       setIsEnviando(false);
@@ -72,100 +75,84 @@ ${productos}
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50">
-      {/* Fondo con blur */}
-      <div 
-        className="absolute inset-0 bg-white bg-opacity-95 backdrop-blur-md"
-        onClick={onClose}
-      />
-      
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo">
+      {/* Fondo */}
+      <div className="absolute inset-0 bg-plum-950/75 backdrop-blur-md" onClick={onClose} />
+
       {/* Contenido del carrito centrado */}
-      <div className="relative z-10 h-full flex items-center justify-center p-2 md:p-4">
-        <div className="w-full max-w-2xl max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+      <div className="relative z-10 flex h-full items-center justify-center p-2 md:p-4">
+        <div className="card-gold w-full max-w-2xl overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 md:p-6 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-purple-100">
+          <div className="bg-cosmic flex items-center justify-between p-4 md:p-6">
             <div className="flex items-center gap-2 md:gap-3">
-              <ShoppingBag className="w-5 h-5 md:w-6 md:h-6 text-purple-600" />
-              <h2 className="text-lg md:text-2xl font-lora-bold-normal text-purple-800">
+              <ShoppingBag className="h-5 w-5 text-gold-light md:h-6 md:w-6" aria-hidden="true" />
+              <h2 id="carrito-titulo" className="text-gold-gradient font-display text-xl md:text-2xl">
                 Carrito de Compras
               </h2>
             </div>
-            <button
-              onClick={onClose}
-              className="text-purple-600 hover:text-purple-800 transition-colors"
-            >
-              <X className="w-5 h-5 md:w-6 md:h-6" />
+            <button type="button" onClick={onClose} aria-label="Cerrar carrito" className="text-gold-light transition-colors hover:text-white">
+              <X className="h-5 w-5 md:h-6 md:w-6" />
             </button>
           </div>
 
           {/* Contenido del carrito */}
-          <div className="max-h-60 md:max-h-96 overflow-y-auto p-4 md:p-6">
+          <div className="max-h-60 overflow-y-auto p-4 md:max-h-96 md:p-6">
             {state.items.length === 0 ? (
-              <div className="text-center py-12">
-                <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">
-                  Tu carrito está vacío
-                </h3>
-                <p className="text-gray-500">
-                  Agrega productos para comenzar a comprar
-                </p>
+              <div className="py-12 text-center">
+                <ShoppingBag className="mx-auto mb-4 h-16 w-16 text-lavender" aria-hidden="true" />
+                <h3 className="mb-2 font-display text-lg text-ink">Tu carrito está vacío</h3>
+                <p className="text-ink-soft">Agrega productos para comenzar a comprar</p>
               </div>
             ) : (
               <div className="space-y-3 md:space-y-4">
                 {state.items.map((item) => (
-                  <div key={item.producto.id} className="flex gap-3 md:gap-4 p-3 md:p-4 bg-gray-50 rounded-xl">
+                  <div key={item.producto.id} className="flex gap-3 rounded-xl border border-gold/25 bg-ivory p-3 md:gap-4 md:p-4">
                     {/* Imagen */}
-                    <div className="relative w-16 h-16 md:w-20 md:h-20 flex-shrink-0">
-                      <Image
-                        src={item.producto.imagen}
-                        alt={item.producto.nombre}
-                        fill
-                        className="object-cover rounded-lg"
-                        sizes="80px"
-                      />
+                    <div className="relative h-16 w-16 flex-shrink-0 md:h-20 md:w-20">
+                      <SathyaPhoto src={item.producto.imagen} alt={item.producto.nombre} fade="3px" radius="10px" frameGap="2px" lotus="none" sizes="80px" />
                     </div>
-                    
+
                     {/* Detalles */}
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-lora-semibold text-gray-900 mb-1 text-sm md:text-base line-clamp-2">
-                        {item.producto.nombre}
-                      </h4>
-                      <p className="text-xs md:text-sm text-gray-600 mb-2 md:mb-3">
-                        {formatearPrecio(item.producto.precio)} c/u
-                      </p>
-                      
+                    <div className="min-w-0 flex-1">
+                      <h4 className="mb-1 line-clamp-2 font-semibold text-ink md:text-lg">{item.producto.nombre}</h4>
+                      <p className="mb-2 text-sm text-ink-soft md:mb-3">{formatearPrecio(item.producto.precio)} c/u</p>
+
                       {/* Controles de cantidad */}
                       <div className="flex items-center gap-2">
                         <button
+                          type="button"
                           onClick={() => cambiarCantidad(item.producto.id, item.cantidad - 1)}
-                          className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-purple-100 text-purple-600 hover:bg-purple-200 transition-colors flex items-center justify-center"
+                          aria-label={`Quitar una unidad de ${item.producto.nombre}`}
+                          className={qtyButton}
                         >
-                          <Minus className="w-3 h-3 md:w-4 md:h-4" />
+                          <Minus className="h-3.5 w-3.5" />
                         </button>
-                        
-                        <span className="w-8 md:w-12 text-center font-medium text-sm md:text-base">
-                          {item.cantidad}
-                        </span>
-                        
+
+                        <span className="w-8 text-center font-semibold text-ink md:w-12">{item.cantidad}</span>
+
                         <button
+                          type="button"
                           onClick={() => cambiarCantidad(item.producto.id, item.cantidad + 1)}
-                          className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-purple-100 text-purple-600 hover:bg-purple-200 transition-colors flex items-center justify-center"
+                          aria-label={`Agregar una unidad de ${item.producto.nombre}`}
+                          className={qtyButton}
                         >
-                          <Plus className="w-3 h-3 md:w-4 md:h-4" />
+                          <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
-                    
+
                     {/* Precio total y botón eliminar */}
-                    <div className="text-right flex flex-col items-end justify-between">
-                      <p className="font-bold text-gray-900 text-sm md:text-lg mb-1">
+                    <div className="flex flex-col items-end justify-between text-right">
+                      <p className="mb-1 font-display text-sm text-amethyst md:text-lg">
                         {formatearPrecio(item.producto.precio * item.cantidad)}
                       </p>
                       <button
+                        type="button"
                         onClick={() => removerProducto(item.producto.id)}
-                        className="text-red-500 hover:text-red-700 transition-colors"
+                        aria-label={`Eliminar ${item.producto.nombre}`}
+                        className="text-[#8B2E3B] transition-colors hover:text-[#5E1A25]"
                       >
-                        <X className="w-4 h-4 md:w-5 md:h-5" />
+                        <X className="h-4 w-4 md:h-5 md:w-5" />
                       </button>
                     </div>
                   </div>
@@ -176,32 +163,28 @@ ${productos}
 
           {/* Footer con total y botones */}
           {state.items.length > 0 && (
-            <div className="border-t border-gray-200 p-4 md:p-6 bg-gray-50">
+            <div className="border-t border-gold/30 p-4 md:p-6">
               {/* Total */}
-              <div className="flex justify-between items-center mb-4 md:mb-6">
-                <span className="text-lg md:text-xl font-lora-semibold text-gray-900">Total:</span>
-                <span className="text-2xl md:text-3xl font-lora-bold-normal text-purple-600">
-                  {formatearPrecio(state.total)}
-                </span>
+              <div className="mb-4 flex items-center justify-between md:mb-6">
+                <span className="text-lg font-semibold text-ink md:text-xl">Total:</span>
+                <span className="font-display text-2xl text-amethyst md:text-3xl">{formatearPrecio(state.total)}</span>
               </div>
 
               {/* Botones */}
               <div className="space-y-3">
-                <button
+                <Button
+                  size="lg"
                   onClick={enviarWhatsApp}
                   disabled={isEnviando}
-                  className="btn-gold w-full py-3 md:py-4 px-4 md:px-6 flex items-center justify-center gap-2 text-base md:text-lg"
+                  className="w-full"
+                  icon={<MessageCircle className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />}
                 >
-                  <MessageCircle className="w-5 h-5 md:w-6 md:h-6" />
                   {isEnviando ? 'Enviando...' : 'Comprar por WhatsApp'}
-                </button>
-                
-                <button
-                  onClick={limpiarCarrito}
-                  className="btn-gold w-full py-2 md:py-3 px-3 md:px-4"
-                >
+                </Button>
+
+                <Button onClick={limpiarCarrito} className="w-full">
                   Limpiar Carrito
-                </button>
+                </Button>
               </div>
             </div>
           )}

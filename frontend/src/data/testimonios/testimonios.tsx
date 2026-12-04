@@ -29,7 +29,7 @@ Y, aparte de todo ello, tus acertadas lecturas de cartas para orientarme por el 
         rol:'EEUU'
     },
     {
-        nombre: 'Ana Quiñones.',
+        nombre: 'Ana Quiñones',
         contenido: `En noviembre de 2024 descubrí el péndulo hebreo. Luego que mi mamá fuera diagnosticada de una enfermedad rara y tras verla poco a poco perder todas sus facultades, surgieron en mí muchas preguntas. Los conocimientos y la escucha de Dahiana como psicóloga, además de su energía en el tratamiento del péndulo hebreo, me dieron muchas respuestas. Entender ciertos patrones de conducta que se repiten de padres a hijos, saber lo que debemos cambiar, aceptar los eventos que no podemos controlar para poder seguir adelante sin que nos pesen, trabajar en sí mismos, en nuestra energía.
         
 Hoy mi percepción de la vida y de los problemas es diferente y, aunque aún hay trabajo que hacer, ya puedo ver los resultados en las relaciones que tengo con las personas a mi alrededor. Por eso yo recomiendo el tratamiento del péndulo hebreo: a pesar de que puede parecer largo, es un proceso que cura de raíz.

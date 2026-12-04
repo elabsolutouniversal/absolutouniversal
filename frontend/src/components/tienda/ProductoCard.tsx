@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import { Button, SathyaPhoto, SathyaCard } from '@/components/sathya';
+import clsx from 'clsx';
 import { ShoppingCart, Star, Tag } from 'lucide-react';
 import { Producto } from '@/data/tienda/productos';
 import { useCarrito } from '@/contexts/CarritoContext';
@@ -35,109 +36,94 @@ export default function ProductoCard({ producto, onProductoAgregado }: ProductoC
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
+    <SathyaCard as="article" className="group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
       {/* Imagen del producto */}
-      <div className="relative h-48 overflow-hidden">
-        <Image 
-          src={producto.imagen} 
+      <div className="relative mx-3 mt-3 h-52">
+        <SathyaPhoto
+          src={producto.imagen}
           alt={producto.nombre}
-          fill
-          className="object-cover transition-transform duration-300 hover:scale-105"
+          focalPoint="50% 50%"
+          smallLotus
+          imageClassName="transition-transform duration-300 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        
+
         {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-2">
+        <div className="absolute left-3 top-3 flex flex-col gap-2">
           {producto.destacado && (
-            <div className="bg-yellow-400 text-yellow-900 px-2 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
-              <Star className="w-3 h-3" />
+            <span className="flex items-center gap-1 rounded-full border border-gold-light bg-gradient-to-b from-[#FAE8B0] to-gold px-2 py-0.5 text-xs font-semibold text-ink">
+              <Star className="h-3 w-3" aria-hidden="true" />
               Destacado
-            </div>
+            </span>
           )}
           {producto.precioOriginal && (
-            <div className="bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
-              -{calcularDescuento()}%
-            </div>
+            <span className="rounded-full bg-amethyst px-2 py-0.5 text-xs font-semibold text-cream">-{calcularDescuento()}%</span>
           )}
         </div>
 
         {/* Stock */}
-        <div className="absolute top-3 right-3">
-          <div className={`px-2 py-1 rounded-full text-xs font-semibold ${
-            producto.stock > 5 ? 'bg-green-500 text-white' : 
-            producto.stock > 0 ? 'bg-yellow-500 text-white' : 'bg-red-500 text-white'
-          }`}>
-            {producto.stock > 5 ? 'En Stock' : 
-             producto.stock > 0 ? `Solo ${producto.stock}` : 'Agotado'}
-          </div>
+        <div className="absolute right-3 top-3">
+          <span
+            className={clsx(
+              'rounded-full px-2 py-0.5 text-xs font-semibold',
+              producto.stock > 5
+                ? 'bg-[#2F6B4F] text-white'
+                : producto.stock > 0
+                  ? 'bg-[#8A6420] text-white'
+                  : 'bg-[#8B2E3B] text-white'
+            )}
+          >
+            {producto.stock > 5 ? 'En Stock' : producto.stock > 0 ? `Solo ${producto.stock}` : 'Agotado'}
+          </span>
         </div>
       </div>
 
       {/* Contenido */}
-      <div className="p-4">
+      <div className="flex flex-1 flex-col p-5">
         {/* Categoría */}
-        <div className="flex items-center gap-2 mb-2">
-          <Tag className="w-4 h-4 text-brand-medium" />
-          <span className="text-sm text-brand-medium font-medium capitalize">
-            {producto.categoria}
-          </span>
+        <div className="mb-2 flex items-center gap-2">
+          <Tag className="h-4 w-4 text-amethyst" aria-hidden="true" />
+          <span className="text-sm font-semibold capitalize text-amethyst">{producto.categoria}</span>
         </div>
 
         {/* Nombre del producto */}
-        <h3 className="text-lg font-lora-semibold text-brand-dark mb-2 line-clamp-2">
-          {producto.nombre}
-        </h3>
+        <h3 className="mb-2 line-clamp-2 font-display text-lg leading-snug text-ink">{producto.nombre}</h3>
 
         {/* Descripción */}
-        <p className="text-brand-medium text-sm mb-3 line-clamp-2">
-          {producto.descripcion}
-        </p>
+        <p className="mb-3 line-clamp-2 text-ink-soft">{producto.descripcion}</p>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-1 mb-3">
+        <div className="mb-4 flex flex-wrap gap-1">
           {producto.tags.slice(0, 3).map((tag, index) => (
-            <span 
-              key={index}
-              className="bg-yellow-100/70 text-brand-dark px-2 py-1 rounded-full text-xs"
-            >
+            <span key={index} className="rounded-full bg-lavender-soft/60 px-2 py-0.5 text-xs text-ink">
               {tag}
             </span>
           ))}
         </div>
 
         {/* Precio */}
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-2xl font-lora-bold-normal text-brand-dark">
-            {formatearPrecio(producto.precio)}
-          </span>
+        <div className="mb-4 mt-auto flex items-baseline gap-2">
+          <span className="font-display text-2xl text-amethyst">{formatearPrecio(producto.precio)}</span>
           {producto.precioOriginal && (
-            <span className="text-lg text-gray-400 line-through">
-              {formatearPrecio(producto.precioOriginal)}
-            </span>
+            <span className="text-lg text-ink-soft/70 line-through">{formatearPrecio(producto.precioOriginal)}</span>
           )}
         </div>
 
         {/* Botón de agregar al carrito */}
-        <button
+        <Button
           onClick={handleAgregarProducto}
           disabled={producto.stock === 0}
-          className="btn-gold w-full flex items-center justify-center gap-2 py-3 px-4"
+          className="w-full"
+          icon={<ShoppingCart className="h-5 w-5" aria-hidden="true" />}
         >
-          <ShoppingCart className="w-5 h-5" />
-          {producto.stock === 0 ? 'Agotado' : 
-           cantidadEnCarrito > 0 ? `Agregado (${cantidadEnCarrito})` : 'Agregar al Carrito'}
-        </button>
+          {producto.stock === 0 ? 'Agotado' : cantidadEnCarrito > 0 ? `Agregado (${cantidadEnCarrito})` : 'Agregar al Carrito'}
+        </Button>
 
         {/* Indicador de cantidad en carrito */}
         {cantidadEnCarrito > 0 && (
-          <div className="mt-2 text-center">
-            <span className="text-sm text-brand-medium font-medium">
-              {cantidadEnCarrito} en tu carrito
-            </span>
-          </div>
+          <p className="mt-2 text-center text-sm font-semibold text-amethyst">{cantidadEnCarrito} en tu carrito</p>
         )}
       </div>
-    </div>
+    </SathyaCard>
   );
 }
-

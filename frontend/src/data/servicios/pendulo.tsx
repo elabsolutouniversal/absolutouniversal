@@ -32,6 +32,12 @@ export interface GalleryImage {
   alt: string;
   title: string;
   description?: string;
+  /** Punto focal (dónde está la cara), "x% y%" de la foto original: va a object-position */
+  focalPoint?: string;
+  /** Zoom (≥ 1) con origen en la cara, para acercarla al centro del recuadro */
+  zoom?: number;
+  /** Loto en la base: centrado, o en una esquina si la persona está abajo */
+  lotus?: 'center' | 'left' | 'right';
 }
 
 export interface GalleryData {
@@ -107,6 +113,8 @@ export const galleryData: GalleryData = {
       id: "pendulo-hebreo-1",
       url: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753154206/pendulo-hebreo-1_n1lavx.jpg",
       alt: "Péndulo Hebreo - Sesión de Terapia",
+      // sin cara: el foco es la mano con el péndulo
+      focalPoint: "55% 45%",
       title: "Péndulo Hebreo",
       description: "Técnica avanzada de radiestesia para equilibrar todos los niveles del ser humano"
     },
@@ -114,6 +122,8 @@ export const galleryData: GalleryData = {
       id: "terapia-integrativa-1",
       url: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753153757/terapia-integrativa-holistica_czqzhs.jpg",
       alt: "Terapia Integrativa Holística",
+      focalPoint: "77% 34%",
+      zoom: 1.15,
       title: "Terapia Integrativa",
       description: "Enfoque holístico que combina múltiples técnicas de sanación"
     },
@@ -121,6 +131,8 @@ export const galleryData: GalleryData = {
       id: "terapia-integrativa-34",
       url: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442586/IMG_3680_klmwz2.jpg",
       alt: "Sesión Holística",
+      focalPoint: "50% 63%",
+      zoom: 1.35,
       title: "Sesión Holística",
       description: "Ambiente tranquilo y armonioso para la sanación integral"
     },
@@ -128,6 +140,8 @@ export const galleryData: GalleryData = {
       id: "terapia-integrativa-42",
       url: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1754076008/IMG_3626_xznh7g.jpg",
       alt: "Sanación Energética",
+      focalPoint: "62% 37%",
+      zoom: 1.1,
       title: "Sanación Energética",
       description: "Equilibrio y restauración del campo energético"
     },
@@ -135,8 +149,55 @@ export const galleryData: GalleryData = {
       id: "terapia-integrativa-52",
       url: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442587/IMG_3724_bpugkm.jpg",
       alt: "Conexión Espiritual",
+      focalPoint: "62% 56%",
+      zoom: 1.35,
+      lotus: "left",
       title: "Conexión Espiritual",
       description: "Armonización de cuerpo, mente y espíritu"
     }
   ]
+};
+
+/**
+ * "La Terapia en Acción" (Péndulo Hebreo): 3 fotos de sesión con título y texto corto.
+ * También se muestran en /fotos, en la categoría "Péndulo Hebreo".
+ * Las fotos ya tienen tonos morados: van sin overlay lila (ver TerapiaEnAccion).
+ */
+export const terapiaEnAccion: GalleryData = {
+  title: "La Terapia en Acción",
+  subtitle: "Así trabajamos en cada sesión de Péndulo Hebreo",
+  images: [
+    {
+      id: "pendulo-programacion-si-no",
+      url: "/images/pendulo-programacion-si-no.jpeg",
+      alt: "Programación del péndulo con tabla de sí y no",
+      title: "Programación del péndulo",
+      // TODO: confirmar el texto con la clienta
+      description: "Antes de iniciar, se calibra el péndulo para obtener respuestas claras de sí y no.",
+      focalPoint: "50% 55%",
+      // centrado taparía la tabla de sí/no
+      lotus: "right",
+    },
+    {
+      id: "pendulo-hebreo-mapa-corporal",
+      url: "/images/pendulo-hebreo-mapa-corporal.jpeg",
+      alt: "Péndulo hebreo sobre el mapa del cuerpo humano",
+      title: "Tratamiento con Péndulo Hebreo",
+      // TODO: confirmar el texto con la clienta
+      description: "El péndulo hebreo se trabaja sobre el mapa del cuerpo para limpiar y equilibrar cada zona.",
+      // foto horizontal recortada a 4:5: el péndulo está un poco a la derecha del centro
+      focalPoint: "54% 35%",
+      lotus: "left",
+    },
+    {
+      id: "pendulo-tabla-arcangeles-cristales",
+      url: "/images/pendulo-tabla-arcangeles-cristales.jpeg",
+      alt: "Péndulo sobre tabla de arcángeles y cristales",
+      title: "Tabla de Arcángeles y Cristales",
+      // TODO: confirmar el texto con la clienta
+      description: "Se identifican las energías, cristales y arcángeles que acompañan tu proceso de sanación.",
+      focalPoint: "55% 50%",
+      lotus: "right",
+    },
+  ],
 };

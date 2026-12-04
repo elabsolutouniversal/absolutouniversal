@@ -400,3 +400,20 @@ export const aboutData: AboutData = {
     author: "Lic. Nunash Dahiana Velásquez Guerrero"
   }
 };
+
+/**
+ * Encuadre de las fotos de Sobre mí (SathyaPhoto): punto focal = dónde está la cara ("x% y%" de la foto
+ * original), zoom opcional para acercarla al centro y posición del loto (en una esquina si la persona está abajo).
+ */
+export const aboutImageFocus: Record<
+  keyof AboutData['images'],
+  { focalPoint: string; zoom?: number; lotus?: 'center' | 'left' | 'right' }
+> = {
+  profile: { focalPoint: '50% 37%', zoom: 1.25 },
+  terapiaHolistica: { focalPoint: '47% 37%' },
+  workspace1: { focalPoint: '50% 37%' },
+  tarot: { focalPoint: '27% 33%', zoom: 1.15, lotus: 'right' },
+  workspace2: { focalPoint: '27% 33%', zoom: 1.15, lotus: 'right' },
+  // la persona está abajo a la derecha: zoom para subirla y loto a la izquierda
+  especializaciones: { focalPoint: '66% 62%', zoom: 1.3, lotus: 'left' },
+};

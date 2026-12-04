@@ -1,0 +1,688 @@
+/* ---------- Tokens de color SATHYA ----------
+   Marfil CLARO de todo el sitio (casi blanco cálido, sin beige, rosado ni amarillo) y tinta de texto.
+   Tailwind los usa vía @theme (globals.css): bg-ivory = --ivory-light, bg-cream = --ivory-light-2,
+   text-ink / text-ink-soft = --ink / --ink-soft (las tarjetas claras los redefinen a morado). */
+:root {
+  --ivory-light: #FFFDF9;
+  --ivory-light-2: #FBF7F1;
+  --ink: #2A1240;
+  --ink-soft: #4E3F5E;
+}
+
+/* ===========================================================
+   SISTEMA DE DISEÑO SATHYA
+   Tokens de color y fuentes: ver @theme en app/globals.css
+   (plum-*, amethyst, lavender, cream, ivory, gold*, ink*,
+   font-display / font-accent / font-body).
+   Todo bloque del nuevo diseño va dentro de un contenedor `.sathya`,
+   que anula la cursiva global heredada del diseño anterior.
+   =========================================================== */
+@layer base {
+  .sathya,
+  .sathya * {
+    font-style: normal;
+  }
+
+  .sathya {
+    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .sathya :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  /* scroll-padding = altura del header fijo: las anclas (#paquete-integral-premium…) no quedan tapadas */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 68px;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 76px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Texto dorado en degradado (títulos grandes) ---------- */
+  .text-gold-gradient {
+    background-image: linear-gradient(180deg, #FCEBB8 0%, #F3D68A 32%, #DDB466 62%, #C9963F 82%, #E9C878 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    /* espacio para tildes y descendentes, que el recorte del fondo cortaría */
+    padding-block: 0.08em;
+  }
+
+  /* Variante para fondos claros (más profunda, contraste AA sobre crema) */
+  .text-gold-deep {
+    background-image: linear-gradient(180deg, #A87A2E 0%, #7A5418 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Relleno superior = alto del header fijo (68px móvil, 76px desde sm), para la primera sección */
+  .pt-header {
+    padding-top: 68px;
+  }
+
+  @media (min-width: 640px) {
+    .pt-header {
+      padding-top: 76px;
+    }
+  }
+
+  /* ---------- Fondos ---------- */
+  /* Fondo oscuro: negro (#000 → #07040B). El lila nunca es parejo: solo destellos pequeños en las
+     esquinas; el humo, el resplandor detrás de las fotos y los trazos dorados son elementos aparte. */
+  .bg-cosmic {
+    background-color: #000;
+    background-image:
+      radial-gradient(ellipse 26% 28% at 0% 0%, rgba(123, 75, 183, 0.14), transparent 70%),
+      radial-gradient(ellipse 26% 30% at 100% 100%, rgba(123, 75, 183, 0.14), transparent 70%),
+      linear-gradient(180deg, #000 0%, #07040B 50%, #000 100%);
+  }
+
+  /* Fondo de sección claro: marfil claro uniforme, con un degradado muy suave */
+  .bg-cream-paper {
+    background-color: var(--ivory-light);
+    background-image: linear-gradient(180deg, var(--ivory-light) 0%, var(--ivory-light-2) 100%);
+  }
+
+  /* Partículas doradas (solo CSS, sin imágenes) */
+  .gold-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.8;
+  }
+
+  .gold-particles::before,
+  .gold-particles::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+  }
+
+  .gold-particles::before {
+    background-image:
+      radial-gradient(1.5px 1.5px at 24px 36px, rgba(243, 214, 138, 0.9), transparent),
+      radial-gradient(1px 1px at 132px 84px, rgba(243, 214, 138, 0.7), transparent),
+      radial-gradient(2px 2px at 210px 160px, rgba(252, 235, 184, 0.85), transparent),
+      radial-gradient(1px 1px at 76px 190px, rgba(201, 179, 230, 0.8), transparent),
+      radial-gradient(1.5px 1.5px at 180px 20px, rgba(243, 214, 138, 0.6), transparent);
+    background-size: 260px 220px;
+    animation: sathya-twinkle 5s ease-in-out infinite alternate;
+  }
+
+  .gold-particles::after {
+    background-image:
+      radial-gradient(1px 1px at 60px 60px, rgba(252, 235, 184, 0.8), transparent),
+      radial-gradient(2px 2px at 300px 140px, rgba(243, 214, 138, 0.7), transparent),
+      radial-gradient(1px 1px at 170px 250px, rgba(243, 214, 138, 0.9), transparent),
+      radial-gradient(1.5px 1.5px at 350px 40px, rgba(201, 179, 230, 0.7), transparent);
+    background-size: 380px 300px;
+    animation: sathya-twinkle 7s ease-in-out 1.5s infinite alternate;
+  }
+
+  /* ---------- Tarjeta clara del sistema (SathyaCard) ----------
+     UN solo formato para todas las tarjetas claras (el de "Nuestros Servicios" del home):
+     marfil claro #FFFDF9 → #FBF7F1, marco dorado de 2 px con degradado brillante y glow tenue hacia adentro.
+     Dentro, los textos "ink" pasan a morado: títulos #5A2A6B y textos #6B4A70.
+     isolation: isolate → los lotos internos (z-index negativo) quedan sobre el fondo y DEBAJO del texto. */
+  .card-sathya,
+  .card-gold,
+  .card-pearl {
+    --ink: #5A2A6B;
+    --ink-soft: #6B4A70;
+    isolation: isolate;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, var(--ivory-light) 0%, var(--ivory-light-2) 100%) padding-box,
+      linear-gradient(135deg, #B8893A 0%, #F3D68A 50%, #B8893A 100%) border-box;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 244, 214, 0.75),
+      inset 0 0 16px rgba(232, 196, 120, 0.3),
+      0 10px 26px -14px rgba(90, 42, 107, 0.28);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+
+  /* Tarjetas que son enlace: hover sutil (elevación y brillo del marco) */
+  a.card-sathya:hover,
+  a.card-sathya:focus-visible,
+  .card-pearl:hover,
+  .card-pearl:focus-visible {
+    transform: translateY(-3px);
+    background:
+      linear-gradient(180deg, #FFFFFF 0%, var(--ivory-light) 100%) padding-box,
+      linear-gradient(135deg, #D4A84F 0%, #FFE6A6 50%, #D4A84F 100%) border-box;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 244, 214, 0.85),
+      inset 0 0 20px rgba(232, 196, 120, 0.4),
+      0 0 16px -2px rgba(243, 214, 138, 0.65),
+      0 14px 30px -12px rgba(90, 42, 107, 0.3);
+  }
+
+  /* ---------- Fotos SATHYA (SathyaPhoto) ----------
+     Difuminado SUTIL: la foto se ve al 100 % en casi todo su interior y solo se desvanece en una franja
+     fina del borde, igual en los 4 lados. Dos linear-gradient (horizontal y vertical) en intersección
+     (mask-composite: intersect / -webkit-mask-composite: source-in) dan un borde suave y parejo.
+     Ancho de la franja: --photo-fade (por defecto 12 px en móvil y 20 px desde sm; el hero usa más). */
+  .photo-fade,
+  .photo-fade-arch {
+    --pf: var(--photo-fade, 12px);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 var(--pf), #000 calc(100% - var(--pf)), transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  @media (min-width: 640px) {
+    .photo-fade,
+    .photo-fade-arch {
+      --pf: var(--photo-fade, 20px);
+    }
+  }
+
+  /* Hero del home (excluido del difuminado sutil): óvalo radial centrado en la persona + base fundida,
+     que oculta el fondo del cuarto en los bordes sin borrar la cara ni las manos */
+  .photo-fade-hero {
+    -webkit-mask-image:
+      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 46% 52% at 50% 46%, #000 48%, transparent 100%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Perfil circular: franja fina en el borde del círculo */
+  .photo-fade-circle {
+    --pf: var(--photo-fade, 12px);
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 calc(100% - var(--pf)), transparent 100%);
+    mask-image: radial-gradient(circle closest-side, #000 calc(100% - var(--pf)), transparent 100%);
+  }
+
+  @media (min-width: 640px) {
+    .photo-fade-circle {
+      --pf: var(--photo-fade, 18px);
+    }
+  }
+
+  /* Hero con PNG recortado: solo se funde la base */
+  .photo-fade-base {
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+
+  /* Marco dorado de las fotos (todas menos el hero): va POR FUERA de la foto, separado --frame-gap (7 px).
+     - ::before: línea de 2 px con degradado brillante; la máscara deja hueco el interior.
+     - ::after: segunda línea fina interior (1 px, 50 %), como en las tarjetas.
+     - box-shadow: glow dorado suave + sombra lila muy tenue (no la recorta ninguna máscara). */
+  .photo-frame {
+    position: absolute;
+    pointer-events: none;
+    box-shadow:
+      0 0 14px -3px rgba(243, 214, 138, 0.6),
+      0 8px 24px rgba(120, 80, 170, 0.15);
+  }
+
+  .photo-frame::before,
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+  }
+
+  .photo-frame::before {
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, #B8893A 0%, #F3D68A 50%, #B8893A 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .photo-frame::after {
+    inset: 4px;
+    border: 1px solid rgba(201, 150, 63, 0.5);
+  }
+
+  /* Miniaturas (carrito): marco de 1.5 px pegado a la foto, sin la línea interior */
+  .photo-frame-compact::before {
+    padding: 1.5px;
+  }
+
+  .photo-frame-compact::after {
+    display: none;
+  }
+
+  /* Overlay lila suave: solo armoniza los colores, sin cambiar piel ni ropa */
+  .photo-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(160deg, #B98AD6 0%, #5A2A6E 100%);
+    mix-blend-mode: soft-light;
+    opacity: 0.12;
+  }
+
+  /* Resplandor lila detrás de los lotos de las tarjetas */
+  .lotus-glow {
+    background: radial-gradient(closest-side, rgba(185, 138, 214, 0.4), rgba(185, 138, 214, 0) 100%);
+    filter: blur(6px);
+  }
+
+  /* Destellos morado-lila alrededor de los lotos: parpadeo lento */
+  .lotus-spark {
+    color: #B98AD6;
+    filter: drop-shadow(0 0 3px rgba(185, 138, 214, 0.9)) drop-shadow(0 0 6px rgba(201, 164, 230, 0.6));
+    animation: lotus-twinkle 3.6s ease-in-out infinite;
+  }
+
+  /* Destellos dorados (alternan con los morados) */
+  .lotus-spark-gold {
+    color: #E9C46A;
+    filter: drop-shadow(0 0 3px rgba(243, 214, 138, 0.95)) drop-shadow(0 0 6px rgba(201, 150, 63, 0.55));
+  }
+
+  @keyframes lotus-twinkle {
+    0%, 100% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  /* Círculo del ícono: ciruela muy oscuro, aro dorado de 2px con brillo y glow interior sutil */
+  .icon-orb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 50% 45%, #5A2A6E 0%, #3A1648 55%, #2A0F35 100%) padding-box,
+      linear-gradient(145deg, #FCEBB8 0%, #C9963F 45%, #F3D68A 70%, #B8893A 100%) border-box;
+    box-shadow:
+      inset 0 0 14px rgba(243, 214, 138, 0.3),
+      0 0 0 1px rgba(255, 240, 200, 0.4),
+      0 0 18px 2px rgba(243, 214, 138, 0.42),
+      0 6px 14px -6px rgba(42, 15, 53, 0.55);
+  }
+
+  .card-gold-dark {
+    border: 1px solid transparent;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(160deg, rgba(64, 28, 96, 0.92) 0%, rgba(30, 12, 52, 0.95) 100%) padding-box,
+      linear-gradient(140deg, #F3D68A 0%, #C9963F 45%, #F3D68A 100%) border-box;
+    box-shadow:
+      0 0 24px -6px rgba(243, 214, 138, 0.25),
+      0 24px 40px -24px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ---------- Sección "Paquete Integral Premium" del home y su banda de cierre ----------
+     Base casi negra con nebulosas moradas difuminadas, más intensas detrás de las tarjetas y a los lados */
+  .bg-premium {
+    background-color: #05030A;
+    background-image:
+      radial-gradient(ellipse 34% 42% at 4% 52%, rgba(90, 42, 138, 0.45), transparent 70%),
+      radial-gradient(ellipse 34% 42% at 96% 48%, rgba(90, 42, 138, 0.45), transparent 70%),
+      radial-gradient(ellipse 52% 30% at 50% 50%, rgba(123, 75, 183, 0.32), transparent 72%),
+      radial-gradient(ellipse 26% 22% at 26% 18%, rgba(123, 75, 183, 0.25), transparent 70%),
+      radial-gradient(ellipse 26% 24% at 78% 86%, rgba(90, 42, 138, 0.32), transparent 70%);
+  }
+
+  /* Tarjeta de etapa: fondo morado de siempre + marco dorado brillante de 2 px, glow y línea fina interior */
+  .card-stage {
+    border: 2px solid transparent;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(160deg, rgba(64, 28, 96, 0.94) 0%, rgba(30, 12, 52, 0.96) 100%) padding-box,
+      linear-gradient(135deg, #B8893A 0%, #F3D68A 50%, #B8893A 100%) border-box;
+    box-shadow:
+      0 0 22px -4px rgba(243, 214, 138, 0.5),
+      0 22px 40px -22px rgba(0, 0, 0, 0.75);
+  }
+
+  .card-stage::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(243, 214, 138, 0.45);
+    border-radius: calc(1.25rem - 6px);
+    pointer-events: none;
+  }
+
+  /* Etiqueta dorada brillante (formato de los botones dorados, sin ser clickeable): "ETAPA 1/2/3" */
+  .pill-gold {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #FCEBB8;
+    border-radius: 9999px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 52%),
+      linear-gradient(90deg, #C9963F 0%, #F3D68A 50%, #C9963F 100%);
+    color: #2A1240;
+    font-family: var(--font-cinzel), 'Cinzel', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 0 16px -2px rgba(243, 214, 138, 0.7),
+      0 4px 10px -4px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Barra de confianza: franja marfil claro con líneas doradas finas arriba y abajo */
+  .trust-strip {
+    position: relative;
+    background-color: var(--ivory-light);
+  }
+
+  .trust-strip::before,
+  .trust-strip::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #C9963F 18%, #F3D68A 50%, #C9963F 82%, transparent 100%);
+  }
+
+  .trust-strip::before {
+    top: 0;
+  }
+
+  .trust-strip::after {
+    bottom: 0;
+  }
+
+  /* Marco con filo dorado para fotos */
+  .frame-gold {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background-color: #2A1240;
+    box-shadow:
+      0 0 0 1px #C9963F,
+      0 0 0 5px rgba(201, 150, 63, 0.15),
+      0 22px 40px -24px rgba(42, 18, 64, 0.65);
+  }
+
+  /* ---------- Campos de formulario ---------- */
+  .input-sathya {
+    width: 100%;
+    border: 1px solid rgba(201, 150, 63, 0.55);
+    border-radius: 0.875rem;
+    background-color: #FFFDF9;
+    padding: 0.75rem 1rem;
+    color: #2A1240;
+    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
+    font-size: 1.0625rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input-sathya::placeholder {
+    color: #8A7D99;
+  }
+
+  .input-sathya:focus {
+    outline: none;
+    border-color: #C9963F;
+    box-shadow: 0 0 0 3px rgba(243, 214, 138, 0.45);
+  }
+
+  /* ---------- Botón del sistema SATHYA (componente Button) ----------
+     UN solo formato para todo el sitio (el de "PAQUETE INTEGRAL PREMIUM"): pill dorado con degradado
+     brillante (#C9963F → #F3D68A → #C9963F), reflejo de luz arriba, borde dorado claro y glow exterior.
+     Texto en Cinzel, mayúsculas espaciadas, ciruela #2A1240 (contraste ≥ 6.3:1 incluso sobre #C9963F).
+     Tamaños: sm · md (por defecto) · lg · xl (.btn-premium, el encabezado grande). */
+  .btn-sathya,
+  .btn-sathya-outline,
+  .btn-premium {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    max-width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 0.75rem 1.6rem;
+    border: 1px solid #FCEBB8;
+    border-radius: 9999px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 52%),
+      linear-gradient(90deg, #C9963F 0%, #F3D68A 50%, #C9963F 100%);
+    color: #2A1240;
+    font-family: var(--font-cinzel), 'Cinzel', Georgia, serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.35),
+      0 0 0 3px rgba(243, 214, 138, 0.1),
+      0 0 22px -4px rgba(243, 214, 138, 0.6),
+      0 8px 20px -10px rgba(42, 18, 64, 0.55);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  }
+
+  /* Destello que recorre el botón al pasar el cursor */
+  .btn-sathya::after,
+  .btn-sathya-outline::after,
+  .btn-premium::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s ease;
+  }
+
+  .btn-sathya:hover,
+  .btn-sathya-outline:hover,
+  .btn-premium:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.3),
+      0 0 0 4px rgba(243, 214, 138, 0.16),
+      0 0 34px -2px rgba(243, 214, 138, 0.8),
+      0 12px 26px -10px rgba(42, 18, 64, 0.6);
+  }
+
+  .btn-sathya:hover::after,
+  .btn-sathya-outline:hover::after,
+  .btn-premium:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-sathya:focus-visible,
+  .btn-sathya-outline:focus-visible,
+  .btn-premium:focus-visible {
+    outline: 2px solid #2A1240;
+    outline-offset: 3px;
+    box-shadow:
+      0 0 0 5px #F3D68A,
+      0 0 26px -2px rgba(243, 214, 138, 0.8);
+  }
+
+  .btn-sathya:disabled {
+    cursor: not-allowed;
+    filter: saturate(0.6);
+    opacity: 0.6;
+    transform: none;
+  }
+
+  .btn-sathya svg,
+  .btn-premium svg {
+    flex-shrink: 0;
+  }
+
+  .btn-sathya-sm {
+    gap: 0.4rem;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+  }
+
+  .btn-sathya-lg {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+
+  /* xl: "PAQUETE INTEGRAL PREMIUM" (encabezado de la sección del método) */
+  .btn-premium {
+    padding: 0.9rem 1.5rem;
+    font-size: 1.05rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.35),
+      0 0 0 4px rgba(243, 214, 138, 0.12),
+      0 0 28px -2px rgba(243, 214, 138, 0.55),
+      0 10px 24px -8px rgba(0, 0, 0, 0.6);
+  }
+
+  @media (min-width: 640px) {
+    .btn-sathya-lg {
+      font-size: 1.08rem;
+    }
+
+    .btn-premium {
+      padding: 1.05rem 2.6rem;
+      font-size: 1.55rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .btn-premium {
+      padding: 1.15rem 3.2rem;
+      font-size: 1.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-sathya,
+    .btn-sathya-outline,
+    .btn-premium,
+    .btn-sathya::after,
+    .btn-sathya-outline::after,
+    .btn-premium::after {
+      transition: none;
+    }
+
+    .btn-sathya:hover,
+    .btn-sathya-outline:hover,
+    .btn-premium:hover {
+      transform: none;
+    }
+
+    .btn-sathya:hover::after,
+    .btn-sathya-outline:hover::after,
+    .btn-premium:hover::after {
+      transform: translateX(-120%);
+    }
+  }
+
+  /* ---------- Entrada al hacer scroll (componente Reveal) ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 24px));
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Animaciones decorativas ---------- */
+  .animate-sathya-glow {
+    animation: sathya-glow 6s ease-in-out infinite;
+  }
+
+  .animate-sathya-spin {
+    animation: sathya-spin 160s linear infinite;
+  }
+
+  .animate-sathya-twinkle {
+    animation: sathya-twinkle 2.6s ease-in-out infinite alternate;
+  }
+
+  .animate-sathya-float {
+    animation: sathya-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes sathya-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes sathya-glow {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes sathya-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sathya-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sathya *,
+  .sathya *::before,
+  .sathya *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .lotus-spark {
+    animation: none !important;
+  }
+
+  /* Reveal: sin desplazamiento, solo aparece */
+  .reveal {
+    transform: none !important;
+  }
+}

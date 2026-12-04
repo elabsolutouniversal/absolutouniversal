@@ -1,45 +1,33 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import { Button, SathyaPhoto, SathyaCard } from '@/components/sathya';
+import type { Servicio } from '@/data/servicios/servicios';
 
-interface ServicioCardProps {
-  title: string;
-  slug: string;
-  image: string;
-  description: string;
-}
+type ServicioCardProps = Servicio;
 
-export default function ServicioCard({ title, slug, image, description }: ServicioCardProps) {
+export default function ServicioCard({ title, slug, image, focalPoint, zoom, lotus, description }: ServicioCardProps) {
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-brand-light/20">
+    <SathyaCard as="article" className="group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(91,42,134,0.55)]">
       {/* Imagen */}
-      <div className="relative h-48 w-full">
-        <Image
+      <div className="relative mx-3 mt-3 aspect-[4/3]">
+        <SathyaPhoto
           src={image}
           alt={title}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          focalPoint={focalPoint}
+          zoom={zoom}
+          lotus={lotus}
+          imageClassName="transition-transform duration-700 group-hover:scale-105"
+          // con zoom se pide una imagen más grande para que la cara siga nítida
+          sizes="(max-width: 640px) 150vw, (max-width: 1200px) 75vw, 50vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
       </div>
 
       {/* Contenido */}
-      <div className="p-6">
-        <h3 className="text-xl font-lora-semibold text-brand-dark mb-3 leading-tight">
-          {title}
-        </h3>
-        <p className="font-lora text-brand-medium mb-4 text-sm leading-relaxed line-clamp-3">
-          {description}
-        </p>
-        
-        {/* Botón */}
-        <Link
-          href={`/servicios/${slug}`}
-          className="btn-gold inline-block w-full text-center py-3 px-4"
-        >
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h3 className="mb-3 font-display text-xl leading-snug text-ink sm:text-2xl">{title}</h3>
+        <p className="mb-6 line-clamp-3 text-[1.05rem] leading-relaxed text-ink-soft">{description}</p>
+        <Button href={`/servicios/${slug}`} arrow className="mt-auto w-full">
           Conocer más
-        </Link>
+        </Button>
       </div>
-    </div>
+    </SathyaCard>
   );
 }

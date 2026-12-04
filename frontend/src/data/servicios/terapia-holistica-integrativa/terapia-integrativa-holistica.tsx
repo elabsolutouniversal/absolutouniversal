@@ -89,7 +89,7 @@ export const sesiones: SesionTerapiaIntegrativa[] = [
   {
     numero: '6',
     titulo: 'Etapa 2: Tratamiento Personalizado',
-    descripcion: 'El tratamiento personalizado, esta orientado a tratar temas especificos y/o situaciones de forma individual para cada persona,ya sea un problema de salud, fisico emocional o espiritual o algun desafio de vida, asi como algùn problema especifico a nivel personal , economico y/o espiritual.',
+    descripcion: 'El tratamiento personalizado, esta orientado a tratar temas específicos y/o situaciones de forma individual para cada persona,ya sea un problema de salud, físico emocional o espiritual o algún desafio de vida, asi como algún problema específico a nivel personal , económico y/o espiritual.',
     color: 'bg-gradient-to-r from-amber-100 to-orange-100',
     duracion: '1 hora',
     frecuencia: '',
@@ -221,7 +221,7 @@ export const sesiones5Pasos = [
     icon: SunDim,      // 🔹 CAMBIO: era Shield → ahora SunDim (ideal para aura/energía)
     color: "from-yellow-400 to-orange-400",
     puntos: [
-      "Reparacion de grietas y Sellado de tu campo áurico",
+      "Reparación de grietas y Sellado de tu campo áurico",
       "Fortalecimiento de tu protección energética natural",
       "Prevención de futuras fugas energéticas",
       "Técnicas de autoprotección energética"

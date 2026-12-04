@@ -1,21 +1,18 @@
 // app/(website)/servicios/[slug]/page.tsx
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import PenduloHebreo from '@/components/servicios/pendulo/PenduloHebreo';
-import PsicoEducacion from '@/components/servicios/psicoEducacion/PsicoEducacion';
+import { galleryData, penduloData } from '@/data/servicios/pendulo';
+import { servicios } from '@/data/servicios/servicios';
 import TarotPredictivo from '@/components/servicios/tarotPredictivo/TarotPredictivo';
 import TerapiaIntegrativaHolistica from '@/components/servicios/terapia-integrativa-holistica/TerapiaIntegrativa-Holistica';
 import TarotAkashico from '@/components/servicios/tarotAkashico/TarotAkashico';
-import MetodoSathya from '@/components/servicios/metodoSathya/MetodoSathya';
-// import LecturaRegistrosAkashicos from '@/components/servicios/lecturaRegistrosAkashicos/LecturaRegistrosAkashicos';
 
 const componentBySlug: Record<string, React.ComponentType> = {
   'sanacion-integrativa-holistica': TerapiaIntegrativaHolistica,
   'tarot-predictivo': TarotPredictivo,
-  'psicoeducacion-consciente': PsicoEducacion,
-  'metodoSathya': MetodoSathya,
   'pendulo-hebreo': PenduloHebreo,
   'tarot-akashico': TarotAkashico,
-  // 'lectura-registros-akashicos': LecturaRegistrosAkashicos,
 };
 
 // Si quieres SSG para estos slugs
@@ -28,6 +25,45 @@ export const dynamicParams = false; // o true si quieres permitir otros slugs
 
 type Params = { slug: string };
 
+// Metadata propia por subpágina (las que no figuran heredan la metadata general del sitio)
+const PENDULO_TITLE = 'Terapia con Péndulo Hebreo | El Absoluto Universal';
+const TAROT_TITLE = 'Tarot Arquetipal - Predictivo Terapéutico | El Absoluto Universal';
+const TAROT_DESCRIPTION =
+  'Tarot Arquetipal - Predictivo Terapéutico: el Tarot no dicta tu destino, te muestra cómo estás creándolo, para que puedas transformarlo. Sesiones para orientación, toma de decisiones y guía espiritual.';
+const tarotService = servicios.find((s) => s.slug === 'tarot-predictivo');
+
+const metadataBySlug: Partial<Record<string, Metadata>> = {
+  'tarot-predictivo': {
+    title: TAROT_TITLE,
+    description: TAROT_DESCRIPTION,
+    alternates: { canonical: '/servicios/tarot-predictivo' },
+    openGraph: {
+      title: TAROT_TITLE,
+      description: TAROT_DESCRIPTION,
+      url: 'https://www.absolutouniversal.com/servicios/tarot-predictivo',
+      siteName: 'El Absoluto Universal',
+      ...(tarotService && { images: [{ url: tarotService.image, alt: tarotService.title }] }),
+    },
+  },
+  'pendulo-hebreo': {
+    title: PENDULO_TITLE,
+    description: penduloData.description,
+    alternates: { canonical: '/servicios/pendulo-hebreo' },
+    openGraph: {
+      title: PENDULO_TITLE,
+      description: penduloData.description,
+      url: 'https://www.absolutouniversal.com/servicios/pendulo-hebreo',
+      siteName: 'El Absoluto Universal',
+      images: [{ url: galleryData.images[0].url, alt: galleryData.images[0].alt }],
+    },
+  },
+};
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params;
+  return metadataBySlug[slug] ?? {};
+}
+
 export default async function ServicioIndividualPage({
   params,
 }: {
@@ -38,11 +74,10 @@ export default async function ServicioIndividualPage({
 
   if (!Componente) notFound();
 
+  // Cada subpágina ocupa todo el ancho con sus propias secciones del sistema SATHYA
   return (
-    <div className="bg-gradient-to-b from-stone-50 via-amber-50/40 to-orange-50/20 min-h-screen py-12 px-6">
-      <div className="max-w-6xl mx-auto">
-        <Componente />
-      </div>
+    <div className="sathya">
+      <Componente />
     </div>
   );
 }

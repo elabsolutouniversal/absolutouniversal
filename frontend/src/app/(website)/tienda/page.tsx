@@ -4,8 +4,10 @@ import { CarritoProvider } from '@/contexts/CarritoContext';
 
 export default function TiendaPage() {
   return (
-    <CarritoProvider>
-      <TiendaPrincipal />
-    </CarritoProvider>
+    <div className="sathya">
+      <CarritoProvider>
+        <TiendaPrincipal />
+      </CarritoProvider>
+    </div>
   );
 }
