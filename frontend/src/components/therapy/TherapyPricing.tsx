@@ -19,6 +19,10 @@ const formatPrice = (price: number, currency: string = "$ "): string => `${curre
 const calculateSavings = (originalPrice?: number, currentPrice?: number): number => (!originalPrice || !currentPrice || originalPrice <= currentPrice) ? 0 : originalPrice - currentPrice;
 const isValidTherapyCategory = (category: string): category is TherapyCategory => ['holistica', 'tarot', 'psico', 'pendulo'].includes(category);
 
+// Botones de las tarjetas de precio: tamaño sm a todo el ancho, con menos espaciado de letras para que
+// "Reservar Paquete Premium · $385" quepa en una línea (en móvil puede ir en dos, centrado)
+const PACKAGE_BUTTON_CLASS = 'mt-auto w-full !gap-1.5 !px-3 !tracking-[0.02em] sm:!text-[0.8rem]';
+
 const PACKAGE_ICON_PATHS: Record<string, string> = {
   'tarot-esencial': 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
   'tarot-profunda': 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
@@ -133,7 +137,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
 
         <div className="my-5 text-center">
           <div className="flex flex-wrap items-baseline justify-center gap-2">
-            {pkg.id === 'pendulo-hogar' && <span className="mr-1 text-xl font-semibold text-ink-soft">Desde</span>}
+            {pkg.isStartingPrice && <span className="mr-1 text-xl font-semibold text-ink-soft">Desde</span>}
             <span className="font-display text-4xl text-amethyst">{formatPrice(pkg.price)}</span>
             {pkg.pricePEN != null && (
               <span className="text-base text-ink-soft">dólares (S/. {pkg.pricePEN} soles)</span>
@@ -166,14 +170,15 @@ const PackageCard: React.FC<PackageCardProps> = ({
           <Button
             href={pkg.booking.whatsappUrl}
             external
+            size="sm"
             calendar
-            className="mt-auto w-full"
+            className={PACKAGE_BUTTON_CLASS}
             aria-label={`${pkg.booking.label} por WhatsApp (se abre en una pestaña nueva)`}
           >
             {pkg.booking.label}
           </Button>
         ) : (
-          <Button onClick={() => onSelect(pkg, therapyName, therapyId)} className="mt-auto w-full">
+          <Button size="sm" onClick={() => onSelect(pkg, therapyName, therapyId)} className={PACKAGE_BUTTON_CLASS}>
             Reservar ahora
           </Button>
         )}

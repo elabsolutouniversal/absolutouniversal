@@ -1,6 +1,7 @@
 // src/data/therapies.ts
 import type { TherapiesData } from '../../types/therapy.types';
 import { premiumPackage } from '@/data/paquetePremium';
+import { limpiezaEspacios } from '@/data/limpiezaEspacios';
 
 export const therapiesData: TherapiesData = {
   holistica: {
@@ -32,14 +33,15 @@ export const therapiesData: TherapiesData = {
         popular: true
       },
       {
+        // Nombre, precios y botón salen de data/limpiezaEspacios.ts (precio fijo, sin "Desde")
         id: 'pendulo-hogar',
-        name: "Limpieza Energética de Lugares, Negocios y Hogar",
+        name: limpiezaEspacios.name,
         description: "Tratamiento y limpieza energética de hogares y negocios",
-        price: 300,
-        originalPrice: 200,
+        price: limpiezaEspacios.priceUSD,
         currency: "$",
         currencyPEN: "S/ ",
-        pricePEN: 1000,
+        pricePEN: limpiezaEspacios.pricePEN,
+        booking: { label: limpiezaEspacios.buttonLabel, whatsappUrl: limpiezaEspacios.whatsappUrl },
         duration: "2 horas",
         popular: false,
         iconBgColor: 'bg-yellow-400',
