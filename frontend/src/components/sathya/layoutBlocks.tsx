@@ -69,9 +69,11 @@ type PageHeroProps = {
   /** Elemento visual a la derecha (p. ej. <SathyaPhoto variant="circle" />). Sin él, el hero va centrado. */
   aside?: React.ReactNode;
   className?: string;
+  /** Reemplaza el estilo del subtítulo (p. ej. un párrafo largo que necesita más legibilidad) */
+  subtitleClassName?: string;
 };
 
-export function PageHero({ title, eyebrow, subtitle, children, aside, className }: PageHeroProps) {
+export function PageHero({ title, eyebrow, subtitle, children, aside, className, subtitleClassName }: PageHeroProps) {
   return (
     <section className={clsx('bg-cosmic pt-header relative overflow-hidden', className)}>
       <GoldParticles />
@@ -92,7 +94,9 @@ export function PageHero({ title, eyebrow, subtitle, children, aside, className 
           </h1>
           <Divider size="lg" className={clsx('mt-4', aside && 'lg:justify-start')} />
           {subtitle && (
-            <div className="mt-5 font-accent text-xl italic leading-relaxed text-lavender-soft sm:text-2xl">{subtitle}</div>
+            <div className={clsx('mt-5', subtitleClassName ?? 'font-accent text-xl italic leading-relaxed text-lavender-soft sm:text-2xl')}>
+              {subtitle}
+            </div>
           )}
           {children && <div className="mt-8">{children}</div>}
         </Reveal>

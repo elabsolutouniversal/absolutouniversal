@@ -30,6 +30,8 @@ export default function PenduloHebreo() {
         eyebrow="Terapia Energética"
         title={penduloData.title}
         subtitle={penduloData.description}
+        // Párrafo largo: EB Garamond itálica de peso medio en marfil claro, más legible que la Cormorant fina
+        subtitleClassName="font-body text-[1.2rem] font-medium italic leading-[1.65] text-[#F4EAF7] sm:text-[1.3rem]"
         aside={
           <span className="icon-orb mx-auto h-40 w-40 sm:h-48 sm:w-48 [&>svg]:h-28 [&>svg]:w-28 sm:[&>svg]:h-32 sm:[&>svg]:w-32" aria-hidden="true">
             <GoldHebrewPendulumIcon />
