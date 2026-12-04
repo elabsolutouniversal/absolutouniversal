@@ -9,9 +9,11 @@ import Lightbox from './Lightbox';
 
 interface Props {
   data?: typeof galleryData;
+  /** Nivel del título de la galería (h2 en /fotos, donde cada categoría es una sección) */
+  headingAs?: 'h2' | 'h3';
 }
 
-export default function SimpleGallery({ data = galleryData }: Props) {
+export default function SimpleGallery({ data = galleryData, headingAs = 'h3' }: Props) {
   const [currentImageIndex, setCurrentImageIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(0);
   const isLightboxOpen = currentImageIndex !== null;
@@ -47,7 +49,7 @@ export default function SimpleGallery({ data = galleryData }: Props) {
 
   return (
     <div className="space-y-8">
-      <SectionTitle as="h3" title={data.title} subtitle={data.subtitle} titleClassName="!text-2xl sm:!text-3xl" />
+      <SectionTitle as={headingAs} title={data.title} subtitle={data.subtitle} titleClassName="!text-2xl sm:!text-3xl" />
 
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data.images.map((img, index) => (

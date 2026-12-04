@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: '/home', label: 'Inicio' },
   { href: '/servicios/sanacion-integrativa-holistica', label: 'Método SATHYA' },
   { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/fotos', label: 'Fotos' },
   { href: '/testimonios', label: 'Testimonios' },
   { href: '/contacto', label: 'Contacto' },
 ];

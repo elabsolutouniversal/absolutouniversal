@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Sparkles, Cross, EyeOff, HeartPulse, Brain, Shield, RefreshCw, Zap, Sun, Moon, ChevronDown } from 'lucide-react';
+import { Sparkles, Cross, EyeOff, HeartPulse, Brain, Shield, RefreshCw, Zap, Sun, Moon, ChevronDown, ArrowRight } from 'lucide-react';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
-import { penduloData, galleryData } from '@/data/servicios/pendulo';
-import SimpleGallery from './SimpleGalery';
+import Link from 'next/link';
+import { penduloData } from '@/data/servicios/pendulo';
 import { Button, GoldHebrewPendulumIcon, GoldParticles, IconBadge, PageHero, Reveal, Section, SathyaCard } from '@/components/sathya';
 
 const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
@@ -41,8 +41,15 @@ export default function PenduloHebreo() {
 
       <Section tone="ivory" width="lg">
         <div className="space-y-14">
-          {/* Galería */}
-          <SimpleGallery data={galleryData} />
+          {/* La galería de fotos ahora está en /fotos */}
+          <p className="text-center">
+            <Link
+              href="/fotos"
+              className="inline-flex items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-[0.12em] text-gold-deep underline-offset-4 transition-colors hover:text-amethyst hover:underline"
+            >
+              Ver galería de fotos <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </p>
 
           {/* Beneficios */}
           <SathyaCard className="overflow-hidden">

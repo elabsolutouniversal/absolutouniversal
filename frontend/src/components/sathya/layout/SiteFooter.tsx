@@ -15,6 +15,7 @@ const FOOTER_COLUMNS = [
     links: [
       { href: '/home', label: 'Inicio' },
       { href: '/sobre-mi', label: 'Sobre mí' },
+      { href: '/fotos', label: 'Fotos' },
       { href: '/psicoeducacion', label: 'Psicoeducación' },
       { href: '/testimonios', label: 'Testimonios' },
       { href: '/tienda', label: 'Tienda' },
