@@ -193,6 +193,7 @@ const TherapyPricing: React.FC<TherapyPricingProps> = ({
   whatsappNumber = "51962305362",
   title,
   subtitle,
+  show,
 }) => {
   const [selectedPackage, setSelectedPackage] = useState<SelectedPackage | null>(null);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -264,13 +265,24 @@ const TherapyPricing: React.FC<TherapyPricingProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {therapy.packages.map((pkg, i) => (
-              <Reveal key={pkg.id} delay={i * 0.08} className="h-full">
-                <PackageCard package={pkg} therapyName={therapy.name} therapyId={therapy.id} onSelect={handleSelectPackage} />
-              </Reveal>
-            ))}
-          </div>
+          {(() => {
+            // `show` elige qué tarjetas mostrar; con una sola, va centrada y más ancha
+            const packages = show ? therapy.packages.filter((pkg) => pkg.priceKey && show.includes(pkg.priceKey)) : therapy.packages;
+            return (
+              <div
+                className={clsx(
+                  'grid grid-cols-1 gap-8',
+                  packages.length === 1 ? 'mx-auto max-w-[500px]' : 'md:grid-cols-2 lg:grid-cols-3'
+                )}
+              >
+                {packages.map((pkg, i) => (
+                  <Reveal key={pkg.id} delay={i * 0.08} className="h-full">
+                    <PackageCard package={pkg} therapyName={therapy.name} therapyId={therapy.id} onSelect={handleSelectPackage} />
+                  </Reveal>
+                ))}
+              </div>
+            );
+          })()}
         </div>
       ))}
 

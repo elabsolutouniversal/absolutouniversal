@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Clock, Sparkles } from 'lucide-react';
-import { premiumPackage } from '@/data/paquetePremium';
+import { premiumPackage } from '@/data/preciosTratamientos';
 import { sesiones5Pasos as sesiones } from '@/data/servicios/terapia-holistica-integrativa/terapia-integrativa-holistica';
 import { Button, CheckList, Divider, IconBadge, Reveal, Section, SectionTitle, SathyaCard } from '@/components/sathya';
 

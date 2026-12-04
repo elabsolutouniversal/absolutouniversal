@@ -15,6 +15,8 @@ export interface TherapyPackage {
   iconBgColor?: string; // Add icon background color property
   /** Botón propio que abre WhatsApp directo (en lugar del modal de confirmación) */
   booking?: { label: string; whatsappUrl: string };
+  /** Clave del tratamiento en data/preciosTratamientos.ts (para elegir qué tarjetas mostrar con `show`) */
+  priceKey?: 'premium' | 'espacios' | 'danos';
 }
 
 export interface Therapy {
@@ -52,6 +54,8 @@ export interface TherapyPricingProps {
   /** Título y subtítulo propios del encabezado (por defecto, nombre y subtítulo de la terapia) */
   title?: string;
   subtitle?: string;
+  /** Qué tarjetas mostrar (por priceKey). Sin `show`, se muestran todas. */
+  show?: ('premium' | 'espacios' | 'danos')[];
 }
 
 export interface ConfirmationModalProps {

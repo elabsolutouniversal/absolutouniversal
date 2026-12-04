@@ -1,7 +1,8 @@
 // src/data/therapies.ts
 import type { TherapiesData } from '../../types/therapy.types';
-import { premiumPackage } from '@/data/paquetePremium';
-import { limpiezaEspacios } from '@/data/limpiezaEspacios';
+import { preciosTratamientos } from '@/data/preciosTratamientos';
+
+const { premium, espacios, danos } = preciosTratamientos;
 
 export const therapiesData: TherapiesData = {
   holistica: {
@@ -13,13 +14,14 @@ export const therapiesData: TherapiesData = {
     slug: "sanacion-integrativa-holistica",
    packages: [
       {
-        // Paquete Integral Premium: nombre, subtítulo, precios y botón salen de data/paquetePremium.ts
+        // Nombre, subtítulo, precios y botón salen de data/preciosTratamientos.ts
         id: 'pendulo-sanacion',
-        name: premiumPackage.name,
-        description: premiumPackage.subtitle,
-        price: premiumPackage.priceUSD,
-        pricePEN: premiumPackage.pricePEN,
-        booking: { label: premiumPackage.buttonLabel, whatsappUrl: premiumPackage.whatsappUrl },
+        priceKey: 'premium',
+        name: premium.name,
+        description: premium.subtitle ?? '',
+        price: premium.priceUSD,
+        pricePEN: premium.pricePEN,
+        booking: { label: premium.buttonLabel, whatsappUrl: premium.whatsappUrl },
         duration: "5 sesiones",
         includes: [
           "Diagnóstico energético completo",
@@ -33,15 +35,16 @@ export const therapiesData: TherapiesData = {
         popular: true
       },
       {
-        // Nombre, precios y botón salen de data/limpiezaEspacios.ts (precio fijo, sin "Desde")
+        // Nombre, precios y botón salen de data/preciosTratamientos.ts (precio fijo, sin "Desde")
         id: 'pendulo-hogar',
-        name: limpiezaEspacios.name,
+        priceKey: 'espacios',
+        name: espacios.name,
         description: "Tratamiento y limpieza energética de hogares y negocios",
-        price: limpiezaEspacios.priceUSD,
+        price: espacios.priceUSD,
         currency: "$",
         currencyPEN: "S/ ",
-        pricePEN: limpiezaEspacios.pricePEN,
-        booking: { label: limpiezaEspacios.buttonLabel, whatsappUrl: limpiezaEspacios.whatsappUrl },
+        pricePEN: espacios.pricePEN,
+        booking: { label: espacios.buttonLabel, whatsappUrl: espacios.whatsappUrl },
         duration: "2 horas",
         popular: false,
         iconBgColor: 'bg-yellow-400',
@@ -54,11 +57,14 @@ export const therapiesData: TherapiesData = {
         ]
       },
              {
+         // Nombre, precios y botón salen de data/preciosTratamientos.ts
          id: 'retiro-danos-amarres',
-         name: "Limpieza y curación energética completa contra daños energéticos profundos , brujería, amarres , y magias.",
+         priceKey: 'danos',
+         name: danos.name,
          description: "Combinación poderosa: se eliminan influencias negativas externas (daños, brujería y amarres) y se integra una sanación energética profunda para restaurar, proteger y alinear tu campo energético en su totalidad.",
-         price: 500,
-         pricePEN: 1875.00, // Assuming 1 USD = 3.75 PEN
+         price: danos.priceUSD,
+         pricePEN: danos.pricePEN,
+         booking: { label: danos.buttonLabel, whatsappUrl: danos.whatsappUrl },
          duration: "7 sesiones de  tratamiento",
          popular: false,
          iconBgColor: 'bg-fuchsia-500',
