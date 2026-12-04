@@ -35,14 +35,14 @@ export const servicios: Servicio[] = [
     description: "Sesiones de Tarot para orientación, toma de decisiones y guía espiritual.",
   },
   {
-    title: "Tarot Askachico, Lectura de Registros Askachicos",
+    title: "Tarot Akáshico, Lectura de Registros Akáshicos",
     slug: "tarot-akashico",
     image: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442587/IMG_3724_bpugkm.jpg",
     // cara abajo a la derecha (62 % 58 %): zoom para centrarla y loto a la izquierda (manos abajo)
     focalPoint: "62% 56%",
     zoom: 1.35,
     lotus: "left",
-    description: "Acceso a la memoria universal, las cartas actuan como puertas simbolicas que facilita el acceso a la memorias profunda explorando aprendizajes karmicos y bloqueos transpersonales.",
+    description: "Acceso a la memoria universal, las cartas actúan como puertas simbólicas que facilita el acceso a la memorias profunda explorando aprendizajes kármicos y bloqueos transpersonales.",
   },
   // {
   //   title: "Lectura de Registros Akáshicos",

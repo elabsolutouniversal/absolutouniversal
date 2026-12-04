@@ -21,7 +21,7 @@ export const therapiesData: TherapiesData = {
           "Diagnóstico energético completo",
           "Limpieza de la Energias Densas y de Baja Vibración",
           "Desbloqueo y Potenciamiento de los Principales Centros Energéticos - Chakras",
-          "Reparaciòn de Grietas del Aura y Sellado Aurico",
+          "Reparación de Grietas del Aura y Sellado Aurico",
           "Lectura de Tarot Terapéutico",
           "Protecciones Enérgeticas",
           "Instrucciones de mantenimiento"
@@ -42,8 +42,8 @@ export const therapiesData: TherapiesData = {
         iconBgColor: 'bg-yellow-400',
         includes: [
           "Diagnóstico energético del espacio",
-          "Limpieza Energetica Completa del espacio",
-          "Proteccion Energetica de todos los Ambientes",
+          "Limpieza Energética Completa del espacio",
+          "Proteccion Energética de todos los Ambientes",
           "Ritual de consagración del hogar",
           "Códigos para el Mantemiento Energetico Optimo del Espacio",
         ]
@@ -58,7 +58,7 @@ export const therapiesData: TherapiesData = {
          popular: false,
          iconBgColor: 'bg-fuchsia-500',
                   includes: [
-           "Incluye el Tratamiento de Limpieza Energetica completo",
+           "Incluye el Tratamiento de Limpieza Energética completo",
            "Retiro de daños energéticos, liberación de trabajos de brujería, magias y amarres",
            "Limpieza profunda de bloqueos y ataduras",
            "Protecciones Enérgeticas Avanzadas",
@@ -217,8 +217,8 @@ export const therapiesData: TherapiesData = {
         iconBgColor: 'bg-yellow-400',
         includes: [
           "Diagnóstico energético del espacio",
-          "Limpieza Energetica Completa del espacio",
-          "Proteccion Energetica de todos los Ambientes",
+          "Limpieza Energética Completa del espacio",
+          "Proteccion Energética de todos los Ambientes",
           "Ritual de consagración del hogar",
           "Códigos para el Mantemiento Energetico Optimo del Espacio"
         ]
@@ -231,7 +231,7 @@ export const therapiesData: TherapiesData = {
          pricePEN: 1875.00, // Assuming 1 USD = 3.75 PEN
          duration: "7 sesiones de  tratamiento",
                   includes: [
-           "Incluye el Tratamiento de Limpieza Energetica completo",
+           "Incluye el Tratamiento de Limpieza Energética completo",
            "Retiro de daños energéticos, liberación de trabajos de brujería, magias y amarres",
            "Limpieza profunda de bloqueos y ataduras",
            "Protecciones Enérgeticas Avanzadas",

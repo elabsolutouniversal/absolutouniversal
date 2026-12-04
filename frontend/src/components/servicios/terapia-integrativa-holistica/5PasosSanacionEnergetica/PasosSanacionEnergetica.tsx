@@ -16,7 +16,7 @@ const SanacionEnergetica = () => {
           <Sparkles />
         </IconBadge>
         <SectionTitle
-          title="Tratamiento de Limpieza Energetica Completo"
+          title="Tratamiento de Limpieza Energética Completo"
           subtitle="Tratamiento de limpieza energética basado en 5 sesiones orientadas a restablecer tu bienestar y coherencia cuántica."
         />
         <div className="mx-auto mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-ink-soft sm:text-justify">
@@ -101,7 +101,7 @@ const SanacionEnergetica = () => {
           <h2 className="font-display text-3xl text-ink sm:text-4xl">Tratamiento Personalizado</h2>
           <Divider tone="light" className="mt-4" />
           <p className="mx-auto mt-6 max-w-4xl text-xl leading-relaxed text-ink-soft sm:text-justify">
-            En el tratamiento personalizado se identifica y se trata un tema especifico o situacion de vida de manera individual para cada tipo de persona sea un desafio de salud, fisica o emocional o algùn desafio de vida especifico a nivel personal, economico y/o espiritual.
+            En el tratamiento personalizado se identifica y se trata un tema específico o situación de vida de manera individual para cada tipo de persona sea un desafio de salud, física o emocional o algún desafio de vida específico a nivel personal, económico y/o espiritual.
           </p>
         </Reveal>
       </div>
@@ -112,7 +112,7 @@ const SanacionEnergetica = () => {
           <GoldParticles />
           <div className="relative">
             <h3 className="text-gold-gradient font-display text-2xl sm:text-3xl">
-              ¿Listo para Iniciar el camino hacia tu maximo bienestar?
+              ¿Listo para Iniciar el camino hacia tu máximo bienestar?
             </h3>
             <p className="mx-auto mt-3 max-w-2xl font-accent text-xl italic leading-relaxed text-lavender-soft">
               Inicia tu camino hacia el bienestar integral y descubre el poder de la sanación energética
