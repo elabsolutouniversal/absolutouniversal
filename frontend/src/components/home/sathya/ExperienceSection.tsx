@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { WHATSAPP_PREMIUM_URL } from '@/constants/booking';
+import Link from 'next/link';
 import {
   Button,
   Divider,
@@ -32,16 +32,10 @@ export default function ExperienceSection() {
       <SmokeWisps />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <header className="text-center">
-          {/* Elemento principal del encabezado: pill dorado que abre WhatsApp con el mensaje del paquete */}
-          <a
-            href={WHATSAPP_PREMIUM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-premium"
-            aria-label="Paquete Integral Premium: consultar por WhatsApp (se abre en una pestaña nueva)"
-          >
+          {/* Elemento principal del encabezado: pill dorado que lleva a la página del Método SATHYA */}
+          <Link href="/servicios/sanacion-integrativa-holistica" className="btn-premium">
             Paquete Integral Premium
-          </a>
+          </Link>
           <h2
             id="metodo-sathya-titulo"
             className="text-gold-gradient mt-6 font-display text-[1.6rem] leading-tight tracking-[0.12em] drop-shadow-[0_0_18px_rgba(243,214,138,0.25)] sm:text-3xl"
