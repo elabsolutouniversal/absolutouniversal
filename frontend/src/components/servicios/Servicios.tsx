@@ -37,6 +37,9 @@ export default function Servicios({
                 title={servicio.title}
                 slug={servicio.slug}
                 image={servicio.image}
+                focalPoint={servicio.focalPoint}
+                zoom={servicio.zoom}
+                lotus={servicio.lotus}
                 description={servicio.description}
               />
             </Reveal>

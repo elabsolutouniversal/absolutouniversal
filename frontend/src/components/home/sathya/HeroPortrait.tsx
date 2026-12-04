@@ -18,7 +18,7 @@ export default function HeroPortrait() {
       alt={heroContent.imageAlt}
       cutout={hasCutout}
       priority
-      position={hasCutout ? '50% 100%' : '52% 44%'}
+      focalPoint={hasCutout ? '50% 100%' : '52% 44%'}
       imageClassName={hasCutout ? undefined : 'origin-[50%_48%] scale-[1.3]'}
       className="mx-auto aspect-[4/5] w-full max-w-[24rem] sm:max-w-[30rem] lg:mx-0 lg:aspect-auto lg:h-[42rem] lg:w-full lg:max-w-none lg:self-end"
     />

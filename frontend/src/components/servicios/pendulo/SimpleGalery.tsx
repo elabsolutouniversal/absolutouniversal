@@ -64,6 +64,10 @@ export default function SimpleGallery({ data = galleryData }: Props) {
                   <SathyaPhoto
                     src={img.url}
                     alt={img.alt}
+                    focalPoint={img.focalPoint}
+                    zoom={img.zoom}
+                    lotus={img.lotus}
+                    smallLotus
                     imageClassName="transition-transform duration-700 group-hover:scale-110"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />

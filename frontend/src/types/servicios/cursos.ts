@@ -9,6 +9,8 @@ export interface Course {
   fechaInicio: string;
   duracion: string;
   image: string;
+  /** Punto focal de la imagen, "x% y%" (por defecto, un poco arriba del centro) */
+  focalPoint?: string;
   icon: string;
   price: string;
   pricePEN?: string; // Precio en Soles Peruanos

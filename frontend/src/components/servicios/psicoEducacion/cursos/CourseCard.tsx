@@ -14,6 +14,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course }) => (
       <SathyaPhoto
         src={course.image}
         alt={course.title}
+        focalPoint={course.focalPoint}
         imageClassName="transition-transform duration-500 group-hover:scale-105"
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />

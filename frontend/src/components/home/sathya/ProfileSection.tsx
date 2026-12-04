@@ -21,7 +21,7 @@ export default function ProfileSection() {
               variant="circle"
               src={generalInfo.imageUrl}
               alt={generalInfo.name}
-              position="50% 30%"
+              focalPoint={generalInfo.imageFocalPoint}
               sizes="(min-width: 640px) 320px, 288px"
               className="w-72 sm:w-80"
             />

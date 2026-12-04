@@ -86,24 +86,29 @@ export const tarotPredictivoImages: ImageData[] = [
     {
       src: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753154045/tarot-predictivo-terapeutico_blkb6c.jpg",
       alt: "Sesión de Tarot Terapéutico",
+      focalPoint: "47% 37%",
       title: "",
       subtitle: ""
     },
     {
       src: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442586/IMG_3680_klmwz2.jpg",
       alt: "Terapia Integrativa Holística",
+      focalPoint: "50% 63%",
+      zoom: 1.35,
       title: "",
       subtitle: ""
     },
     {
       src: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442587/IMG_3665_s4whct.jpg",
       alt: "",
+      focalPoint: "50% 33%",
       title: "",
       subtitle: ""
     },
     {
       src: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1753442586/IMG_3670_baozpb.jpg",
       alt: "Perfil Profesional",
+      focalPoint: "47% 34%",
       title: "",
       subtitle: ""
     }

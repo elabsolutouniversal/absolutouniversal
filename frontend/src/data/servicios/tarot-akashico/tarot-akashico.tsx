@@ -86,6 +86,8 @@ export const tarotAkashicoImages: ImageData[] = [
     {
       src: "https://res.cloudinary.com/dhhjcvwll/image/upload/v1754076008/IMG_3626_xznh7g.jpg",
       alt: "Sesión de Tarot Akáshico",
+      focalPoint: "62% 37%",
+      zoom: 1.1,
       title: "",
       subtitle: ""
     },
@@ -95,7 +97,7 @@ export const tarotAkashicoImages: ImageData[] = [
       title: "",
       subtitle: "",
       objectFit: "contain",
-      position: "50% 8%",
+      focalPoint: "57% 25%",
     }
      
   ]

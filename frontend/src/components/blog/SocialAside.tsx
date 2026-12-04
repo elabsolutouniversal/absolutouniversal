@@ -40,7 +40,7 @@ export default function SocialAside() {
           variant="circle"
           src="https://res.cloudinary.com/dhhjcvwll/image/upload/v1753150894/about-profile_kuacih.jpg"
           alt="Dahiana Velasquez"
-          position="50% 30%"
+          focalPoint="45% 24%"
           sizes="128px"
           className="!max-w-[12rem]"
         />

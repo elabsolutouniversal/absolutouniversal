@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Disclosure, Divider, PageHero, SathyaPhoto, Section } from '@/components/sathya';
+import { aboutImageFocus } from '@/data/aboutme/aboutData';
 
 interface AboutHeroProps {
   name: string;
@@ -32,7 +33,14 @@ const AboutHero: React.FC<AboutHeroProps> = ({ name, title, license, specialties
         }
         aside={
           profileImage ? (
-            <SathyaPhoto variant="circle" src={profileImage} alt={name} position="50% 30%" priority sizes="(min-width: 1024px) 300px, 70vw" />
+            <SathyaPhoto
+              variant="circle"
+              src={profileImage}
+              alt={name}
+              {...aboutImageFocus.profile}
+              priority
+              sizes="(min-width: 1024px) 380px, 80vw"
+            />
           ) : undefined
         }
       >

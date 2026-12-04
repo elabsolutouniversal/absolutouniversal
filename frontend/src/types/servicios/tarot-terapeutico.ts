@@ -5,8 +5,12 @@ export interface ImageData {
   title: string;
   subtitle: string;
   objectFit?: 'cover' | 'contain';
-  /** Foco de la foto (object-position) para que el difuminado no borre la cara */
-  position?: string;
+  /** Punto focal (dónde está la cara), "x% y%" de la foto original: va a object-position */
+  focalPoint?: string;
+  /** Zoom (≥ 1) con origen en la cara, para acercarla al centro del recuadro */
+  zoom?: number;
+  /** Loto en la base: centrado, o en una esquina si la persona está abajo */
+  lotus?: 'center' | 'left' | 'right';
 }
 
 export interface Servicio {

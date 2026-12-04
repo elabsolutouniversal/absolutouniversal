@@ -1,22 +1,22 @@
 import { Button, SathyaPhoto } from '@/components/sathya';
+import type { Servicio } from '@/data/servicios/servicios';
 
-interface ServicioCardProps {
-  title: string;
-  slug: string;
-  image: string;
-  description: string;
-}
+type ServicioCardProps = Servicio;
 
-export default function ServicioCard({ title, slug, image, description }: ServicioCardProps) {
+export default function ServicioCard({ title, slug, image, focalPoint, zoom, lotus, description }: ServicioCardProps) {
   return (
     <article className="card-gold group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(91,42,134,0.55)]">
       {/* Imagen */}
-      <div className="relative mx-3 mt-3 h-60">
+      <div className="relative mx-3 mt-3 aspect-[4/3]">
         <SathyaPhoto
           src={image}
           alt={title}
+          focalPoint={focalPoint}
+          zoom={zoom}
+          lotus={lotus}
           imageClassName="transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          // con zoom se pide una imagen más grande para que la cara siga nítida
+          sizes="(max-width: 640px) 150vw, (max-width: 1200px) 75vw, 50vw"
         />
       </div>
 

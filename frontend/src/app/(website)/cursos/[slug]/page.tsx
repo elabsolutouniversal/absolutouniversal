@@ -30,7 +30,7 @@ export default async function CourseDetailPage({
         eyebrow="Curso"
         title={course.title}
         aside={
-          <SathyaPhoto variant="arch" src={course.image} alt={course.title} position="50% 40%" priority />
+          <SathyaPhoto variant="arch" src={course.image} alt={course.title} focalPoint={course.focalPoint} priority />
         }
       >
         <div className="space-y-5 text-left">
