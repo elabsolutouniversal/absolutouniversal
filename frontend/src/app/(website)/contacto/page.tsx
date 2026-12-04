@@ -3,7 +3,7 @@ import { Clock, CreditCard, Globe2, Mail, MapPin, Video } from 'lucide-react';
 import ContactForm from '@/components/contacto/ContactForm';
 import FAQSection from '@/components/FAQ';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
-import { Button, IconBadge, PageHero, Reveal, Section, SocialSection } from '@/components/sathya';
+import { Button, IconBadge, PageHero, Reveal, Section, SocialSection, SathyaCard } from '@/components/sathya';
 import { WHATSAPP_BOOKING_URL, WHATSAPP_DISPLAY } from '@/constants/booking';
 import { SITE_LOGO_ALT, SITE_OG_IMAGE_URL } from '@/constants/siteLogo';
 import { contactoHero, correoContacto, datosAtencion, faqsContacto, mailtoContacto, type DatoAtencion } from '@/data/contacto';
@@ -58,7 +58,7 @@ export default function ContactoPage() {
         <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
           {/* Formulario */}
           <Reveal>
-            <div className="card-gold p-6 sm:p-9">
+            <SathyaCard className="p-6 sm:p-9">
               <h2 className="font-display text-2xl text-ink sm:text-3xl">Envíame tu mensaje</h2>
               <div className="mb-6 mt-3 h-px w-24 bg-gradient-to-r from-gold to-transparent" aria-hidden="true" />
               <ContactForm />
@@ -74,7 +74,7 @@ export default function ContactoPage() {
                   {correoContacto}
                 </a>
               </div>
-            </div>
+            </SathyaCard>
           </Reveal>
 
           {/* Datos de atención */}

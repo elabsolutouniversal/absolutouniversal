@@ -1,7 +1,7 @@
 import { courses } from '@/data/servicios/cursos';
 import { notFound } from 'next/navigation';
 import { Calendar, Clock, Users, Award, BookOpen } from 'lucide-react';
-import { Button, CheckList, IconBadge, PageHero, Reveal, SathyaPhoto, Section } from '@/components/sathya';
+import { Button, CheckList, IconBadge, PageHero, Reveal, SathyaPhoto, Section, SathyaCard } from '@/components/sathya';
 
 
 
@@ -73,7 +73,7 @@ export default async function CourseDetailPage({
         <div className="grid gap-8 md:grid-cols-3">
           {/* Contenido del curso */}
           <Reveal className="md:col-span-2">
-            <div className="card-gold h-full p-6 sm:p-8">
+            <SathyaCard className="h-full p-6 sm:p-8">
               <h2 className="mb-5 flex items-center gap-3 font-display text-2xl text-ink">
                 <IconBadge size="sm">
                   <BookOpen />
@@ -81,7 +81,7 @@ export default async function CourseDetailPage({
                 Contenido del Curso
               </h2>
               <CheckList items={course.contenido} />
-            </div>
+            </SathyaCard>
           </Reveal>
 
           {/* Lo que incluye */}

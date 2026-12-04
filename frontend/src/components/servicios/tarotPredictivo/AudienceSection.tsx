@@ -1,3 +1,4 @@
+import { SathyaCard } from '@/components/sathya';
 import { Target, Zap } from 'lucide-react'
 import React from 'react'
 import { AudienciaItem } from '@/types/servicios/tarot-terapeutico'
@@ -18,7 +19,7 @@ const AudienceSection: React.FC<AudienceSectionProps> = ({
   return (
     <Section tone="cream" width="lg">
       <Reveal>
-        <div className="card-gold p-6 sm:p-10 md:p-12">
+        <SathyaCard className="p-6 sm:p-10 md:p-12">
           <div className="mb-10 text-center">
             <IconBadge size="lg" className="mb-5">
               <Target />
@@ -48,7 +49,7 @@ const AudienceSection: React.FC<AudienceSectionProps> = ({
               </span>
             </Button>
           </div>
-        </div>
+        </SathyaCard>
       </Reveal>
     </Section>
   )

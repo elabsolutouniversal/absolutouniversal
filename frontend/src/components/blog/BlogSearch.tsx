@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Filter, X } from 'lucide-react';
 import { BlogSearchProps, BlogSearchFilters } from '@/types/blog';
-import { Button } from '@/components/sathya';
+import { Button, SathyaCard } from '@/components/sathya';
 
 const BlogSearchComponent: React.FC<BlogSearchProps> = ({
   onSearch,
@@ -57,7 +57,7 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
   }, [filters, onSearch]); // Incluir todas las dependencias
 
   return (
-    <div className="card-gold mb-8 p-5 sm:p-6">
+    <SathyaCard lotus="sm" className="mb-8 p-5 sm:p-6">
       {/* Barra principal */}
       <div className="relative mb-4">
         <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-amethyst" aria-hidden="true" />
@@ -146,7 +146,7 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
           </Button>
         )}
       </div>
-    </div>
+    </SathyaCard>
   );
 };
 

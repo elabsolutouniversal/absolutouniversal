@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { Button, Lotus, Reveal, SathyaPhoto, SectionTitle } from '@/components/sathya';
+import { Button, Reveal, SathyaCard, SathyaPhoto, SectionLotus, SectionTitle } from '@/components/sathya';
 import { profileData } from '@/data/profile/tearseprofiledata';
 
 // Perfil de la terapeuta (antes ProfileTeaser), mismos datos con el estilo SATHYA
@@ -8,14 +8,14 @@ export default function ProfileSection() {
 
   return (
     <section className="bg-cream-paper relative overflow-hidden py-16 sm:py-24">
-      <Lotus variant="line" className="pointer-events-none absolute -bottom-4 -left-14 w-52 text-lavender/60 sm:w-72" />
-      <Lotus variant="line" className="pointer-events-none absolute -bottom-4 -right-14 w-52 text-lavender/60 sm:w-72" />
+      <SectionLotus side="left" />
+      <SectionLotus side="right" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <SectionTitle eyebrow={content.tagline} title={content.mainHeading} subtitle={content.subHeading} />
 
         <Reveal className="mt-12">
-          <div className="card-gold grid items-center gap-10 p-6 sm:p-10 md:grid-cols-[auto_1fr] md:gap-12">
+          <SathyaCard className="grid items-center gap-10 p-6 sm:p-10 md:grid-cols-[auto_1fr] md:gap-12">
             {/* Foto de perfil circular con flor de la vida y loto */}
             <SathyaPhoto
               variant="circle"
@@ -51,7 +51,7 @@ export default function ProfileSection() {
                 {content.ctaText.trim()}
               </Button>
             </div>
-          </div>
+          </SathyaCard>
         </Reveal>
       </div>
     </section>

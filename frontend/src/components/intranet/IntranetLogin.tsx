@@ -1,6 +1,6 @@
 import React from 'react';
 import { User, Lock, Eye, LogIn } from 'lucide-react';
-import { Button, Divider, GoldParticles, IconBadge } from '@/components/sathya';
+import { Button, Divider, GoldParticles, IconBadge, SathyaCard } from '@/components/sathya';
 
 const labelClass = 'flex items-center text-sm font-semibold text-ink';
 const iconInField = 'absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-amethyst';
@@ -21,7 +21,7 @@ export default function IntranetLogin() {
         </div>
 
         {/* Login Form */}
-        <div className="card-gold p-7 sm:p-8">
+        <SathyaCard className="p-7 sm:p-8">
           {/* POST para que usuario y contraseña no queden en la URL */}
           <form method="post" className="space-y-6">
             {/* Username Field */}
@@ -98,7 +98,7 @@ export default function IntranetLogin() {
               Continuar con Google
             </Button>
           </div>
-        </div>
+        </SathyaCard>
 
         {/* Footer Note */}
         <p className="mt-6 text-center text-cream/70">Sistema en desarrollo</p>

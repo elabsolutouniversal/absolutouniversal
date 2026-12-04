@@ -6,7 +6,7 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
 import { penduloData, galleryData } from '@/data/servicios/pendulo';
 import SimpleGallery from './SimpleGalery';
-import { Button, GoldParticles, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
+import { Button, GoldParticles, IconBadge, PageHero, Reveal, Section, SathyaCard } from '@/components/sathya';
 
 const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
 
@@ -34,7 +34,7 @@ export default function PenduloHebreo() {
           <SimpleGallery data={galleryData} />
 
           {/* Beneficios */}
-          <div className="card-gold overflow-hidden">
+          <SathyaCard className="overflow-hidden">
             <button
               type="button"
               aria-expanded={benefitsOpen}
@@ -66,7 +66,7 @@ export default function PenduloHebreo() {
                 ))}
               </ul>
             </div>
-          </div>
+          </SathyaCard>
 
           {/* Acordeón */}
           <div className="space-y-3">

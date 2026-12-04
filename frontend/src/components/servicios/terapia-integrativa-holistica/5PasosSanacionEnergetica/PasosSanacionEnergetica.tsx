@@ -4,7 +4,7 @@ import React from 'react';
 import { Clock, Sparkles } from 'lucide-react';
 import { premiumPackage } from '@/data/paquetePremium';
 import { sesiones5Pasos as sesiones } from '@/data/servicios/terapia-holistica-integrativa/terapia-integrativa-holistica';
-import { Button, CheckList, Divider, GoldParticles, IconBadge, Reveal, Section, SectionTitle } from '@/components/sathya';
+import { Button, CheckList, Divider, GoldParticles, IconBadge, Reveal, Section, SectionTitle, SathyaCard } from '@/components/sathya';
 
 const SanacionEnergetica = () => {
   return (
@@ -44,7 +44,7 @@ const SanacionEnergetica = () => {
           return (
             <li key={sesion.numero}>
               <Reveal delay={i * 0.06} y={16}>
-                <article className="card-gold p-5 sm:p-7">
+                <SathyaCard as="article" className="p-5 sm:p-7">
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
                     <div className="flex items-center gap-3 md:flex-col md:gap-2">
                       <IconBadge size="md">
@@ -72,7 +72,7 @@ const SanacionEnergetica = () => {
                       <CheckList items={sesion.puntos} />
                     </div>
                   </div>
-                </article>
+                </SathyaCard>
               </Reveal>
             </li>
           );

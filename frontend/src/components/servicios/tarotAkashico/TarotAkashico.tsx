@@ -13,7 +13,7 @@ import TarotGallery from '@/components/servicios/tarotPredictivo/TarotGallery';
 import ImageModal from '@/components/servicios/tarotPredictivo/ImageModal';
 import ServicesSection from '@/components/servicios/tarotPredictivo/ServicesSection';
 import AudienceSection from '@/components/servicios/tarotPredictivo/AudienceSection';
-import { Button, IconBadge, Reveal, Section } from '@/components/sathya';
+import { Button, IconBadge, Reveal, Section, SathyaCard } from '@/components/sathya';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 const INCLUYE = [
@@ -72,7 +72,7 @@ const TarotAkashico: React.FC = () => {
       {/* Precio */}
       <Section tone="cosmic" width="sm">
         <Reveal>
-          <article className="card-gold mx-auto max-w-md overflow-hidden shadow-[0_0_0_2px_#F3D68A,0_0_40px_-6px_rgba(243,214,138,0.55)]">
+          <SathyaCard as="article" className="mx-auto max-w-md overflow-hidden shadow-[0_0_0_2px_#F3D68A,0_0_40px_-6px_rgba(243,214,138,0.55)]">
             <div className="p-7 sm:p-8">
               <div className="text-center">
                 <IconBadge size="md" className="mb-4">
@@ -104,7 +104,7 @@ const TarotAkashico: React.FC = () => {
                 Reservar Sesión por WhatsApp
               </Button>
             </div>
-          </article>
+          </SathyaCard>
         </Reveal>
       </Section>
 

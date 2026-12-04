@@ -5,7 +5,7 @@ export { SectionTitle } from './SectionTitle';
 export { IconBadge } from './IconBadge';
 export { Reveal } from './Reveal';
 export { Disclosure } from './Disclosure';
-export { CardLotus, ServiceCard, StageCard, Ribbon, TrustItem } from './cards';
+export { CardLotus, SathyaCard, SectionLotus, ServiceCard, StageCard, Ribbon, TrustItem } from './cards';
 export { Section, PageHero, CheckList } from './layoutBlocks';
 export { SathyaPhoto } from './SathyaPhoto';
 export { Star4, FlowerOfLife, Lotus, Flourish, GoldParticles, SmokeWisps, GoldLightTrails, FlowerSparkles } from './ornaments';

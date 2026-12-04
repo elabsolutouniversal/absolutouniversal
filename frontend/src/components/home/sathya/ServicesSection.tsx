@@ -2,7 +2,7 @@ import {
   GoldBookIcon,
   GoldPendulumIcon,
   GoldTarotIcon,
-  Lotus,
+  SectionLotus,
   Reveal,
   SectionTitle,
   ServiceCard,
@@ -17,10 +17,10 @@ const ICONS: Record<HomeServiceIcon, React.ReactNode> = {
 
 export default function ServicesSection() {
   return (
-    <section className="relative overflow-hidden bg-[#F8F3EA] py-14 sm:py-16" id="servicios">
-      {/* Lotos grandes y tenues en las esquinas superiores */}
-      <Lotus variant="soft" className="pointer-events-none absolute -left-16 -top-2 hidden w-80 -rotate-12 opacity-45 sm:block" />
-      <Lotus variant="soft" className="pointer-events-none absolute -right-16 -top-2 hidden w-80 rotate-12 opacity-45 sm:block" />
+    <section className="relative overflow-hidden bg-ivory py-14 sm:py-16" id="servicios">
+      {/* Lotos grandes con tallo dorado en las esquinas superiores, detrás de las tarjetas */}
+      <SectionLotus side="left" />
+      <SectionLotus side="right" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <SectionTitle title="Nuestros Servicios" titleFont="serif" sideLines />

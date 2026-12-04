@@ -1,6 +1,6 @@
 // components/about/AboutIsForYou.tsx
 import React from 'react';
-import { CheckList, Reveal, Section, SectionTitle } from '@/components/sathya';
+import { CheckList, Reveal, Section, SectionTitle, SathyaCard } from '@/components/sathya';
 
 interface IsForYouData {
   title: string;
@@ -20,9 +20,9 @@ const AboutIsForYou: React.FC<AboutIsForYouProps> = ({ isThisForYou }) => {
         className="mb-10"
       />
       <Reveal>
-        <div className="card-gold p-7 md:p-10">
+        <SathyaCard className="p-7 md:p-10">
           <CheckList items={isThisForYou.points} columns={2} className="gap-x-8 gap-y-4" />
-        </div>
+        </SathyaCard>
       </Reveal>
     </Section>
   );

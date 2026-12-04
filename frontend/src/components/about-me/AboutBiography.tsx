@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import { AboutData, aboutImageFocus } from '@/data/aboutme/aboutData';
-import { Disclosure, Reveal, SathyaPhoto, Section } from '@/components/sathya';
+import { Disclosure, Reveal, SathyaPhoto, Section, SathyaCard } from '@/components/sathya';
 
 interface AboutBiographyProps {
   biography: AboutData['biography'];
@@ -28,11 +28,11 @@ const TextCard: React.FC<{ number: number; title: string; children: React.ReactN
   children,
   className,
 }) => (
-  <div className={clsx('card-gold p-7 sm:p-9', className)}>
+  <SathyaCard className={clsx('p-7 sm:p-9', className)}>
     <SectionNumber number={number} />
     <h3 className="mb-4 font-display text-2xl leading-snug text-ink sm:text-[1.7rem]">{title}</h3>
     <div className="space-y-4 text-[1.08rem] leading-relaxed text-ink-soft">{children}</div>
-  </div>
+  </SathyaCard>
 );
 
 /** Foto de la biografía: difuminada (SathyaPhoto `soft`), sin marco duro */

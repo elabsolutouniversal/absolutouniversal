@@ -1,6 +1,6 @@
 // components/about/AboutResults.tsx
 import React from 'react';
-import { CheckList, IconBadge, Reveal, Section, SectionTitle } from '@/components/sathya';
+import { CheckList, IconBadge, Reveal, Section, SectionTitle, SathyaCard } from '@/components/sathya';
 
 interface ResultsData {
   title: string;
@@ -40,13 +40,13 @@ const AboutResults: React.FC<AboutResultsProps> = ({ results }) => {
       <div className="grid gap-8 md:grid-cols-3">
         {Object.entries(results.levels).map(([key, level], index) => (
           <Reveal key={key} delay={index * 0.12} className="h-full">
-            <article className="card-gold h-full p-7 sm:p-8">
+            <SathyaCard as="article" className="h-full p-7 sm:p-8">
               <IconBadge size="md" className="mb-5">
                 {levelIcons[key as keyof typeof levelIcons]}
               </IconBadge>
               <h3 className="mb-5 font-display text-xl text-ink">{level.title}</h3>
               <CheckList items={level.benefits} />
-            </article>
+            </SathyaCard>
           </Reveal>
         ))}
       </div>

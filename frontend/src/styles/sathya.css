@@ -1,3 +1,14 @@
+/* ---------- Tokens de color SATHYA ----------
+   Marfil CLARO de todo el sitio (casi blanco cálido, sin beige, rosado ni amarillo) y tinta de texto.
+   Tailwind los usa vía @theme (globals.css): bg-ivory = --ivory-light, bg-cream = --ivory-light-2,
+   text-ink / text-ink-soft = --ink / --ink-soft (las tarjetas claras los redefinen a morado). */
+:root {
+  --ivory-light: #FFFDF9;
+  --ivory-light-2: #FBF7F1;
+  --ink: #2A1240;
+  --ink-soft: #4E3F5E;
+}
+
 /* ===========================================================
    SISTEMA DE DISEÑO SATHYA
    Tokens de color y fuentes: ver @theme en app/globals.css
@@ -86,12 +97,10 @@
       linear-gradient(180deg, #000 0%, #07040B 50%, #000 100%);
   }
 
+  /* Fondo de sección claro: marfil claro uniforme, con un degradado muy suave */
   .bg-cream-paper {
-    background-color: #F7F1EA;
-    background-image:
-      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
-      radial-gradient(ellipse 35% 45% at 0% 100%, rgba(201, 179, 230, 0.2), transparent 70%),
-      radial-gradient(ellipse 35% 45% at 100% 100%, rgba(201, 179, 230, 0.2), transparent 70%);
+    background-color: var(--ivory-light);
+    background-image: linear-gradient(180deg, var(--ivory-light) 0%, var(--ivory-light-2) 100%);
   }
 
   /* Partículas doradas (solo CSS, sin imágenes) */
@@ -132,44 +141,43 @@
     animation: sathya-twinkle 7s ease-in-out 1.5s infinite alternate;
   }
 
-  /* ---------- Tarjetas con borde dorado fino ---------- */
-  .card-gold {
-    border: 1px solid transparent;
-    border-radius: 1.25rem;
-    background:
-      linear-gradient(180deg, #FFFDF9 0%, #F9F2E9 100%) padding-box,
-      linear-gradient(140deg, #F3D68A 0%, #C9963F 45%, #F3D68A 100%) border-box;
-    box-shadow:
-      0 14px 34px -18px rgba(42, 18, 64, 0.35),
-      0 2px 6px -2px rgba(42, 18, 64, 0.08);
-  }
-
-  /* Tarjeta marfil perlado (tinte rosado-lila) con un solo borde dorado brillante de 1.5px */
-  /* Marco dorado de 2px con degradado brillante y glow tenue hacia adentro (marco iluminado) */
+  /* ---------- Tarjeta clara del sistema (SathyaCard) ----------
+     UN solo formato para todas las tarjetas claras (el de "Nuestros Servicios" del home):
+     marfil claro #FFFDF9 → #FBF7F1, marco dorado de 2 px con degradado brillante y glow tenue hacia adentro.
+     Dentro, los textos "ink" pasan a morado: títulos #5A2A6B y textos #6B4A70.
+     isolation: isolate → los lotos internos (z-index negativo) quedan sobre el fondo y DEBAJO del texto. */
+  .card-sathya,
+  .card-gold,
   .card-pearl {
+    --ink: #5A2A6B;
+    --ink-soft: #6B4A70;
+    isolation: isolate;
     border: 2px solid transparent;
-    border-radius: 16px;
+    border-radius: 18px;
     background:
-      linear-gradient(180deg, #FBF7F5 0%, #F1E8E8 100%) padding-box,
-      linear-gradient(135deg, #B8893A 0%, #F3D68A 25%, #B8893A 50%, #F3D68A 75%, #B8893A 100%) border-box;
+      linear-gradient(180deg, var(--ivory-light) 0%, var(--ivory-light-2) 100%) padding-box,
+      linear-gradient(135deg, #B8893A 0%, #F3D68A 50%, #B8893A 100%) border-box;
     box-shadow:
-      inset 0 0 0 1px rgba(255, 244, 214, 0.7),
-      inset 0 0 14px rgba(232, 196, 120, 0.32),
-      0 8px 24px rgba(120, 80, 60, 0.12);
+      inset 0 0 0 1px rgba(255, 244, 214, 0.75),
+      inset 0 0 16px rgba(232, 196, 120, 0.3),
+      0 10px 26px -14px rgba(90, 42, 107, 0.28);
     transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   }
 
+  /* Tarjetas que son enlace: hover sutil (elevación y brillo del marco) */
+  a.card-sathya:hover,
+  a.card-sathya:focus-visible,
   .card-pearl:hover,
   .card-pearl:focus-visible {
     transform: translateY(-3px);
     background:
-      linear-gradient(180deg, #FDFAF8 0%, #F4ECEC 100%) padding-box,
-      linear-gradient(135deg, #D4A84F 0%, #FFE6A6 25%, #D4A84F 50%, #FFE6A6 75%, #D4A84F 100%) border-box;
+      linear-gradient(180deg, #FFFFFF 0%, var(--ivory-light) 100%) padding-box,
+      linear-gradient(135deg, #D4A84F 0%, #FFE6A6 50%, #D4A84F 100%) border-box;
     box-shadow:
-      inset 0 0 0 1px rgba(255, 244, 214, 0.8),
-      inset 0 0 18px rgba(232, 196, 120, 0.42),
+      inset 0 0 0 1px rgba(255, 244, 214, 0.85),
+      inset 0 0 20px rgba(232, 196, 120, 0.4),
       0 0 16px -2px rgba(243, 214, 138, 0.65),
-      0 14px 30px rgba(120, 80, 60, 0.16);
+      0 14px 30px -12px rgba(90, 42, 107, 0.3);
   }
 
   /* ---------- Fotos SATHYA (SathyaPhoto) ----------
@@ -298,6 +306,12 @@
     color: #B98AD6;
     filter: drop-shadow(0 0 3px rgba(185, 138, 214, 0.9)) drop-shadow(0 0 6px rgba(201, 164, 230, 0.6));
     animation: lotus-twinkle 3.6s ease-in-out infinite;
+  }
+
+  /* Destellos dorados (alternan con los morados) */
+  .lotus-spark-gold {
+    color: #E9C46A;
+    filter: drop-shadow(0 0 3px rgba(243, 214, 138, 0.95)) drop-shadow(0 0 6px rgba(201, 150, 63, 0.55));
   }
 
   @keyframes lotus-twinkle {

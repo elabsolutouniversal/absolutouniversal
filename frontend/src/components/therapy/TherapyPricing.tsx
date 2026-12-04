@@ -4,7 +4,7 @@ import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import clsx from 'clsx';
 import { Check, ShieldCheck } from 'lucide-react';
 import { therapiesData } from '@/data/pricingTerapies/therapies';
-import { Button, Divider, IconBadge, Reveal, Section } from '@/components/sathya';
+import { Button, Divider, IconBadge, Reveal, Section, SathyaCard } from '@/components/sathya';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import type {
   TherapyPricingProps,
@@ -106,9 +106,10 @@ const PackageCard: React.FC<PackageCardProps> = ({
   const savings = calculateSavings(pkg.originalPrice, pkg.price);
 
   return (
-    <article
+    <SathyaCard
+      as="article"
       className={clsx(
-        'card-gold relative flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1',
+        'flex h-full flex-col transition-transform duration-300 hover:-translate-y-1',
         pkg.popular && 'shadow-[0_0_0_2px_#F3D68A,0_0_36px_-6px_rgba(243,214,138,0.6)]'
       )}
     >
@@ -164,7 +165,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
           Reservar ahora
         </Button>
       </div>
-    </article>
+    </SathyaCard>
   );
 };
 
@@ -200,10 +201,10 @@ const TherapyPricing: React.FC<TherapyPricingProps> = ({
   if (Object.keys(therapiesToShow).length === 0) {
     return (
       <Section tone="cream" width="sm" className="text-center">
-        <div className="card-gold p-8">
+        <SathyaCard className="p-8">
           <h2 className="mb-4 font-display text-2xl text-ink">🔍 Terapia no encontrada</h2>
           <p className="text-ink-soft">La categoría solicitada no existe o no está disponible.</p>
-        </div>
+        </SathyaCard>
       </Section>
     );
   }

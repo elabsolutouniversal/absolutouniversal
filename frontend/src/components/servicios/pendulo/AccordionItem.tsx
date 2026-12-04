@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ChevronDown, Clock, Home, HeartPulse, Globe } from 'lucide-react';
-import { IconBadge } from '@/components/sathya';
+import { IconBadge, SathyaCard } from '@/components/sathya';
 
 interface Props {
   id: string;
@@ -24,7 +24,7 @@ export default function AccordionItem({ id, title, content, iconType = 'healing'
   const Icon = iconMap[iconType] || iconMap.healing;
 
   return (
-    <div className="card-gold overflow-hidden">
+    <SathyaCard lotus="sm" lotusPadding={false} className="overflow-hidden">
       <button
         type="button"
         id={`hdr-${id}`}
@@ -53,6 +53,6 @@ export default function AccordionItem({ id, title, content, iconType = 'healing'
       >
         {content}
       </div>
-    </div>
+    </SathyaCard>
   );
 }

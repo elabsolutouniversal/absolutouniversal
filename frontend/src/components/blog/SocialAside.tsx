@@ -4,7 +4,7 @@ import React from 'react';
 import { SITE_LOGO_ALT, SITE_LOGO_URL } from '@/constants/siteLogo';
 import Image from 'next/image';
 import { Facebook, Instagram } from 'lucide-react';
-import { Button, Divider, SathyaPhoto } from '@/components/sathya';
+import { Button, Divider, SathyaPhoto, SathyaCard } from '@/components/sathya';
 
 // Iconos TikTok y YouTube
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -33,7 +33,7 @@ export default function SocialAside() {
   };
 
   return (
-    <aside className="card-gold space-y-6 p-6">
+    <SathyaCard as="aside" className="space-y-6 p-6">
       {/* Perfil del autor */}
       <div className="flex flex-col items-center space-y-3">
         <SathyaPhoto
@@ -100,6 +100,6 @@ export default function SocialAside() {
           </Button>
         </form>
       </div>
-    </aside>
+    </SathyaCard>
   );
 }

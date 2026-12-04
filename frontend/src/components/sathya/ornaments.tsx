@@ -67,33 +67,69 @@ const LOTUS_PETALS: { angle: number; h: number; w: number; layer: number }[] = [
  * Flor de loto.
  * - `filled`: pétalos lavanda con degradado y filo dorado (hero, banda de cierre).
  * - `line`: solo contorno, para esquinas de tarjetas y fondos crema (usa currentColor).
+ * - `rose`: lila-rosado con contorno definido, para las esquinas de las tarjetas claras (CardLotus).
+ * - `section`: grande y translúcido con contorno dorado y líneas internas (SectionLotus).
  */
-export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 'filled' | 'line' | 'soft' | 'rose' }) {
+export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 'filled' | 'line' | 'soft' | 'rose' | 'section' }) {
   const id = useId();
-  if (variant === 'rose') {
-    // Rosado-lila con volumen: pétalos de atrás más oscuros, delanteros claros con brillo central
+  if (variant === 'section') {
+    // Pétalos lila-rosado translúcidos con contorno dorado fino y líneas internas de pétalo
     return (
       <svg viewBox="0 0 200 112" className={className} aria-hidden="true">
         <defs>
-          <linearGradient id={`${id}-atras`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#E9D2EE" />
-            <stop offset="1" stopColor="#C29FD3" />
+          <linearGradient id={`${id}-p`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#EBD3F0" />
+            <stop offset="1" stopColor="#C39AD6" />
           </linearGradient>
-          <linearGradient id={`${id}-frente`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#F0DDF2" />
-            <stop offset="1" stopColor="#CFAEDD" />
+          <linearGradient id={`${id}-oro`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#F3D68A" />
+            <stop offset="0.5" stopColor="#C9963F" />
+            <stop offset="1" stopColor="#F3D68A" />
           </linearGradient>
         </defs>
         {LOTUS_PETALS.map((p, i) => (
           <g key={i} transform={`rotate(${p.angle} 100 105)`}>
-            {/* Borde claro: un trazo blanco ancho debajo del relleno deja un filo luminoso */}
-            <path d={petal(p.h, p.w)} fill="none" stroke="#FCF4FD" strokeWidth="2.4" />
+            <path
+              d={petal(p.h, p.w)}
+              fill={`url(#${id}-p)`}
+              fillOpacity={p.layer < 2 ? 0.45 : 0.58}
+              stroke={`url(#${id}-oro)`}
+              strokeWidth="0.9"
+            />
+            {/* Líneas internas del pétalo */}
+            <path
+              d={`M100 103L100 ${105 - p.h * 0.82}M100 103C${100 - p.w * 0.35} ${105 - p.h * 0.35} ${100 - p.w * 0.3} ${105 - p.h * 0.6} ${100 - p.w * 0.12} ${105 - p.h * 0.78}M100 103C${100 + p.w * 0.35} ${105 - p.h * 0.35} ${100 + p.w * 0.3} ${105 - p.h * 0.6} ${100 + p.w * 0.12} ${105 - p.h * 0.78}`}
+              fill="none"
+              stroke={`url(#${id}-oro)`}
+              strokeOpacity={0.55}
+              strokeWidth="0.45"
+            />
+          </g>
+        ))}
+      </svg>
+    );
+  }
+  if (variant === 'rose') {
+    // Lila-rosado (#E3C6EC → #B88DD0) con volumen y contorno de pétalos definido (#9C6DB8)
+    return (
+      <svg viewBox="0 0 200 112" className={className} aria-hidden="true">
+        <defs>
+          <linearGradient id={`${id}-atras`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#DDBCE8" />
+            <stop offset="1" stopColor="#AD80C8" />
+          </linearGradient>
+          <linearGradient id={`${id}-frente`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#E3C6EC" />
+            <stop offset="1" stopColor="#B88DD0" />
+          </linearGradient>
+        </defs>
+        {LOTUS_PETALS.map((p, i) => (
+          <g key={i} transform={`rotate(${p.angle} 100 105)`}>
             <path
               d={petal(p.h, p.w)}
               fill={`url(#${id}-${p.layer < 2 ? 'atras' : 'frente'})`}
-              stroke="#B993CC"
-              strokeOpacity={0.45}
-              strokeWidth="0.6"
+              stroke="#9C6DB8"
+              strokeWidth="1.1"
             />
             {/* Nervio de luz para dar volumen */}
             <path d={`M100 104C${100 - p.w * 0.12} ${105 - p.h * 0.45} ${100 - p.w * 0.08} ${105 - p.h * 0.75} 100 ${105 - p.h * 0.9}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth="1.2" />

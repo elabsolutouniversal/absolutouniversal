@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import clsx from 'clsx';
+import { SathyaCard } from './cards';
 import { ChevronDown } from 'lucide-react';
 
 type DisclosureProps = {
@@ -19,6 +20,18 @@ type DisclosureProps = {
 };
 
 /** Panel desplegable accesible con el estilo SATHYA (tarjeta con borde dorado). */
+function DarkCard({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <div className={className}>{children}</div>;
+}
+
+function LightCard({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <SathyaCard lotus="sm" lotusPadding={false} className={className}>
+      {children}
+    </SathyaCard>
+  );
+}
+
 export function Disclosure({
   title,
   children,
@@ -40,8 +53,11 @@ export function Disclosure({
     if (controlledOpen === undefined) setInnerOpen((v) => !v);
   };
 
+  // Clara: SathyaCard (marfil, marco dorado y lotos pequeños detrás del texto). Oscura: tarjeta morada.
+  const Card = dark ? DarkCard : LightCard;
+
   return (
-    <div className={clsx(dark ? 'card-gold-dark' : 'card-gold', 'overflow-hidden', className)}>
+    <Card className={clsx(dark && 'card-gold-dark', 'overflow-hidden', className)}>
       <button
         type="button"
         aria-expanded={open}
@@ -70,6 +86,6 @@ export function Disclosure({
       >
         <div className={clsx('border-t pt-4', dark ? 'border-gold/25' : 'border-gold/30')}>{children}</div>
       </div>
-    </div>
+    </Card>
   );
 }

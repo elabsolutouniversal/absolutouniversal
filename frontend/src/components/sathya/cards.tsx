@@ -17,43 +17,126 @@ type ServiceCardProps = {
   className?: string;
 };
 
-/* Destellos morado-lila alrededor de cada loto: [left %, bottom %, tamaño px, estrella de 4 puntas, retardo s] */
+/* Destellos alrededor de cada loto: [left %, bottom %, tamaño px, estrella de 4 puntas, dorado, retardo s] */
 // (la parte visible del loto va de ~30 % a 100 %: el resto queda fuera de la tarjeta)
-const LOTUS_SPARKS: [number, number, number, boolean, number][] = [
-  [38, 74, 11, true, 0],
-  [70, 92, 6, false, 1.1],
-  [94, 50, 9, true, 2.2],
-  [56, 104, 5, false, 0.6],
-  [100, 80, 5, false, 1.7],
+const LOTUS_SPARKS: [number, number, number, boolean, boolean, number][] = [
+  [38, 70, 11, true, false, 0],
+  [70, 84, 6, false, true, 1.1],
+  [94, 52, 9, true, true, 2.2],
+  [56, 90, 5, false, false, 0.6],
+  [100, 82, 5, false, false, 1.7],
+  [22, 86, 7, true, true, 2.8],
 ];
 
-/** Loto rosado-lila con resplandor lila detrás y destellos que parpadean (esquinas de las tarjetas perladas). */
-export function CardLotus({ side }: { side: 'left' | 'right' }) {
+/**
+ * Loto lila-rosado de esquina de tarjeta, parcialmente cortado por el borde: claramente visible (85 %),
+ * con contorno definido, resplandor lila detrás (sin borrar la forma) y destellos morados y dorados.
+ * Va con z-index negativo: dentro de una tarjeta con isolation (.card-sathya) queda DEBAJO del texto.
+ */
+export function CardLotus({ side, size = 'md' }: { side: 'left' | 'right'; size?: 'sm' | 'md' }) {
   return (
     <span
       className={clsx(
-        'pointer-events-none absolute -bottom-5 w-36',
-        side === 'left' ? '-left-10' : '-right-10 -scale-x-100'
+        'pointer-events-none absolute -z-10',
+        size === 'md' ? '-bottom-5 w-36' : '-bottom-3 w-24',
+        side === 'left' ? (size === 'md' ? '-left-10' : '-left-7') : clsx(size === 'md' ? '-right-10' : '-right-7', '-scale-x-100')
       )}
       aria-hidden="true"
     >
-      <span className="lotus-glow absolute bottom-2 left-1/2 h-20 w-24 -translate-x-1/2" />
-      <Lotus variant="rose" className="relative w-full opacity-80" />
-      {LOTUS_SPARKS.map(([x, y, s, star, delay]) => (
+      <span className="lotus-glow absolute bottom-1 left-1/2 h-[70%] w-[70%] -translate-x-1/2" />
+      <Lotus variant="rose" className="relative block w-full opacity-[0.85]" />
+      {LOTUS_SPARKS.map(([x, y, s, star, gold, delay]) => (
         <span
           key={`${x}-${y}`}
-          className="lotus-spark absolute"
-          style={{ left: `${x}%`, bottom: `${y}%`, width: s, height: s, animationDelay: `${delay}s` }}
+          className={clsx('lotus-spark absolute', gold && 'lotus-spark-gold')}
+          style={{
+            left: `${x}%`,
+            bottom: `${y}%`,
+            width: size === 'md' ? s : s * 0.75,
+            height: size === 'md' ? s : s * 0.75,
+            animationDelay: `${delay}s`,
+          }}
         >
           {star ? (
             <svg viewBox="0 0 10 10" className="h-full w-full" fill="currentColor">
               <path d="M5 0C5.4 3.6 6.4 4.6 10 5C6.4 5.4 5.4 6.4 5 10C4.6 6.4 3.6 5.4 0 5C3.6 4.6 4.6 3.6 5 0Z" />
             </svg>
           ) : (
-            <span className="block h-full w-full rounded-full bg-[#D9BDEB]" />
+            <span className="block h-full w-full rounded-full bg-current" />
           )}
         </span>
       ))}
+    </span>
+  );
+}
+
+/* ---------------------------------------------------------------
+   SathyaCard: la tarjeta clara del sistema (formato de "Nuestros Servicios")
+--------------------------------------------------------------- */
+type SathyaCardProps = React.HTMLAttributes<HTMLElement> & {
+  as?: 'div' | 'article' | 'aside' | 'section' | 'li';
+  /** Lotos en las esquinas inferiores: `true` (normales), `'sm'` (tarjetas bajas) o `false` (paneles flotantes) */
+  lotus?: boolean | 'sm';
+  /** Padding inferior extra para los lotos (por defecto sí; `false` en acordeones e ítems compactos) */
+  lotusPadding?: boolean;
+};
+
+/**
+ * Tarjeta clara única para todo el sitio: marfil claro, marco dorado de 2 px con glow interior,
+ * títulos #5A2A6B y textos #6B4A70, y dos lotos en las esquinas inferiores (debajo del texto).
+ * Deja padding inferior para que los lotos no queden detrás de la última línea.
+ */
+export function SathyaCard({ as: Tag = 'div', lotus = true, lotusPadding = true, className, children, ...rest }: SathyaCardProps) {
+  return (
+    <Tag
+      className={clsx(
+        'card-sathya relative overflow-hidden',
+        lotusPadding && lotus === true && 'pb-14 sm:pb-14 md:pb-14 lg:pb-14',
+        lotusPadding && lotus === 'sm' && 'pb-8 sm:pb-8 md:pb-8 lg:pb-8',
+        className
+      )}
+      {...rest}
+    >
+      {lotus && (
+        <>
+          <CardLotus side="left" size={lotus === 'sm' ? 'sm' : 'md'} />
+          <CardLotus side="right" size={lotus === 'sm' ? 'sm' : 'md'} />
+        </>
+      )}
+      {children}
+    </Tag>
+  );
+}
+
+/* ---------------------------------------------------------------
+   SectionLotus: loto grande de esquina de sección clara, con tallo dorado curvo
+--------------------------------------------------------------- */
+/**
+ * Loto decorativo FUERA de las tarjetas, en la esquina superior de una sección clara (detrás del contenido).
+ * Pétalos translúcidos con contorno dorado y un tallo dorado fino que baja por el costado.
+ * En móvil solo se muestra el de la izquierda, más pequeño y sin tallo (para no cruzarse con los títulos).
+ */
+export function SectionLotus({ side, className }: { side: 'left' | 'right'; className?: string }) {
+  return (
+    <span
+      className={clsx(
+        'pointer-events-none absolute top-3 z-0 w-[76px] sm:top-6 sm:w-[170px] lg:w-[220px]',
+        side === 'left' ? '-left-6 sm:-left-8' : 'hidden -right-6 -scale-x-100 sm:block sm:-right-8',
+        className
+      )}
+      aria-hidden="true"
+    >
+      {/* Tallo dorado curvo que baja por el costado de la sección */}
+      <svg
+        viewBox="0 0 60 260"
+        className="absolute left-[38%] top-[88%] hidden h-[230%] w-[34%] overflow-visible drop-shadow-[0_0_4px_rgba(243,214,138,0.7)] sm:block"
+        fill="none"
+      >
+        <path d="M44 0C40 60 8 90 14 150C19 200 40 220 30 260" stroke="#C9963F" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M24 118C36 112 48 116 56 128C44 132 32 130 24 118Z" fill="#F3D68A" fillOpacity="0.55" stroke="#C9963F" strokeWidth="0.8" />
+      </svg>
+      <span className="lotus-glow absolute bottom-0 left-1/2 h-[80%] w-[80%] -translate-x-1/2 opacity-70" />
+      <Lotus variant="section" className="relative block w-full drop-shadow-[0_0_8px_rgba(201,179,230,0.55)]" />
     </span>
   );
 }

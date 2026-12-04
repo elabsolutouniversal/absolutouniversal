@@ -1,11 +1,11 @@
-import { Button, SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto, SathyaCard } from '@/components/sathya';
 import type { Servicio } from '@/data/servicios/servicios';
 
 type ServicioCardProps = Servicio;
 
 export default function ServicioCard({ title, slug, image, focalPoint, zoom, lotus, description }: ServicioCardProps) {
   return (
-    <article className="card-gold group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(91,42,134,0.55)]">
+    <SathyaCard as="article" className="group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(91,42,134,0.55)]">
       {/* Imagen */}
       <div className="relative mx-3 mt-3 aspect-[4/3]">
         <SathyaPhoto
@@ -28,6 +28,6 @@ export default function ServicioCard({ title, slug, image, focalPoint, zoom, lot
           Conocer más
         </Button>
       </div>
-    </article>
+    </SathyaCard>
   );
 }

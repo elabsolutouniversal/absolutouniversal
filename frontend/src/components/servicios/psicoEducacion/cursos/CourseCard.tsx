@@ -2,14 +2,14 @@
 import React from 'react';
 import { BookOpen } from 'lucide-react';
 import { Course } from '@/types/servicios/cursos';
-import { Button, SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto, SathyaCard } from '@/components/sathya';
 
 interface CourseCardProps {
   course: Course;
 }
 
 const CourseCard: React.FC<CourseCardProps> = ({ course }) => (
-  <article className="card-gold group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+  <SathyaCard as="article" className="group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
     <div className="relative mx-3 mt-3 h-52">
       <SathyaPhoto
         src={course.image}
@@ -44,7 +44,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course }) => (
         </Button>
       </div>
     </div>
-  </article>
+  </SathyaCard>
 );
 
 export default CourseCard;

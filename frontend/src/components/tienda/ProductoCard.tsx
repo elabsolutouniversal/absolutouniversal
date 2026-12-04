@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Button, SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto, SathyaCard } from '@/components/sathya';
 import clsx from 'clsx';
 import { ShoppingCart, Star, Tag } from 'lucide-react';
 import { Producto } from '@/data/tienda/productos';
@@ -36,7 +36,7 @@ export default function ProductoCard({ producto, onProductoAgregado }: ProductoC
   };
 
   return (
-    <article className="card-gold group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+    <SathyaCard as="article" className="group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
       {/* Imagen del producto */}
       <div className="relative mx-3 mt-3 h-52">
         <SathyaPhoto
@@ -124,6 +124,6 @@ export default function ProductoCard({ producto, onProductoAgregado }: ProductoC
           <p className="mt-2 text-center text-sm font-semibold text-amethyst">{cantidadEnCarrito} en tu carrito</p>
         )}
       </div>
-    </article>
+    </SathyaCard>
   );
 }

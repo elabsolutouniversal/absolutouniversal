@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { Check } from 'lucide-react';
+import { SectionLotus } from './cards';
 import { Divider } from './Divider';
 import { GoldParticles, SmokeWisps } from './ornaments';
 import { Reveal } from './Reveal';
@@ -27,6 +28,8 @@ type SectionProps = {
   id?: string;
   className?: string;
   containerClassName?: string;
+  /** Lotos grandes con tallo dorado en las esquinas superiores (por defecto, en las secciones claras) */
+  lotus?: boolean;
   'aria-label'?: string;
 };
 
@@ -37,11 +40,18 @@ export function Section({
   id,
   className,
   containerClassName,
+  lotus = tone !== 'cosmic',
   ...rest
 }: SectionProps) {
   return (
     <section id={id} aria-label={rest['aria-label']} className={clsx('relative overflow-hidden py-16 sm:py-20', TONES[tone], className)}>
       {tone === 'cosmic' && <GoldParticles />}
+      {lotus && (
+        <>
+          <SectionLotus side="left" />
+          <SectionLotus side="right" />
+        </>
+      )}
       <div className={clsx('relative mx-auto px-4 sm:px-6', WIDTHS[width], containerClassName)}>{children}</div>
     </section>
   );

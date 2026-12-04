@@ -8,6 +8,7 @@ import { Lotus } from '../ornaments';
 import { SectionTitle } from '../SectionTitle';
 import { usePagination } from '@/hooks/usePagination';
 import { ITestimonio } from '@/types/testimonios/testimonio';
+import { SathyaCard } from '@/components/sathya';
 
 function Stars({ rating, className }: { rating: number; className?: string }) {
   return (
@@ -38,7 +39,7 @@ function TestimonialCard({ testimonio }: { testimonio: ITestimonio }) {
     .toUpperCase();
 
   return (
-    <article className="card-gold flex h-full flex-col p-6 sm:p-7">
+    <SathyaCard as="article" className="flex h-full flex-col p-6 sm:p-7">
       <div className="flex items-start justify-between">
         <Quote className="h-8 w-8 text-lavender" aria-hidden="true" />
         <Stars rating={testimonio.rating ?? 5} />
@@ -74,7 +75,7 @@ function TestimonialCard({ testimonio }: { testimonio: ITestimonio }) {
           )}
         </div>
       </footer>
-    </article>
+    </SathyaCard>
   );
 }
 

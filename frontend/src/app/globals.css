@@ -14,16 +14,16 @@
   --color-amethyst: #5B2A86;
   --color-lavender: #C9B3E6;
   --color-lavender-soft: #E6DAF4;
-  /* Fondos claros */
-  --color-cream: #F7F1EA;
-  --color-ivory: #FCF9F4;
+  /* Fondos claros: marfil CLARO, casi blanco cálido (tokens en styles/sathya.css) */
+  --color-cream: var(--ivory-light-2);
+  --color-ivory: var(--ivory-light);
   /* Dorado (degradado #C9963F → #F3D68A) */
   --color-gold: #C9963F;
   --color-gold-light: #F3D68A;
   --color-gold-deep: #8A6420;
-  /* Texto */
-  --color-ink: #2A1240;
-  --color-ink-soft: #4E3F5E;
+  /* Texto: por variable, para que las tarjetas claras usen sus morados (#5A2A6B / #6B4A70) */
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
 
   --font-display: var(--font-cinzel), 'Cinzel', Georgia, serif;
   --font-accent: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
@@ -34,7 +34,7 @@
    El resto del sistema (botones, tarjetas, fondos, animaciones) está en styles/sathya.css. */
 @layer base {
   body {
-    background-color: #FCF9F4;
+    background-color: var(--ivory-light);
     color: #2A1240;
     font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
     line-height: 1.6;

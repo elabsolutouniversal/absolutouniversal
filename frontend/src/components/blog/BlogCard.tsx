@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Calendar, Tag, ArrowRight, Clock } from 'lucide-react';
-import { Button, SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto, SathyaCard } from '@/components/sathya';
 import { BlogCardProps } from '@/types/blog';
 
 const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
@@ -22,7 +22,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
   };
 
   return (
-    <article className="card-gold group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+    <SathyaCard as="article" className="group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
       <div className={post.imagen ? 'relative mx-3 mt-3 aspect-video' : 'relative aspect-video overflow-hidden rounded-t-[1.2rem] bg-cosmic'}>
         {post.imagen ? (
           <SathyaPhoto
@@ -82,7 +82,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
           </Button>
         </div>
       </div>
-    </article>
+    </SathyaCard>
   );
 };
 
