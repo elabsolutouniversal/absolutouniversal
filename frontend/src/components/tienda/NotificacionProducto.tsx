@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto } from '@/components/sathya';
 import { CheckCircle, ShoppingCart, X } from 'lucide-react';
 
 interface NotificacionProductoProps {
@@ -65,18 +65,17 @@ export default function NotificacionProducto({ producto, onClose, onVerCarrito }
             </div>
 
             <div className="mt-3 flex items-center gap-2">
-              <button
-                type="button"
+              <Button
+                size="sm"
                 onClick={() => {
                   if (onVerCarrito) onVerCarrito();
                   setIsVisible(false);
                   setTimeout(onClose, 300);
                 }}
-                className="btn-sathya btn-sathya-sm"
+                icon={<ShoppingCart className="h-4 w-4" aria-hidden="true" />}
               >
-                <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
                 Vista Rápida
-              </button>
+              </Button>
             </div>
           </div>
 

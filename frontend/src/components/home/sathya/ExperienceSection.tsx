@@ -1,5 +1,4 @@
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import Link from 'next/link';
 import {
   Button,
   Divider,
@@ -33,9 +32,9 @@ export default function ExperienceSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <header className="text-center">
           {/* Elemento principal del encabezado: pill dorado que lleva a la página del Método SATHYA */}
-          <Link href="/servicios/sanacion-integrativa-holistica" className="btn-premium">
+          <Button href="/servicios/sanacion-integrativa-holistica" size="xl">
             Paquete Integral Premium
-          </Link>
+          </Button>
           <h2
             id="metodo-sathya-titulo"
             className="text-gold-gradient mt-6 font-display text-[1.6rem] leading-tight tracking-[0.12em] drop-shadow-[0_0_18px_rgba(243,214,138,0.25)] sm:text-3xl"

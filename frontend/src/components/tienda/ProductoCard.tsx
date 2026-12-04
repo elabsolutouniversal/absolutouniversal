@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto } from '@/components/sathya';
 import clsx from 'clsx';
 import { ShoppingCart, Star, Tag } from 'lucide-react';
 import { Producto } from '@/data/tienda/productos';
@@ -110,15 +110,14 @@ export default function ProductoCard({ producto, onProductoAgregado }: ProductoC
         </div>
 
         {/* Botón de agregar al carrito */}
-        <button
-          type="button"
+        <Button
           onClick={handleAgregarProducto}
           disabled={producto.stock === 0}
-          className="btn-sathya w-full disabled:cursor-not-allowed disabled:opacity-55"
+          className="w-full"
+          icon={<ShoppingCart className="h-5 w-5" aria-hidden="true" />}
         >
-          <ShoppingCart className="h-5 w-5" aria-hidden="true" />
           {producto.stock === 0 ? 'Agotado' : cantidadEnCarrito > 0 ? `Agregado (${cantidadEnCarrito})` : 'Agregar al Carrito'}
-        </button>
+        </Button>
 
         {/* Indicador de cantidad en carrito */}
         {cantidadEnCarrito > 0 && (

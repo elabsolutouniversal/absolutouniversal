@@ -3,12 +3,15 @@ import clsx from 'clsx';
 import { CalendarDays, ChevronRight } from 'lucide-react';
 import { WHATSAPP_BOOKING_URL } from '@/constants/booking';
 
-type ButtonProps = {
-  href: string;
+type CommonProps = {
   children: React.ReactNode;
-  /** `gold`: pill dorado principal · `outline`: contorno dorado para fondos oscuros */
+  /**
+   * Se mantiene por compatibilidad: todos los botones usan el mismo pill dorado brillante
+   * (formato de "PAQUETE INTEGRAL PREMIUM"), también los que antes eran de contorno.
+   */
   variant?: 'gold' | 'outline';
-  size?: 'sm' | 'md' | 'lg';
+  /** `xl`: el botón grande de encabezado ("PAQUETE INTEGRAL PREMIUM") */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   /** Muestra el ícono de calendario a la izquierda */
   calendar?: boolean;
   /** Ícono propio a la izquierda (en lugar del calendario) */
@@ -17,52 +20,76 @@ type ButtonProps = {
   iconEnd?: React.ReactNode;
   /** Muestra la flecha a la derecha */
   arrow?: boolean;
-  /** Abre en una pestaña nueva (enlaces externos) */
-  external?: boolean;
   className?: string;
   'aria-label'?: string;
+};
+
+type LinkButtonProps = CommonProps & {
+  /** Con href es un enlace (<Link> para rutas internas, <a> para externas o anclas) */
+  href: string;
+  /** Abre en una pestaña nueva (enlaces externos) */
+  external?: boolean;
+  onClick?: () => void;
+  type?: never;
+  disabled?: never;
+};
+
+type ActionButtonProps = CommonProps & {
+  /** Sin href es un <button> (formularios y acciones) */
+  href?: undefined;
+  external?: never;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
   onClick?: () => void;
 };
 
-/** Botón "pill" del sistema SATHYA. Usa <Link> para rutas internas y <a> para externas o anclas. */
-export function Button({
-  href,
-  children,
-  variant = 'gold',
-  size = 'md',
-  calendar = false,
-  icon,
-  iconEnd,
-  arrow = false,
-  external = false,
-  className,
-  onClick,
-  ...rest
-}: ButtonProps) {
-  const classes = clsx(
-    variant === 'gold' ? 'btn-sathya' : 'btn-sathya-outline',
-    variant === 'gold' && size === 'sm' && 'btn-sathya-sm',
-    variant === 'gold' && size === 'lg' && 'btn-sathya-lg',
-    className
-  );
+type ButtonProps = LinkButtonProps | ActionButtonProps;
+
+const SIZE_CLASS = {
+  sm: 'btn-sathya-sm',
+  md: undefined,
+  lg: 'btn-sathya-lg',
+  xl: 'btn-premium',
+};
+
+/** Botón del sistema SATHYA: pill dorado brillante, texto Cinzel en mayúsculas, ciruela oscuro. Uno solo para todo el sitio. */
+export function Button(props: ButtonProps) {
+  const { children, size = 'md', calendar = false, icon, iconEnd, arrow = false, className, onClick } = props;
+  const classes = clsx('btn-sathya', SIZE_CLASS[size], className);
+  const iconSize = size === 'sm' ? 'h-4 w-4' : 'h-5 w-5';
 
   const content = (
     <>
-      {calendar && <CalendarDays className={size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'} aria-hidden="true" />}
+      {calendar && <CalendarDays className={iconSize} aria-hidden="true" />}
       {icon}
       <span>{children}</span>
-      {arrow && <ChevronRight className="h-4 w-4" aria-hidden="true" />}
+      {arrow && <ChevronRight className={iconSize} aria-hidden="true" />}
       {iconEnd}
     </>
   );
 
+  if (props.href === undefined) {
+    return (
+      <button
+        type={props.type ?? 'button'}
+        disabled={props.disabled}
+        className={classes}
+        onClick={onClick}
+        aria-label={props['aria-label']}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  const { href, external = false } = props;
   if (external || !href.startsWith('/')) {
     return (
       <a
         href={href}
         className={classes}
         onClick={onClick}
-        aria-label={rest['aria-label']}
+        aria-label={props['aria-label']}
         {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
       >
         {content}
@@ -71,7 +98,7 @@ export function Button({
   }
 
   return (
-    <Link href={href} className={classes} onClick={onClick} aria-label={rest['aria-label']}>
+    <Link href={href} className={classes} onClick={onClick} aria-label={props['aria-label']}>
       {content}
     </Link>
   );
@@ -81,7 +108,7 @@ export function Button({
 export function BookingButton({
   children = 'Reservar Sesión',
   ...props
-}: Omit<ButtonProps, 'href' | 'external' | 'children'> & { children?: React.ReactNode }) {
+}: Omit<CommonProps, 'children'> & { children?: React.ReactNode; onClick?: () => void }) {
   return (
     <Button
       href={WHATSAPP_BOOKING_URL}

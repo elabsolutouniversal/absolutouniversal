@@ -4,7 +4,7 @@ import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import clsx from 'clsx';
 import { Check, ShieldCheck } from 'lucide-react';
 import { therapiesData } from '@/data/pricingTerapies/therapies';
-import { Divider, IconBadge, Reveal, Section } from '@/components/sathya';
+import { Button, Divider, IconBadge, Reveal, Section } from '@/components/sathya';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import type {
   TherapyPricingProps,
@@ -82,17 +82,12 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           </dl>
 
           <div className="space-y-3">
-            <button type="button" onClick={() => onConfirm(selectedPackage)} className="btn-sathya w-full">
-              <WhatsAppIcon className="h-5 w-5" />
+            <Button onClick={() => onConfirm(selectedPackage)} className="w-full" icon={<WhatsAppIcon className="h-5 w-5" />}>
               Confirmar por WhatsApp
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-full rounded-full border border-gold/70 px-6 py-3 font-semibold text-ink transition-colors hover:bg-gold/10"
-            >
+            </Button>
+            <Button onClick={onClose} className="w-full">
               Volver atrás
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -165,9 +160,9 @@ const PackageCard: React.FC<PackageCardProps> = ({
           </ul>
         </div>
 
-        <button type="button" onClick={() => onSelect(pkg, therapyName, therapyId)} className="btn-sathya mt-auto w-full">
+        <Button onClick={() => onSelect(pkg, therapyName, therapyId)} className="mt-auto w-full">
           Reservar ahora
-        </button>
+        </Button>
       </div>
     </article>
   );

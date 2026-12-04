@@ -10,6 +10,7 @@ import NotificacionProducto from './NotificacionProducto';
 import MiniCarrito from './MiniCarrito';
 
 import { useCarrito } from '@/contexts/CarritoContext';
+import { Button } from '@/components/sathya';
 
 export default function TiendaPrincipal() {
   const [categoriaActiva, setCategoriaActiva] = useState<string>('todas');
@@ -230,16 +231,14 @@ export default function TiendaPrincipal() {
             <p className="mb-6 text-ink-soft">
               Intenta ajustar los filtros o la búsqueda
             </p>
-            <button
-              type="button"
+            <Button
               onClick={() => {
                 setBusqueda('');
                 setCategoriaActiva('todas');
               }}
-              className="btn-sathya"
             >
               Limpiar filtros
-            </button>
+            </Button>
           </div>
         )}
       </div>

@@ -6,7 +6,7 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import AccordionItem from './AccordionItem';
 import { penduloData, galleryData } from '@/data/servicios/pendulo';
 import SimpleGallery from './SimpleGalery';
-import { GoldParticles, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
+import { Button, GoldParticles, IconBadge, PageHero, Reveal, Section } from '@/components/sathya';
 
 const BENEFIT_ICONS = [Sparkles, RefreshCw, Shield, Zap, HeartPulse, Cross, Sun, Brain, EyeOff, Moon, HeartPulse];
 
@@ -91,14 +91,9 @@ export default function PenduloHebreo() {
                 <p className="mb-6 font-accent text-xl italic leading-relaxed text-cream sm:text-2xl">
                   Agenda una sesión y comienza tu camino hacia el equilibrio y sanación integral.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => window.open(penduloData.ctaButton.link, '_blank', 'noopener,noreferrer')}
-                  className="btn-sathya btn-sathya-lg"
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
+                <Button href={penduloData.ctaButton.link} external size="lg" icon={<WhatsAppIcon className="h-5 w-5" />}>
                   {penduloData.ctaButton.text}
-                </button>
+                </Button>
               </div>
             </div>
           </Reveal>

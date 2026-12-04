@@ -367,96 +367,31 @@
     box-shadow: 0 0 0 3px rgba(243, 214, 138, 0.45);
   }
 
-  /* ---------- Botón "pill" dorado ---------- */
-  .btn-sathya {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    overflow: hidden;
-    isolation: isolate;
-    padding: 0.8rem 1.6rem;
-    border: 1px solid #F3D68A;
-    border-radius: 9999px;
-    /* el tramo más oscuro (#C9963F) mantiene contraste 6.3:1 con el texto #2A1240 */
-    background: linear-gradient(180deg, #FAE8B0 0%, #EBC97E 45%, #C9963F 100%);
-    color: #2A1240;
-    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.35),
-      0 6px 18px -6px rgba(201, 150, 63, 0.6);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  /* Brillo que recorre el botón al pasar el cursor */
-  .btn-sathya::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.8s ease;
-  }
-
-  .btn-sathya:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.8),
-      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.3),
-      0 10px 28px -6px rgba(243, 214, 138, 0.75);
-  }
-
-  .btn-sathya:hover::after {
-    transform: translateX(120%);
-  }
-
-  .btn-sathya:focus-visible,
-  .btn-sathya-outline:focus-visible {
-    outline: 2px solid #F3D68A;
-    outline-offset: 3px;
-  }
-
-  .btn-sathya svg {
-    flex-shrink: 0;
-  }
-
-  .btn-sathya-sm {
-    padding: 0.55rem 1.15rem;
-    font-size: 0.95rem;
-  }
-
-  .btn-sathya-lg {
-    padding: 0.95rem 2rem;
-    font-size: 1.15rem;
-  }
-
-  /* "Paquete Integral Premium": pill dorado grande en Cinzel, encabezado de la sección del método */
+  /* ---------- Botón del sistema SATHYA (componente Button) ----------
+     UN solo formato para todo el sitio (el de "PAQUETE INTEGRAL PREMIUM"): pill dorado con degradado
+     brillante (#C9963F → #F3D68A → #C9963F), reflejo de luz arriba, borde dorado claro y glow exterior.
+     Texto en Cinzel, mayúsculas espaciadas, ciruela #2A1240 (contraste ≥ 6.3:1 incluso sobre #C9963F).
+     Tamaños: sm · md (por defecto) · lg · xl (.btn-premium, el encabezado grande). */
+  .btn-sathya,
+  .btn-sathya-outline,
   .btn-premium {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.55rem;
     max-width: 100%;
     overflow: hidden;
     isolation: isolate;
-    padding: 0.9rem 1.5rem;
-    border: 1px solid #F3D68A;
+    padding: 0.75rem 1.6rem;
+    border: 1px solid #FCEBB8;
     border-radius: 9999px;
-    /* el tramo más oscuro (#C9963F) mantiene contraste 6.3:1 con el texto #2A1240 */
-    background: linear-gradient(135deg, #C9963F 0%, #F3D68A 50%, #C9963F 100%);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 52%),
+      linear-gradient(90deg, #C9963F 0%, #F3D68A 50%, #C9963F 100%);
     color: #2A1240;
     font-family: var(--font-cinzel), 'Cinzel', Georgia, serif;
-    font-size: 1.05rem;
+    font-size: 0.92rem;
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: 0.08em;
@@ -464,15 +399,19 @@
     text-align: center;
     text-decoration: none;
     text-wrap: balance;
+    cursor: pointer;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
       inset 0 -3px 8px -2px rgba(138, 100, 32, 0.35),
-      0 0 0 4px rgba(243, 214, 138, 0.12),
-      0 0 28px -2px rgba(243, 214, 138, 0.55),
-      0 10px 24px -8px rgba(0, 0, 0, 0.6);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+      0 0 0 3px rgba(243, 214, 138, 0.1),
+      0 0 22px -4px rgba(243, 214, 138, 0.6),
+      0 8px 20px -10px rgba(42, 18, 64, 0.55);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
   }
 
+  /* Destello que recorre el botón al pasar el cursor */
+  .btn-sathya::after,
+  .btn-sathya-outline::after,
   .btn-premium::after {
     content: '';
     position: absolute;
@@ -483,26 +422,76 @@
     transition: transform 0.9s ease;
   }
 
+  .btn-sathya:hover,
+  .btn-sathya-outline:hover,
   .btn-premium:hover {
     transform: translateY(-2px);
+    filter: brightness(1.06);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
       inset 0 -3px 8px -2px rgba(138, 100, 32, 0.3),
-      0 0 0 5px rgba(243, 214, 138, 0.18),
-      0 0 40px 0 rgba(243, 214, 138, 0.75),
-      0 12px 28px -8px rgba(0, 0, 0, 0.6);
+      0 0 0 4px rgba(243, 214, 138, 0.16),
+      0 0 34px -2px rgba(243, 214, 138, 0.8),
+      0 12px 26px -10px rgba(42, 18, 64, 0.6);
   }
 
+  .btn-sathya:hover::after,
+  .btn-sathya-outline:hover::after,
   .btn-premium:hover::after {
     transform: translateX(120%);
   }
 
+  .btn-sathya:focus-visible,
+  .btn-sathya-outline:focus-visible,
   .btn-premium:focus-visible {
-    outline: 2px solid #F3D68A;
-    outline-offset: 4px;
+    outline: 2px solid #2A1240;
+    outline-offset: 3px;
+    box-shadow:
+      0 0 0 5px #F3D68A,
+      0 0 26px -2px rgba(243, 214, 138, 0.8);
+  }
+
+  .btn-sathya:disabled {
+    cursor: not-allowed;
+    filter: saturate(0.6);
+    opacity: 0.6;
+    transform: none;
+  }
+
+  .btn-sathya svg,
+  .btn-premium svg {
+    flex-shrink: 0;
+  }
+
+  .btn-sathya-sm {
+    gap: 0.4rem;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+  }
+
+  .btn-sathya-lg {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+
+  /* xl: "PAQUETE INTEGRAL PREMIUM" (encabezado de la sección del método) */
+  .btn-premium {
+    padding: 0.9rem 1.5rem;
+    font-size: 1.05rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -3px 8px -2px rgba(138, 100, 32, 0.35),
+      0 0 0 4px rgba(243, 214, 138, 0.12),
+      0 0 28px -2px rgba(243, 214, 138, 0.55),
+      0 10px 24px -8px rgba(0, 0, 0, 0.6);
   }
 
   @media (min-width: 640px) {
+    .btn-sathya-lg {
+      font-size: 1.08rem;
+    }
+
     .btn-premium {
       padding: 1.05rem 2.6rem;
       font-size: 1.55rem;
@@ -517,25 +506,27 @@
     }
   }
 
-  /* Secundario: contorno dorado sobre fondos oscuros */
-  .btn-sathya-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.7rem 1.5rem;
-    border: 1px solid rgba(243, 214, 138, 0.7);
-    border-radius: 9999px;
-    color: #F3D68A;
-    font-family: var(--font-eb-garamond), 'EB Garamond', Georgia, serif;
-    font-size: 1rem;
-    font-weight: 500;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-sathya,
+    .btn-sathya-outline,
+    .btn-premium,
+    .btn-sathya::after,
+    .btn-sathya-outline::after,
+    .btn-premium::after {
+      transition: none;
+    }
 
-  .btn-sathya-outline:hover {
-    background-color: rgba(243, 214, 138, 0.12);
-    box-shadow: 0 0 20px -4px rgba(243, 214, 138, 0.45);
+    .btn-sathya:hover,
+    .btn-sathya-outline:hover,
+    .btn-premium:hover {
+      transform: none;
+    }
+
+    .btn-sathya:hover::after,
+    .btn-sathya-outline:hover::after,
+    .btn-premium:hover::after {
+      transform: translateX(-120%);
+    }
   }
 
   /* ---------- Entrada al hacer scroll (componente Reveal) ---------- */

@@ -7,6 +7,7 @@ import BlogCard from './BlogCard';
 import BlogModal from './BlogModal';
 import Pagination from '../ui/Pagination';
 import { categorias } from '@/data/servicios/blog';
+import { Button } from '@/components/sathya';
 
 interface BlogListProps {
   posts: BlogPost[];
@@ -155,13 +156,9 @@ const BlogList: React.FC<BlogListProps> = ({
             <p className="text-ink-soft mb-5 max-w-md mx-auto">
               Prueba con otros términos de búsqueda o elimina los filtros
             </p>
-            <button
-              onClick={resetSearch}
-              type="button"
-              className="btn-sathya btn-sathya-sm"
-            >
+            <Button size="sm" onClick={resetSearch}>
               Mostrar todos
-            </button>
+            </Button>
           </div>
         ) : (
           <>

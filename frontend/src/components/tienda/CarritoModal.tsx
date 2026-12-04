@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto } from '@/components/sathya';
 import { X, Plus, Minus, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCarrito } from '@/contexts/CarritoContext';
 
@@ -172,18 +172,19 @@ ${productos}
 
               {/* Botones */}
               <div className="space-y-3">
-                <button type="button" onClick={enviarWhatsApp} disabled={isEnviando} className="btn-sathya btn-sathya-lg w-full disabled:opacity-60">
-                  <MessageCircle className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
-                  {isEnviando ? 'Enviando...' : 'Comprar por WhatsApp'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={limpiarCarrito}
-                  className="w-full rounded-full border border-gold/70 px-4 py-2.5 font-semibold text-ink transition-colors hover:bg-gold/10 md:py-3"
+                <Button
+                  size="lg"
+                  onClick={enviarWhatsApp}
+                  disabled={isEnviando}
+                  className="w-full"
+                  icon={<MessageCircle className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />}
                 >
+                  {isEnviando ? 'Enviando...' : 'Comprar por WhatsApp'}
+                </Button>
+
+                <Button onClick={limpiarCarrito} className="w-full">
                   Limpiar Carrito
-                </button>
+                </Button>
               </div>
             </div>
           )}

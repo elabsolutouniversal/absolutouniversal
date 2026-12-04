@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { CalendarDays, ChevronRight, Clock, Sparkles } from 'lucide-react';
+import { Clock, Sparkles } from 'lucide-react';
 import { premiumPackage } from '@/data/paquetePremium';
 import { sesiones5Pasos as sesiones } from '@/data/servicios/terapia-holistica-integrativa/terapia-integrativa-holistica';
 import { Button, CheckList, Divider, GoldParticles, IconBadge, Reveal, Section, SectionTitle } from '@/components/sathya';
@@ -81,17 +81,17 @@ const SanacionEnergetica = () => {
 
       {/* Reserva del Paquete Integral Premium: precio y mensaje salen de data/paquetePremium.ts */}
       <div className="mt-12 flex justify-center">
-        <a
+        <Button
           href={premiumPackage.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-premium gap-3 !normal-case sm:!text-[1.35rem] lg:!text-[1.5rem]"
+          external
+          size="xl"
+          calendar
+          arrow
+          className="sm:!text-[1.3rem] lg:!text-[1.45rem]"
           aria-label={`${premiumPackage.buttonLabel} por WhatsApp (se abre en una pestaña nueva)`}
         >
-          <CalendarDays className="h-6 w-6 shrink-0" aria-hidden="true" />
-          <span>{premiumPackage.buttonLabel}</span>
-          <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-        </a>
+          {premiumPackage.buttonLabel}
+        </Button>
       </div>
 
       {/* Tratamiento Personalizado: destino de "Profundizar" (etapa 3 del home).

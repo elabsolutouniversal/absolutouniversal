@@ -1,6 +1,6 @@
 import React from 'react';
 import { User, Lock, Eye, LogIn } from 'lucide-react';
-import { Divider, GoldParticles, IconBadge } from '@/components/sathya';
+import { Button, Divider, GoldParticles, IconBadge } from '@/components/sathya';
 
 const labelClass = 'flex items-center text-sm font-semibold text-ink';
 const iconInField = 'absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-amethyst';
@@ -73,10 +73,9 @@ export default function IntranetLogin() {
             </div>
 
             {/* Login Button */}
-            <button type="submit" className="btn-sathya w-full">
-              <LogIn className="h-5 w-5" aria-hidden="true" />
+            <Button type="submit" className="w-full" icon={<LogIn className="h-5 w-5" aria-hidden="true" />}>
               Iniciar Sesión
-            </button>
+            </Button>
           </form>
 
           {/* Divider */}
@@ -88,10 +87,16 @@ export default function IntranetLogin() {
 
           {/* Alternative Login */}
           <div className="space-y-3">
-            <button className="flex w-full items-center justify-center gap-3 rounded-full border border-gold/60 px-4 py-3 font-semibold text-ink transition-colors hover:bg-gold/10">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amethyst text-xs font-bold text-cream">G</span>
+            <Button
+              className="w-full"
+              icon={
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#2A1240] text-xs font-bold text-cream" aria-hidden="true">
+                  G
+                </span>
+              }
+            >
               Continuar con Google
-            </button>
+            </Button>
           </div>
         </div>
 

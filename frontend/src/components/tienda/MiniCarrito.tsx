@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto } from '@/components/sathya';
 import { ShoppingBag, X, Plus, Minus, Trash2 } from 'lucide-react';
 import { useCarrito } from '@/contexts/CarritoContext';
 
@@ -105,9 +105,9 @@ export default function MiniCarrito({ isVisible, onToggle, onOpenCarritoCompleto
           <span className="font-display text-lg text-amethyst">{formatearPrecio(state.total)}</span>
         </div>
 
-        <button type="button" onClick={onOpenCarritoCompleto} className="btn-sathya btn-sathya-sm w-full">
+        <Button size="sm" onClick={onOpenCarritoCompleto} className="w-full">
           Ver Carrito Completo
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { Send } from 'lucide-react';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { serviciosContacto } from '@/data/contacto';
 import { buildContactoWhatsAppUrl, type ContactoDatos } from './whatsappMessage';
+import { Button } from '@/components/sathya';
 
 type Campo = keyof ContactoDatos;
 type Errores = Partial<Record<Campo, string>>;
@@ -179,10 +180,9 @@ export default function ContactForm() {
         <span aria-hidden="true">*</span> Campos obligatorios
       </p>
 
-      <button type="submit" className="btn-sathya btn-sathya-lg w-full sm:w-auto">
-        <Send className="h-5 w-5" aria-hidden="true" />
+      <Button type="submit" size="lg" className="w-full sm:w-auto" icon={<Send className="h-5 w-5" aria-hidden="true" />}>
         Enviar por WhatsApp
-      </button>
+      </Button>
 
       <div aria-live="polite">
         {enlace && (

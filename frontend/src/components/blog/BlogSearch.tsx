@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Filter, X } from 'lucide-react';
 import { BlogSearchProps, BlogSearchFilters } from '@/types/blog';
+import { Button } from '@/components/sathya';
 
 const BlogSearchComponent: React.FC<BlogSearchProps> = ({
   onSearch,
@@ -140,14 +141,9 @@ const BlogSearchComponent: React.FC<BlogSearchProps> = ({
         </div>
 
         {hasActiveFilters && (
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="btn-sathya btn-sathya-sm"
-          >
-            <X className="w-4 h-4" />
-            <span>Limpiar filtros</span>
-          </button>
+          <Button size="sm" onClick={clearFilters} icon={<X className="h-4 w-4" aria-hidden="true" />}>
+            Limpiar filtros
+          </Button>
         )}
       </div>
     </div>

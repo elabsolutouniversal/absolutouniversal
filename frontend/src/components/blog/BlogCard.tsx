@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Calendar, Tag, ArrowRight, Clock } from 'lucide-react';
-import { SathyaPhoto } from '@/components/sathya';
+import { Button, SathyaPhoto } from '@/components/sathya';
 import { BlogCardProps } from '@/types/blog';
 
 const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
@@ -77,10 +77,9 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, onReadMore }) => {
             {getReadingTime(post.contenido)} min
           </span>
 
-          <button type="button" onClick={() => onReadMore(post.id)} className="btn-sathya btn-sathya-sm">
+          <Button size="sm" onClick={() => onReadMore(post.id)} iconEnd={<ArrowRight className="h-4 w-4" aria-hidden="true" />}>
             Leer
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
     </article>

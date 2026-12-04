@@ -4,7 +4,7 @@ import React from 'react';
 import { SITE_LOGO_ALT, SITE_LOGO_URL } from '@/constants/siteLogo';
 import Image from 'next/image';
 import { Facebook, Instagram } from 'lucide-react';
-import { Divider, IconBadge, SathyaPhoto } from '@/components/sathya';
+import { Button, Divider, SathyaPhoto } from '@/components/sathya';
 
 // Iconos TikTok y YouTube
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -60,17 +60,15 @@ export default function SocialAside() {
       <ul className="space-y-3">
         {SOCIAL_LINKS.map(({ name, href, Icon }) => (
           <li key={name}>
-            <a
+            <Button
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-gold-dark flex items-center gap-3 px-4 py-2.5 font-semibold text-gold-light transition-transform hover:-translate-y-0.5"
+              external
+              className="w-full"
+              icon={<Icon className="h-5 w-5" />}
+              aria-label={`${name} (se abre en una pestaña nueva)`}
             >
-              <IconBadge size="sm" className="!h-9 !w-9 [&>svg]:!h-4 [&>svg]:!w-4">
-                <Icon className="h-4 w-4" />
-              </IconBadge>
               {name}
-            </a>
+            </Button>
           </li>
         ))}
       </ul>
@@ -97,7 +95,9 @@ export default function SocialAside() {
         <h4 className="mb-2 font-semibold text-ink">Newsletter semanal</h4>
         <form onSubmit={handleSubmit} className="space-y-3">
           <input type="email" placeholder="Tu email" aria-label="Tu email" className="input-sathya" />
-          <button className="btn-sathya w-full">Suscribirme</button>
+          <Button type="submit" className="w-full">
+            Suscribirme
+          </Button>
         </form>
       </div>
     </aside>

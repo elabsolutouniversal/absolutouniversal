@@ -13,7 +13,7 @@ import TarotGallery from '@/components/servicios/tarotPredictivo/TarotGallery';
 import ImageModal from '@/components/servicios/tarotPredictivo/ImageModal';
 import ServicesSection from '@/components/servicios/tarotPredictivo/ServicesSection';
 import AudienceSection from '@/components/servicios/tarotPredictivo/AudienceSection';
-import { IconBadge, Reveal, Section } from '@/components/sathya';
+import { Button, IconBadge, Reveal, Section } from '@/components/sathya';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 const INCLUYE = [
@@ -100,10 +100,9 @@ const TarotAkashico: React.FC = () => {
                 </ul>
               </div>
 
-              <button type="button" onClick={handleBooking} className="btn-sathya w-full">
-                <WhatsAppIcon className="h-5 w-5" />
+              <Button onClick={handleBooking} className="w-full" icon={<WhatsAppIcon className="h-5 w-5" />}>
                 Reservar Sesión por WhatsApp
-              </button>
+              </Button>
             </div>
           </article>
         </Reveal>
