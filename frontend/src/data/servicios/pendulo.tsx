@@ -183,8 +183,7 @@ export const terapiaEnAccion: GalleryData = {
       url: "/images/pendulo-hebreo-mapa-corporal.jpeg",
       alt: "Péndulo hebreo sobre el mapa del cuerpo humano",
       title: "Tratamiento con Péndulo Hebreo",
-      // TODO: confirmar el texto con la clienta
-      description: "El péndulo hebreo se trabaja sobre el mapa del cuerpo para limpiar y equilibrar cada zona.",
+      description: "El Péndulo Hebreo trabaja sobre el campo electromagnético del cuerpo para limpiar y equilibrar cada zona.",
       // foto horizontal recortada a 4:5: el péndulo está un poco a la derecha del centro
       focalPoint: "54% 35%",
       lotus: "left",
