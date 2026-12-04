@@ -31,8 +31,9 @@ export default function SathyaHero() {
           </p>
           <Divider className="mt-4" />
           {/* Frase corta: un poco más grande y destacada que un párrafo normal */}
-          <p className="mx-auto mt-5 max-w-xl text-balance text-[1.35rem] font-medium leading-snug text-cream sm:text-[1.6rem]">
-            {heroContent.description}
+          <p className="mx-auto mt-5 max-w-xl text-[1.3rem] font-medium leading-snug text-cream sm:text-[1.6rem] lg:text-[1.85rem]">
+            <span className="block">{heroContent.description[0]}</span>
+            <span className="block italic text-gold-light/90">{heroContent.description[1]}</span>
           </p>
           {/* Baja con desplazamiento suave al paquete; el "Reservar Sesión" del header sigue yendo a WhatsApp */}
           <Button

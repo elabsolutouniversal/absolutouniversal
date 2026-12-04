@@ -4,7 +4,8 @@ export const heroContent = {
   titleTop: 'MÉTODO',
   titleBottom: 'SATHYA',
   subtitle: ['Sanación Transpersonal', 'Holística y Akasha'],
-  description: 'Todo volverá a estar bien, te acompaño en el proceso.',
+  // Frase en dos líneas: la segunda va en itálica dorada
+  description: ['Todo volverá a estar bien', '¿Te acompaño en el proceso?'],
   // Foto recortada sin fondo (PNG con transparencia). Si el archivo existe en public/, el hero la usa;
   // si no, usa `image` con una máscara radial difuminada.
   cutoutImage: '/images/hero-dahiana.png',
