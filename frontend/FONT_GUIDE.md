@@ -6,7 +6,7 @@ No hay cursiva global: el texto es recto y la cursiva se aplica solo donde se in
 | Uso | Fuente | Clase de Tailwind | Variable CSS |
 | --- | --- | --- | --- |
 | Títulos (mayúsculas clásicas) | Cinzel 400, 500 y 600 | `font-display` | `--font-cinzel` |
-| Subtítulos, citas y frases destacadas (en cursiva) | Cormorant Garamond 400 y 500, solo itálica | `font-accent italic` | `--font-cormorant` |
+| Subtítulos, citas y frases (en cursiva); títulos de tarjetas de servicios y de "Nuestros Servicios" (recta, 600) | Cormorant Garamond 400–600, normal e itálica | `font-accent italic` · `font-accent font-semibold` | `--font-cormorant` |
 | Texto corrido, botones y formularios | EB Garamond 400, 500 y 600, sin cursiva | `font-body` (es la fuente por defecto) | `--font-eb-garamond` |
 
 Se cargan solo los pesos y estilos que se usan. Las tres son fuentes variables: cada estilo es un

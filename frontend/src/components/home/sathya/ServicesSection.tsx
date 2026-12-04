@@ -17,13 +17,14 @@ const ICONS: Record<HomeServiceIcon, React.ReactNode> = {
 
 export default function ServicesSection() {
   return (
-    <section className="bg-cream-paper relative overflow-hidden py-16 sm:py-20" id="servicios">
-      <Lotus variant="line" className="pointer-events-none absolute -left-12 top-4 hidden w-60 -rotate-12 text-lavender/70 sm:block" />
-      <Lotus variant="line" className="pointer-events-none absolute -right-12 top-4 hidden w-60 rotate-12 text-lavender/70 sm:block" />
+    <section className="relative overflow-hidden bg-[#F8F3EA] py-14 sm:py-16" id="servicios">
+      {/* Lotos grandes y tenues en las esquinas superiores */}
+      <Lotus variant="soft" className="pointer-events-none absolute -left-16 -top-2 hidden w-80 -rotate-12 opacity-45 sm:block" />
+      <Lotus variant="soft" className="pointer-events-none absolute -right-16 -top-2 hidden w-80 rotate-12 opacity-45 sm:block" />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionTitle title="Nuestros Servicios" sideLines />
-        <div className="mt-12 grid gap-7 md:grid-cols-3 lg:gap-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <SectionTitle title="Nuestros Servicios" titleFont="serif" sideLines />
+        <div className="mt-10 grid gap-7 md:grid-cols-3 lg:gap-8">
           {homeServices.map((service, i) => (
             <Reveal key={service.href + service.title} delay={i * 0.12} className="h-full">
               <ServiceCard

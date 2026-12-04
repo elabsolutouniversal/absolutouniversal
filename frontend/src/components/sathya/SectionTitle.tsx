@@ -12,6 +12,8 @@ type SectionTitleProps = {
   as?: 'h1' | 'h2' | 'h3';
   /** Líneas doradas a los lados del título (solo desde md) */
   sideLines?: boolean;
+  /** `display`: Cinzel (mayúsculas clásicas) · `serif`: Cormorant semibold recta, en tipo oración */
+  titleFont?: 'display' | 'serif';
   className?: string;
   titleClassName?: string;
 };
@@ -23,6 +25,7 @@ export function SectionTitle({
   tone = 'light',
   as: Heading = 'h2',
   sideLines = false,
+  titleFont = 'display',
   className,
   titleClassName,
 }: SectionTitleProps) {
@@ -46,7 +49,9 @@ export function SectionTitle({
         {sideLines && <span className="hidden h-px w-28 bg-gradient-to-r from-transparent to-gold md:block lg:w-40" aria-hidden="true" />}
         <Heading
           className={clsx(
-            'font-display text-[2rem] leading-tight sm:text-4xl lg:text-5xl',
+            titleFont === 'serif'
+              ? 'font-accent text-[2.75rem] font-semibold leading-tight sm:text-[3.4rem] lg:text-[4rem]'
+              : 'font-display text-[2rem] leading-tight sm:text-4xl lg:text-5xl',
             dark ? 'text-gold-gradient drop-shadow-[0_0_18px_rgba(243,214,138,0.25)]' : 'text-ink',
             titleClassName
           )}

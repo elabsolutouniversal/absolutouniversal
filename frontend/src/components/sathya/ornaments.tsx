@@ -68,8 +68,27 @@ const LOTUS_PETALS: { angle: number; h: number; w: number; layer: number }[] = [
  * - `filled`: pétalos lavanda con degradado y filo dorado (hero, banda de cierre).
  * - `line`: solo contorno, para esquinas de tarjetas y fondos crema (usa currentColor).
  */
-export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 'filled' | 'line' }) {
+export function Lotus({ className, variant = 'filled' }: SvgProps & { variant?: 'filled' | 'line' | 'soft' }) {
   const id = useId();
+  if (variant === 'soft') {
+    // Relleno lavanda translúcido con filo un poco más intenso (la opacidad final se ajusta con className)
+    return (
+      <svg viewBox="0 0 200 112" className={className} aria-hidden="true">
+        {LOTUS_PETALS.map((p, i) => (
+          <path
+            key={i}
+            d={petal(p.h, p.w)}
+            transform={`rotate(${p.angle} 100 105)`}
+            fill="#C9B3E6"
+            fillOpacity={p.layer < 2 ? 0.45 : 0.6}
+            stroke="#B79BDB"
+            strokeOpacity={0.8}
+            strokeWidth="0.8"
+          />
+        ))}
+      </svg>
+    );
+  }
   if (variant === 'line') {
     return (
       <svg viewBox="0 0 200 112" className={className} fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">

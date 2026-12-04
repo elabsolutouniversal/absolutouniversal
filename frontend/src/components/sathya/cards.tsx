@@ -22,19 +22,22 @@ export function ServiceCard({ icon, title, description, href, ctaLabel = 'Conoce
     <Link
       href={href}
       className={clsx(
-        'group card-gold relative flex h-full flex-col items-center overflow-hidden px-6 pb-10 pt-8 text-center',
-        'transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(91,42,134,0.55)]',
+        'group card-ivory relative flex h-full flex-col items-center overflow-hidden px-6 pb-10 pt-7 text-center lg:px-8',
+        'transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[inset_0_0_0_4px_rgba(250,244,234,0.85),inset_0_0_0_5px_rgba(201,150,63,0.45),0_0_28px_-2px_rgba(243,214,138,0.7),0_22px_40px_-18px_rgba(110,70,30,0.5)]',
         'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold',
         className
       )}
     >
-      <Lotus variant="line" className="pointer-events-none absolute -bottom-2 -left-6 w-28 text-lavender/70" />
-      <Lotus variant="line" className="pointer-events-none absolute -bottom-2 -right-6 w-28 text-lavender/70" />
+      {/* Lotos lavanda en las esquinas inferiores */}
+      <Lotus variant="soft" className="pointer-events-none absolute -bottom-1 -left-5 w-32 opacity-70" />
+      <Lotus variant="soft" className="pointer-events-none absolute -bottom-1 -right-5 w-32 opacity-70" />
 
-      <IconBadge size="lg">{icon}</IconBadge>
-      <h3 className="mt-5 font-display text-2xl text-ink sm:text-[1.65rem]">{title}</h3>
+      <IconBadge size="xl" ring="thick">
+        {icon}
+      </IconBadge>
+      <h3 className="mt-4 font-accent text-[2.1rem] font-semibold leading-[1.05] text-[#3B1650] lg:text-[2.4rem]">{title}</h3>
       <Divider tone="light" size="sm" className="my-3" />
-      <p className="relative text-[1.08rem] leading-relaxed text-ink-soft">{description}</p>
+      <p className="relative text-[1.15rem] font-medium leading-snug text-[#4A2A5E] lg:text-[1.3rem]">{description}</p>
       <span className="relative mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold tracking-wide text-gold-deep transition-[gap] group-hover:gap-2.5">
         {ctaLabel}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
