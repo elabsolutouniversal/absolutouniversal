@@ -18,6 +18,8 @@ export interface Servicio {
   icon: React.ReactNode;
   titulo: string;
   descripcion: string;
+  /** Oculta la tarjeta sin borrar sus datos (para reactivarla, quitar el flag) */
+  oculto?: boolean;
 }
 
 export interface AudienciaItem {

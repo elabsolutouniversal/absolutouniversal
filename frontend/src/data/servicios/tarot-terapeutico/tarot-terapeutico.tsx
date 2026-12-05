@@ -21,7 +21,9 @@ export const serviciosDataTarotTerapeutico: Servicio[] = [
     id: 3,
     icon: <Heart className="w-6 h-6" />,
     titulo: "Acompañamiento emocional",
-    descripcion: "El Tarot te muestra; la psicoterapia te sostiene. Si emergen heridas o tensiones, se abordan con técnicas psicológicas."
+    descripcion: "El Tarot te muestra; la psicoterapia te sostiene. Si emergen heridas o tensiones, se abordan con técnicas psicológicas.",
+    // Oculta por ahora; para mostrarla de nuevo, quitar esta línea
+    oculto: true
   },
   {
     id: 4,
