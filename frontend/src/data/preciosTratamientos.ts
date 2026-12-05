@@ -1,9 +1,10 @@
 // Precios de los tratamientos con Péndulo Hebreo: UN solo archivo para las tarjetas de precios,
-// los botones de reserva y los mensajes de WhatsApp. Se muestran en el Método SATHYA (solo el
-// Paquete Integral Premium) y en Péndulo Hebreo (los 3); un cambio aquí se ve en ambas páginas.
+// los botones de reserva y los mensajes de WhatsApp. Se muestran en el Método SATHYA (Paquete Integral
+// Premium y Paquete de Profundización Personalizado) y en Péndulo Hebreo (premium, espacios y daños);
+// un cambio aquí se ve en ambas páginas.
 import { WHATSAPP_NUMBER } from '@/constants/booking';
 
-export type PriceKey = 'premium' | 'espacios' | 'danos';
+export type PriceKey = 'premium' | 'espacios' | 'danos' | 'profundizacion';
 
 type Treatment = {
   name: string;
@@ -30,7 +31,10 @@ function treatment({
   return { name, subtitle, priceUSD, pricePEN, buttonLabel: `${buttonLabel} · ${price}`, whatsappUrl: whatsapp(message(price)) };
 }
 
-export const preciosTratamientos: Record<PriceKey, Treatment> = {
+/** Tratamiento sin monto fijo: la tarjeta muestra `priceLabel` en lugar del precio */
+type CustomTreatment = Omit<Treatment, 'priceUSD' | 'pricePEN'> & { priceLabel: string };
+
+export const preciosTratamientos = {
   premium: treatment({
     name: 'Paquete Integral Premium',
     subtitle: 'Limpieza y Liberación Energética',
@@ -56,7 +60,14 @@ export const preciosTratamientos: Record<PriceKey, Treatment> = {
     buttonLabel: 'Reservar Limpieza y Curación',
     message: (price) => `Hola, quiero reservar la Limpieza y Curación Energética Completa contra daños energéticos (${price})`,
   }),
-};
+  // Sin monto: el costo depende de la cantidad de sesiones. Por ahora solo en el Método SATHYA
+  profundizacion: {
+    name: 'Paquete de Profundización Personalizado',
+    priceLabel: 'Precio personalizado',
+    buttonLabel: 'Solicitar mi Programa Personalizado',
+    whatsappUrl: whatsapp('Hola, quiero información sobre el Paquete de Profundización Personalizado del Método SATHYA'),
+  },
+} satisfies Record<PriceKey, Treatment | CustomTreatment>;
 
 /** Atajo para el botón "Reservar Paquete Premium · $385" bajo la Sesión 5 del Método SATHYA */
 export const premiumPackage = preciosTratamientos.premium;

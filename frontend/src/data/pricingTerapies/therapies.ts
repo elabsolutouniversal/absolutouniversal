@@ -3,7 +3,7 @@ import type { TherapiesData } from '../../types/therapy.types';
 import { preciosTratamientos } from '@/data/preciosTratamientos';
 import { WHATSAPP_NUMBER } from '@/constants/booking';
 
-const { premium, espacios, danos } = preciosTratamientos;
+const { premium, espacios, danos, profundizacion } = preciosTratamientos;
 
 /**
  * Tarot: reserva directa por WhatsApp. El mensaje sale del nombre, subtítulo, duración y precio del plan,
@@ -33,6 +33,7 @@ export const therapiesData: TherapiesData = {
         // Nombre, subtítulo, precios y botón salen de data/preciosTratamientos.ts
         id: 'pendulo-sanacion',
         priceKey: 'premium',
+        eyebrow: 'MÉTODO SATHYA',
         name: premium.name,
         description: premium.subtitle ?? '',
         price: premium.priceUSD,
@@ -51,6 +52,29 @@ export const therapiesData: TherapiesData = {
           "Una Sesión de Péndulo Personalizada **de Obsequio**"
         ],
         popular: true
+      },
+      {
+        // Sin monto fijo ("Precio personalizado"): nombre y botón salen de data/preciosTratamientos.ts.
+        // Destino del botón "Consultar mi Tratamiento Personalizado" (#paquete-profundizacion)
+        id: 'pendulo-profundizacion',
+        priceKey: 'profundizacion',
+        anchorId: 'paquete-profundizacion',
+        eyebrow: 'MÉTODO SATHYA',
+        name: profundizacion.name,
+        description: '',
+        price: 0,
+        priceLabel: profundizacion.priceLabel,
+        booking: { label: profundizacion.buttonLabel, whatsappUrl: profundizacion.whatsappUrl },
+        duration: "Sesiones según tu programa",
+        includes: [
+          `Incluye el Paquete Integral Premium ($${premium.priceUSD})`,
+          "Testeo y evaluación individual: exploración de los aspectos emocionales y energéticos relacionados con el tema o desafío de vida que deseas abordar.",
+          "Elaboración del programa de tratamiento personalizado.",
+          "Determinación de la cantidad y frecuencia de sesiones según los objetivos a lograr.",
+          "Acompañamiento terapéutico entre sesiones: seguimiento y orientación durante el desarrollo de tu tratamiento."
+        ],
+        note: "El costo total de este tratamiento depende de la cantidad de sesiones según el objetivo a lograr.",
+        popular: false
       },
       {
         // Nombre, precios y botón salen de data/preciosTratamientos.ts (precio fijo, sin "Desde")

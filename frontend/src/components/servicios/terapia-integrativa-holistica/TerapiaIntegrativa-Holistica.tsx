@@ -94,10 +94,11 @@ export default function TerapiaIntegrativaHolistica() {
       <PenduloResumen />
 
       {/* Precios al final, justo antes del bloque final de reserva */}
-      {/* En esta página, solo el Paquete Integral Premium (los otros precios se ven en Péndulo Hebreo) */}
+      {/* En esta página: Paquete Integral Premium y Paquete de Profundización Personalizado
+          (los otros precios se ven en Péndulo Hebreo) */}
       <TherapyPricing
         category="holistica"
-        show={['premium']}
+        show={['premium', 'profundizacion']}
         title="Elige tu tratamiento"
         subtitle="Método SATHYA · Sanación Transpersonal, Holística y Akasha"
       />

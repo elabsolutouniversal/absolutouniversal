@@ -1,7 +1,6 @@
-import { Compass, Heart, Sprout } from 'lucide-react';
+import { ArrowDown, Compass, Heart, Sprout } from 'lucide-react';
 import { tratamientoPersonalizado as data } from '@/data/servicios/terapia-holistica-integrativa/tratamientoPersonalizado';
 import { Button, Divider, GoldParticles, IconBadge, LotusIcon, Reveal, SathyaCard, Section, SectionTitle } from '@/components/sathya';
-import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 const AREA_ICONS = {
   corazon: <Heart strokeWidth={1.6} />,
@@ -88,14 +87,8 @@ export default function TratamientoPersonalizado() {
             <p className="mx-auto mt-6 max-w-2xl text-balance font-accent text-2xl font-medium italic leading-snug text-gold-light sm:text-3xl">
               {proceso.highlight}
             </p>
-            <Button
-              href={proceso.whatsappUrl}
-              external
-              size="lg"
-              className="mt-8"
-              icon={<WhatsAppIcon className="h-5 w-5" />}
-              aria-label={`${proceso.buttonLabel} por WhatsApp (se abre en una pestaña nueva)`}
-            >
+            {/* Baja (desplazamiento suave) a la tarjeta "Paquete de Profundización Personalizado" en precios */}
+            <Button href={proceso.href} size="lg" className="mt-8" iconEnd={<ArrowDown className="h-5 w-5" aria-hidden="true" />}>
               {proceso.buttonLabel}
             </Button>
           </div>
