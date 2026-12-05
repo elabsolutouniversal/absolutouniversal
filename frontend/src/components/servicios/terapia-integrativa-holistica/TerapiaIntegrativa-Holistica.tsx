@@ -16,6 +16,7 @@ import {
   faqs
 } from '@/data/servicios/terapia-holistica-integrativa/terapia-integrativa-holistica';
 import SanacionEnergetica from './5PasosSanacionEnergetica/PasosSanacionEnergetica';
+import TratamientoPersonalizado from './TratamientoPersonalizado';
 import TherapyPricing from '@/components/therapy/TherapyPricing';
 import PenduloResumen from '@/components/servicios/pendulo/PenduloResumen';
 import CierreReserva from './CierreReserva';
@@ -66,6 +67,9 @@ export default function TerapiaIntegrativaHolistica() {
       />
 
       <SanacionEnergetica />
+
+      {/* Tratamiento Personalizado con Péndulo Hebreo: continúa la sección anterior, antes de Beneficios */}
+      <TratamientoPersonalizado />
 
       {/* Beneficios */}
       <Section tone="cream">
