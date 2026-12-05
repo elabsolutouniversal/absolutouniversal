@@ -9,7 +9,8 @@ import { Button, CheckList, Divider, IconBadge, Reveal, Section, SectionTitle, S
 const SanacionEnergetica = () => {
   return (
     // id: destino de "Preparar" (etapa 2 del home). El header fijo se compensa con scroll-padding-top en <html>
-    <Section id="limpieza-energetica" tone="ivory" width="lg">
+    // Sin relleno inferior grande: la sigue "Tratamiento Personalizado con Péndulo Hebreo" en el mismo fondo
+    <Section id="limpieza-energetica" tone="ivory" width="lg" className="!pb-6 sm:!pb-8">
       {/* HEADER */}
       <Reveal className="mb-12 text-center">
         <IconBadge size="lg" className="mb-6">
@@ -100,9 +101,12 @@ const SanacionEnergetica = () => {
       <div id="tratamiento-personalizado" className="mt-14 scroll-mt-6">
         <Reveal className="text-center">
           <h2 className="font-display text-3xl text-ink sm:text-4xl">Tratamiento Personalizado</h2>
+          <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-gold-deep sm:text-base">
+            Método SATHYA de Profundización
+          </p>
           <Divider tone="light" className="mt-4" />
           <p className="mx-auto mt-6 max-w-4xl text-xl leading-relaxed text-ink-soft sm:text-justify">
-            En el tratamiento personalizado se identifica y se trata un tema específico o situación de vida de manera individual para cada tipo de persona sea un desafio de salud, física o emocional o algún desafio de vida específico a nivel personal, económico y/o espiritual.
+            En el tratamiento personalizado se identifica y se trata un tema específico o situación de vida de manera individual para cada tipo de persona sea un desafío de salud, física o emocional o algún desafío de vida específico a nivel personal, económico y/o espiritual.
           </p>
         </Reveal>
       </div>
