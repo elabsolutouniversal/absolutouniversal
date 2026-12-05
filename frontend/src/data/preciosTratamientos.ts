@@ -31,8 +31,8 @@ function treatment({
   return { name, subtitle, priceUSD, pricePEN, buttonLabel: `${buttonLabel} · ${price}`, whatsappUrl: whatsapp(message(price)) };
 }
 
-/** Tratamiento sin monto fijo: la tarjeta muestra `priceLabel` en lugar del precio */
-type CustomTreatment = Omit<Treatment, 'priceUSD' | 'pricePEN'> & { priceLabel: string };
+/** Tratamiento sin monto fijo: la tarjeta no muestra precio */
+type CustomTreatment = Omit<Treatment, 'priceUSD' | 'pricePEN'>;
 
 export const preciosTratamientos = {
   premium: treatment({
@@ -63,7 +63,6 @@ export const preciosTratamientos = {
   // Sin monto: el costo depende de la cantidad de sesiones. Por ahora solo en el Método SATHYA
   profundizacion: {
     name: 'Paquete de Profundización Personalizado',
-    priceLabel: 'Precio personalizado',
     buttonLabel: 'Solicitar mi Programa Personalizado',
     whatsappUrl: whatsapp('Hola, quiero información sobre el Paquete de Profundización Personalizado del Método SATHYA'),
   },

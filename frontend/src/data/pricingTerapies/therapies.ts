@@ -54,7 +54,7 @@ export const therapiesData: TherapiesData = {
         popular: true
       },
       {
-        // Sin monto fijo ("Precio personalizado"): nombre y botón salen de data/preciosTratamientos.ts.
+        // Sin precio (el costo depende de las sesiones): nombre y botón salen de data/preciosTratamientos.ts.
         // Destino del botón "Consultar mi Tratamiento Personalizado" (#paquete-profundizacion)
         id: 'pendulo-profundizacion',
         priceKey: 'profundizacion',
@@ -63,9 +63,9 @@ export const therapiesData: TherapiesData = {
         name: profundizacion.name,
         description: '',
         price: 0,
-        priceLabel: profundizacion.priceLabel,
+        hidePrice: true,
         booking: { label: profundizacion.buttonLabel, whatsappUrl: profundizacion.whatsappUrl },
-        duration: "Sesiones según tu programa",
+        duration: "Sesiones según tu programa personal",
         includes: [
           `Incluye el Paquete Integral Premium ($${premium.priceUSD})`,
           "Testeo y evaluación individual: exploración de los aspectos emocionales y energéticos relacionados con el tema o desafío de vida que deseas abordar.",

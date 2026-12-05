@@ -10,8 +10,8 @@ export interface TherapyPackage {
   eyebrow?: string;
   description: string;
   price: number;
-  /** Texto en lugar del monto (p. ej. "Precio personalizado"); con él no se muestra `price` */
-  priceLabel?: string;
+  /** Sin bloque de precio (p. ej. Paquete de Profundización: el costo depende de las sesiones) */
+  hidePrice?: boolean;
   /** Nota en cursiva sobre el botón */
   note?: string;
   /** id de la tarjeta, para enlazarla con un ancla (p. ej. #paquete-profundizacion) */
