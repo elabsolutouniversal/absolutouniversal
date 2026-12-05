@@ -30,6 +30,7 @@ const PACKAGE_ICON_PATHS: Record<string, string> = {
   'tarot-anual': 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
   'tarot-pregunta': 'M13 10V3L4 14h7v7l9-11h-7z',
   'tarot-express': 'M13 10V3L4 14h7v7l9-11h-7z',
+  'pendulo-profundizacion': 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
 };
 
 // Modal de confirmación
@@ -130,6 +131,9 @@ const PackageCard: React.FC<PackageCardProps> = ({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d={PACKAGE_ICON_PATHS[pkg.id] ?? 'M5 13l4 4L19 7'} />
             </svg>
           </IconBadge>
+          {pkg.eyebrow && (
+            <p className="mb-1 font-display text-xs font-semibold tracking-[0.25em] text-gold-deep">{pkg.eyebrow}</p>
+          )}
           <h3 className="font-display text-xl leading-snug text-ink">{pkg.name}</h3>
           {pkg.subtitle && <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-gold-deep">{pkg.subtitle}</p>}
           <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-gold-deep">{pkg.duration}</p>
@@ -137,18 +141,23 @@ const PackageCard: React.FC<PackageCardProps> = ({
         </div>
 
         <div className="my-5 text-center">
-          <div className="flex flex-wrap items-baseline justify-center gap-2">
-            {pkg.isStartingPrice && <span className="mr-1 text-xl font-semibold text-ink-soft">Desde</span>}
-            <span className="font-display text-4xl text-amethyst">{formatPrice(pkg.price)}</span>
-            {MOSTRAR_SOLES && pkg.pricePEN != null ? (
-              <span className="text-base text-ink-soft">dólares (S/. {pkg.pricePEN} soles)</span>
-            ) : (
-              <span className="text-base text-ink-soft">dólares</span>
-            )}
-            {hasDiscount && (
-              <span className="text-lg text-ink-soft/70 line-through">{formatPrice(pkg.originalPrice!)}</span>
-            )}
-          </div>
+          {pkg.priceLabel ? (
+            // Sin monto fijo (Paquete de Profundización): mismo estilo y tamaño que los precios
+            <span className="font-display text-4xl text-amethyst">{pkg.priceLabel}</span>
+          ) : (
+            <div className="flex flex-wrap items-baseline justify-center gap-2">
+              {pkg.isStartingPrice && <span className="mr-1 text-xl font-semibold text-ink-soft">Desde</span>}
+              <span className="font-display text-4xl text-amethyst">{formatPrice(pkg.price)}</span>
+              {MOSTRAR_SOLES && pkg.pricePEN != null ? (
+                <span className="text-base text-ink-soft">dólares (S/. {pkg.pricePEN} soles)</span>
+              ) : (
+                <span className="text-base text-ink-soft">dólares</span>
+              )}
+              {hasDiscount && (
+                <span className="text-lg text-ink-soft/70 line-through">{formatPrice(pkg.originalPrice!)}</span>
+              )}
+            </div>
+          )}
           {hasDiscount && (
             <span className="mt-2 inline-block rounded-full border border-gold/60 bg-gold/10 px-3 py-1 text-sm font-semibold text-gold-deep">
               Ahorras {formatPrice(savings)}
@@ -179,23 +188,31 @@ const PackageCard: React.FC<PackageCardProps> = ({
           </ul>
         </div>
 
-        {pkg.booking ? (
-          // Botón propio (p. ej. Paquete Integral Premium): abre WhatsApp con su mensaje
-          <Button
-            href={pkg.booking.whatsappUrl}
-            external
-            size="sm"
-            calendar
-            className={PACKAGE_BUTTON_CLASS}
-            aria-label={`${pkg.booking.label} por WhatsApp (se abre en una pestaña nueva)`}
-          >
-            {pkg.booking.label}
-          </Button>
-        ) : (
-          <Button size="sm" onClick={() => onSelect(pkg, therapyName, therapyId)} className={PACKAGE_BUTTON_CLASS}>
-            Reservar ahora
-          </Button>
-        )}
+        {/* Nota + botón abajo: con mt-auto los botones quedan alineados entre tarjetas */}
+        <div className="mt-auto">
+          {pkg.note && (
+            <p className="mb-6 border-t border-gold/50 pt-4 text-center font-medium italic leading-relaxed text-amethyst">
+              {pkg.note}
+            </p>
+          )}
+          {pkg.booking ? (
+            // Botón propio (p. ej. Paquete Integral Premium): abre WhatsApp con su mensaje
+            <Button
+              href={pkg.booking.whatsappUrl}
+              external
+              size="sm"
+              calendar
+              className={PACKAGE_BUTTON_CLASS}
+              aria-label={`${pkg.booking.label} por WhatsApp (se abre en una pestaña nueva)`}
+            >
+              {pkg.booking.label}
+            </Button>
+          ) : (
+            <Button size="sm" onClick={() => onSelect(pkg, therapyName, therapyId)} className={PACKAGE_BUTTON_CLASS}>
+              Reservar ahora
+            </Button>
+          )}
+        </div>
       </div>
     </SathyaCard>
   );
@@ -283,17 +300,30 @@ const TherapyPricing: React.FC<TherapyPricingProps> = ({
             // `show` elige qué tarjetas mostrar; con una sola, va centrada y más ancha
             const packages = show ? therapy.packages.filter((pkg) => pkg.priceKey && show.includes(pkg.priceKey)) : therapy.packages;
             return (
-              // Filas centradas: con 5 tarjetas quedan 3 arriba y 2 centradas abajo
-              <div className={clsx('flex flex-wrap justify-center gap-8', packages.length === 1 && 'mx-auto max-w-[500px]')}>
+              // Filas centradas: con 5 tarjetas quedan 3 arriba y 2 centradas abajo; con 2, lado a lado
+              <div
+                className={clsx(
+                  'flex flex-wrap justify-center gap-8',
+                  packages.length === 1 && 'mx-auto max-w-[500px]',
+                  packages.length === 2 && 'mx-auto max-w-[1000px]'
+                )}
+              >
                 {packages.map((pkg, i) => (
-                  <Reveal
+                  // El id va en el contenedor sin animación (el ancla no se mueve). Sin h-full aquí: en flex,
+                  // el estiramiento iguala la altura de las tarjetas de cada fila
+                  <div
                     key={pkg.id}
-                    delay={i * 0.08}
-                    // sin h-full: en flex, el estiramiento iguala la altura de las tarjetas de cada fila
-                    className={clsx('w-full', packages.length > 1 && 'md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]')}
+                    id={pkg.anchorId}
+                    className={clsx(
+                      'w-full scroll-mt-6',
+                      packages.length > 1 && 'md:w-[calc(50%-1rem)]',
+                      packages.length > 2 && 'lg:w-[calc((100%-4rem)/3)]'
+                    )}
                   >
-                    <PackageCard package={pkg} therapyName={therapy.name} therapyId={therapy.id} onSelect={handleSelectPackage} />
-                  </Reveal>
+                    <Reveal delay={i * 0.08} className="h-full">
+                      <PackageCard package={pkg} therapyName={therapy.name} therapyId={therapy.id} onSelect={handleSelectPackage} />
+                    </Reveal>
+                  </div>
                 ))}
               </div>
             );

@@ -1,5 +1,4 @@
 // Método SATHYA: "Tratamiento Personalizado con Péndulo Hebreo" (va después de las 5 sesiones, antes de Beneficios)
-import { WHATSAPP_NUMBER } from '@/constants/booking';
 
 export const tratamientoPersonalizado = {
   eyebrow: 'Método SATHYA • Absoluto Universal',
@@ -49,8 +48,7 @@ export const tratamientoPersonalizado = {
     ],
     highlight: 'Tu proceso no es genérico. Tu tratamiento tampoco debería serlo.',
     buttonLabel: 'Consultar mi Tratamiento Personalizado',
-    whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      'Hola, quiero información sobre el Tratamiento Personalizado con Péndulo Hebreo'
-    )}`,
+    // Ancla de la tarjeta "Paquete de Profundización Personalizado" en "Elige tu tratamiento"
+    href: '#paquete-profundizacion',
   },
 };

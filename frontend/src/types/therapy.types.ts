@@ -1,11 +1,21 @@
 // src/types/therapy.types.ts
+import type { PriceKey } from '@/data/preciosTratamientos';
+
 export interface TherapyPackage {
   id: string;
   name: string;
   /** Subtítulo pequeño bajo el nombre (p. ej. "Anual y de Cumpleaños") */
   subtitle?: string;
+  /** Antetítulo dorado sobre el nombre (p. ej. "MÉTODO SATHYA") */
+  eyebrow?: string;
   description: string;
   price: number;
+  /** Texto en lugar del monto (p. ej. "Precio personalizado"); con él no se muestra `price` */
+  priceLabel?: string;
+  /** Nota en cursiva sobre el botón */
+  note?: string;
+  /** id de la tarjeta, para enlazarla con un ancla (p. ej. #paquete-profundizacion) */
+  anchorId?: string;
   pricePEN?: number; // Precio en Soles Peruanos
   currency?: string; // Add currency field
   currencyPEN?: string; // Add currencyPEN field
@@ -18,7 +28,7 @@ export interface TherapyPackage {
   /** Botón propio que abre WhatsApp directo (en lugar del modal de confirmación) */
   booking?: { label: string; whatsappUrl: string };
   /** Clave del tratamiento en data/preciosTratamientos.ts (para elegir qué tarjetas mostrar con `show`) */
-  priceKey?: 'premium' | 'espacios' | 'danos';
+  priceKey?: PriceKey;
 }
 
 export interface Therapy {
@@ -57,7 +67,7 @@ export interface TherapyPricingProps {
   title?: string;
   subtitle?: string;
   /** Qué tarjetas mostrar (por priceKey). Sin `show`, se muestran todas. */
-  show?: ('premium' | 'espacios' | 'danos')[];
+  show?: PriceKey[];
 }
 
 export interface ConfirmationModalProps {
