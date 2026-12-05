@@ -140,11 +140,9 @@ const PackageCard: React.FC<PackageCardProps> = ({
           {pkg.description && <p className="mt-3 leading-relaxed text-ink-soft">{pkg.description}</p>}
         </div>
 
-        <div className="my-5 text-center">
-          {pkg.priceLabel ? (
-            // Sin monto fijo (Paquete de Profundización): mismo estilo y tamaño que los precios
-            <span className="font-display text-4xl text-amethyst">{pkg.priceLabel}</span>
-          ) : (
+        {/* Sin precio (Paquete de Profundización): "INCLUYE:" va directo, con aire bajo el subtítulo */}
+        {!pkg.hidePrice && (
+          <div className="my-5 text-center">
             <div className="flex flex-wrap items-baseline justify-center gap-2">
               {pkg.isStartingPrice && <span className="mr-1 text-xl font-semibold text-ink-soft">Desde</span>}
               <span className="font-display text-4xl text-amethyst">{formatPrice(pkg.price)}</span>
@@ -157,15 +155,15 @@ const PackageCard: React.FC<PackageCardProps> = ({
                 <span className="text-lg text-ink-soft/70 line-through">{formatPrice(pkg.originalPrice!)}</span>
               )}
             </div>
-          )}
-          {hasDiscount && (
-            <span className="mt-2 inline-block rounded-full border border-gold/60 bg-gold/10 px-3 py-1 text-sm font-semibold text-gold-deep">
-              Ahorras {formatPrice(savings)}
-            </span>
-          )}
-        </div>
+            {hasDiscount && (
+              <span className="mt-2 inline-block rounded-full border border-gold/60 bg-gold/10 px-3 py-1 text-sm font-semibold text-gold-deep">
+                Ahorras {formatPrice(savings)}
+              </span>
+            )}
+          </div>
+        )}
 
-        <div className="mb-6">
+        <div className={clsx('mb-6', pkg.hidePrice && 'mt-6')}>
           <h4 className="mb-3 text-center font-display text-sm tracking-[0.2em] text-gold-deep">INCLUYE:</h4>
           <ul className="space-y-2">
             {pkg.includes.map((item, index) => (
